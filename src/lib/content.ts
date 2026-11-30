@@ -1,12 +1,24 @@
 import { site } from "@/lib/site";
 
 export const aboutLead =
-  "Arkeos is the world's first Collectibles Casino, with all the bonuses you know and love.\n\nRakeback on every pull. Weekly boosts and monthly bonuses. Quests, raffles, and free packs. Betting games for degens, built on top of the rip. Gain XP for bigger rewards.\n\nEvery pull is a real graded slab. Sell it or keep it. Powered by Collector Crypt.";
+  "Arkeos is the world's first Collectibles Casino. Every pull is a real graded slab — and every slab has a use. Stake it in War and Slab Blackjack, bet on your rip with Energy Call and Call the Grade, sell it back instantly, or keep it. Your pulls play.\n\nFully transparent by design: every machine shows its price, expected value, rarity odds, and profit odds before you rip. Odds are verifiable on-chain, and every result is provably fair.\n\nEarn on every rip: 1.5% rakeback, weekly and monthly bonuses, quests, raffles, and XP tiers. Powered by Collector Crypt.";
 
 export const features = [
   {
+    title: "Packs.",
+    body: "Every machine with price, EV, rarity odds, grails left, and profit odds, your chance to pull a slab worth more than the pack. Hot machines are flagged. Every pull is a real graded slab. Sell it, keep it, or stake it.\n$25 Nova, $50 Radiant, $100 Inferno, $250 Luxe, $500 Royal.",
+  },
+  {
+    title: "Slab games.",
+    body: "Stake your slabs, not your crypto. War: your slab vs the house — type weakness or a battle stat decides. Win USDC and keep your slab. Slab Blackjack: draw slabs, add up HP, closest to 400 without busting wins.",
+  },
+  {
+    title: "Arcade.",
+    body: "Optional bets on your rip, priced from each machine's real odds. Energy Call: call the type of your next pull. Call the Grade: call PSA 10, 9, or 8 or lower.",
+  },
+  {
     title: "Rakeback.",
-    body: "A percent of every rip comes back to you. It builds as you rip. Claim it anytime.",
+    body: "1.5% of every rip comes back to you. It builds as you rip. Claim it anytime.",
   },
   {
     title: "Rip Meter.",
@@ -33,14 +45,6 @@ export const features = [
     body: "Rips and quests earn XP. Five tiers, unlock exclusive rewards at each.\nUnicorn: rakeback, meter, streak raffle\nPhoenix: monthly bonus\nDragon: fatter rakeback\nGriffin: weekly bonus\nLeviathan: bonus raffle entries and surprise rewards",
   },
   {
-    title: "Packs.",
-    body: "Every machine with price, EV, rarity odds, grails left, and profit odds, your chance to pull a slab worth more than the pack. Hot machines are flagged. Every pull is a real graded slab. Sell it or keep it.\n$25 Nova, $50 Radiant, $100 Inferno, $250 Luxe, $500 Royal.",
-  },
-  {
-    title: "Arcade.",
-    body: "Optional games on top of a rip. Call the type: pull it and it pays 7x. Up or Down: call the next pull higher or lower, 1.8x.",
-  },
-  {
     title: "No deposit.",
     body: "Rip directly from your wallet. Connect Phantom or Solflare, or sign in with Google.",
   },
@@ -64,19 +68,19 @@ export const riskDisclaimer: LegalBlock = {
     {
       title: "1. What Arkeos Is",
       body: [
-        `Arkeos ("we," "us") is a collectibles casino for tokenized trading cards on Solana. Packs opened on Arkeos are Collector Crypt packs: Collector Crypt does the rip, and Arkeos wraps it. Arcade games, quests, and rewards are Arkeos features. Arcade payouts are paid from an Arkeos wallet. We do not custody your slabs, and we do not issue the packs.`,
+        `Arkeos ("we," "us") is a collectibles casino for tokenized trading cards on Solana. Packs opened on Arkeos are provided by Collector Crypt, which performs the rip; Arkeos provides the interface and the games, quests, and rewards around it. Arcade games, slab games, quests, and rewards are Arkeos features. Game payouts are paid in USDC from an Arkeos wallet. Slabs you stake in slab games are held by Arkeos for the duration of the game and transfer to Arkeos if you lose. Outside of slab games, we do not custody your slabs, and we do not issue the packs.`,
       ],
     },
     {
       title: "2. Data Is Informational Only — Not a Guarantee",
       body: [
-        `Expected value (EV), profit odds, rarity odds, and slab prices shown on Arkeos are figures at a point in time. They describe averages, not a promise for any single rip, call, or sale. A pack can still return less than you paid. An Arcade call can miss, and a miss keeps the stake. Past results are not indicative of future outcomes. We make reasonable efforts to keep figures current but do not warrant that any figure is complete, error-free, or live at the moment you act on it.`,
+        `Expected value (EV), profit odds, rarity odds, and slab prices shown on Arkeos are figures at a point in time. They describe averages, not a promise for any single rip, call, or sale. A pack can still return less than you paid. An Arcade call can miss, and a miss keeps the stake. In slab games, a loss means the slab you staked transfers to Arkeos. Past results are not indicative of future outcomes. We make reasonable efforts to keep figures current but do not warrant that any figure is complete, error-free, or live at the moment you act on it.`,
       ],
     },
     {
       title: "3. Gacha Mechanics Involve Randomness and Real Financial Risk",
       body: [
-        "Opening a pack is a randomized mechanic. You may receive a slab worth less than you paid. Arcade games are optional bets on the next rip, priced so the game has an edge. No feature of Arkeos, including EV, profit odds, quests, or rewards, removes that risk or guarantees a profit. Only spend what you can afford to lose.",
+        "Opening a pack is a randomized mechanic. You may receive a slab worth less than you paid. Arcade games are optional bets on the next rip, priced so the game has an edge. Slab games let you stake a slab you pulled against the house: win and you keep your slab and earn USDC; lose and the slab transfers to Arkeos. No feature of Arkeos, including EV, profit odds, quests, or rewards, removes that risk or guarantees a profit. Only spend — and only stake — what you can afford to lose.",
       ],
     },
     {
@@ -114,7 +118,7 @@ export const termsOfService: LegalBlock = {
     {
       title: "1. What Arkeos Is",
       body: [
-        "Arkeos is a collectibles casino for tokenized trading cards on Solana. Packs are Collector Crypt packs opened through Arkeos. Arcade, quests, and rewards are ours. We do not custody your slabs and we do not issue the packs. See the Risk Disclaimer for how rips, Arcade calls, and the figures on the site can lose you money.",
+        "Arkeos is a collectibles casino for tokenized trading cards on Solana. Packs are provided by Collector Crypt and opened through Arkeos. Arcade games, slab games, quests, and rewards are ours. We do not issue the packs. Slabs staked in slab games are held by Arkeos during play and transfer to Arkeos on a loss; outside of slab games, we do not custody your slabs. See the Risk Disclaimer for how rips, Arcade calls, slab games, and the figures on the site can lose you money.",
       ],
     },
     {
