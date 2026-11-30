@@ -6,7 +6,7 @@ export const aboutLead =
 export const features = [
   {
     title: "Packs.",
-    body: "Every machine with price, EV, rarity odds, grails left, and profit odds, your chance to pull a slab worth more than the pack. Hot machines are flagged. Every pull is a real graded slab. Sell it, keep it, or stake it.\n$25 Nova, $50 Radiant, $100 Inferno, $250 Luxe, $500 Royal.",
+    body: "Open digital packs. Pull real graded cards up to 50x the pack price. Swap it, keep it or use it to play our games.\nChoose from 5 packs: $25 Nova, $50 Radiant, $100 Inferno, $250 Luxe, or $500 Royal.",
   },
   {
     title: "Arcade.",
@@ -14,7 +14,7 @@ export const features = [
   },
   {
     title: "Rakeback.",
-    body: "1.5% of every rip comes back to you. It builds as you rip. Claim it anytime.",
+    body: "1.5% of every rip comes back to you. It builds as you rip. Collect it weekly.",
   },
   {
     title: "Rip Meter.",
@@ -38,7 +38,7 @@ export const features = [
   },
   {
     title: "Tiers.",
-    body: "Rips and quests earn XP. Five tiers, unlock exclusive rewards at each.\nUnicorn: rakeback, meter, streak raffle\nPhoenix: monthly bonus\nDragon: fatter rakeback\nGriffin: weekly bonus\nLeviathan: bonus raffle entries and surprise rewards",
+    body: "Rips, quests, and games earn XP. Five tiers, unlock exclusive rewards at each.\nUnicorn: rakeback, meter, streak raffle\nPhoenix: monthly bonus\nDragon: fatter rakeback\nGriffin: weekly bonus\nLeviathan: bonus raffle entries and surprise rewards",
   },
   {
     title: "No deposit.",
