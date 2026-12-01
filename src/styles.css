@@ -109,7 +109,7 @@
   }
 
   .glow-ring-join {
-    background: #ff6a10;
+    background: #ff0082;
     border: 2px solid #14110f;
     box-shadow: 3px 3px 0 #14110f;
   }
@@ -172,5 +172,16 @@
 @media (prefers-reduced-motion: reduce) {
   .hero-enter {
     animation: none;
+  }
+}
+
+/* Portrait screens: use the portrait sunburst so the pink edges stay in frame. */
+@media (orientation: portrait) {
+  html {
+    background-image: url("/background-portrait.png");
+  }
+
+  .glow-field {
+    background-image: url("/background-portrait.png");
   }
 }
