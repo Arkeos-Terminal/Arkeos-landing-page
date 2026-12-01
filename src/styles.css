@@ -14,7 +14,7 @@
   --font-display: "Borsok", "Nunito", ui-sans-serif, sans-serif;
   --font-brand: "Borsok", "Nunito", ui-sans-serif, sans-serif;
 
-  --color-bg: #ff7a12;
+  --color-bg: #ff0082;
   --color-fg: #1a120c;
   --color-muted: #4a321f;
   --color-subtle: #6d5342;
@@ -43,7 +43,7 @@
 
 @layer base {
   html {
-    background: #ff7a12 url("/bg.jpg") center / cover no-repeat;
+    background: #ff0082 url("/background.png") center / cover no-repeat;
     color: var(--color-fg);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -94,7 +94,7 @@
 
   /* The sunburst. Cover the viewport; the file is 2x so it stays sharp. */
   .glow-field {
-    background: url("/bg.jpg") center / cover no-repeat;
+    background: url("/background.png") center / cover no-repeat;
   }
 
   .docs-chip {
