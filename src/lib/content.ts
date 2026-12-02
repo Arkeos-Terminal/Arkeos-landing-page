@@ -1,7 +1,7 @@
 import { site } from "@/lib/site";
 
 export const aboutLead =
-  "Arkeos is the world's first Collectibles Casino. Don't let your slabs sit in your wallet. Put them to use. Play Pokémon Blackjack, Slab Battles and more. Predict your pull by calling the type or the grade. It's time your pulls play.\n\nFully transparent by design: every machine and game shows its odds. Verifiable on-chain, and every result is provably fair.\n\nStack rewards with 1.5% rakeback on every rip, weekly and monthly bonuses, quests, raffles. Increase your VIP level for bigger and better rewards.\n\nPowered by Collector Crypt.";
+  "Arkeos is the world's first collectibles gaming app. Don't let your slabs sit in your wallet. Put them to use. Play Pokémon Blackjack, Slab Battles and more. Predict your pull by calling the type or the grade. It's time your pulls play.\n\nFully transparent by design: every machine and game shows its odds. Verifiable on-chain, and every result is provably fair.\n\nStack rewards with 1.5% rakeback on every rip, weekly and monthly bonuses, quests, raffles. Increase your VIP level for bigger and better rewards.\n\nPowered by Collector Crypt.";
 
 export const features = [
   {
@@ -64,7 +64,7 @@ export const riskDisclaimer: LegalBlock = {
     {
       title: "1. What Arkeos Is",
       body: [
-        `Arkeos ("we," "us") is a collectibles casino for tokenized trading cards on Solana. Packs opened on Arkeos are provided by Collector Crypt, which performs the rip; Arkeos provides the interface and the games, quests, and rewards around it. Arcade games, quests, and rewards are Arkeos features. Game payouts are paid in USDC from an Arkeos wallet. Slabs you stake in Arcade games are held by Arkeos for the duration of the game and transfer to Arkeos if you lose. Outside of Arcade games, we do not custody your slabs, and we do not issue the packs.`,
+        `Arkeos ("we," "us") is a collectibles gaming app for tokenized trading cards on Solana. Packs opened on Arkeos are provided by Collector Crypt, which performs the rip; Arkeos provides the interface and the games, quests, and rewards around it. Arcade games, quests, and rewards are Arkeos features. Game payouts are paid in USDC from an Arkeos wallet. Slabs you stake in Arcade games are held by Arkeos for the duration of the game and transfer to Arkeos if you lose. Outside of Arcade games, we do not custody your slabs, and we do not issue the packs.`,
       ],
     },
     {
@@ -114,7 +114,7 @@ export const termsOfService: LegalBlock = {
     {
       title: "1. What Arkeos Is",
       body: [
-        "Arkeos is a collectibles casino for tokenized trading cards on Solana. Packs are provided by Collector Crypt and opened through Arkeos. Arcade games, quests, and rewards are ours. We do not issue the packs. Slabs staked in Arcade games are held by Arkeos during play and transfer to Arkeos on a loss; outside of Arcade games, we do not custody your slabs. See the Risk Disclaimer for how rips, Arcade games, and the figures on the site can lose you money.",
+        "Arkeos is a collectibles gaming app for tokenized trading cards on Solana. Packs are provided by Collector Crypt and opened through Arkeos. Arcade games, quests, and rewards are ours. We do not issue the packs. Slabs staked in Arcade games are held by Arkeos during play and transfer to Arkeos on a loss; outside of Arcade games, we do not custody your slabs. See the Risk Disclaimer for how rips, Arcade games, and the figures on the site can lose you money.",
       ],
     },
     {
@@ -180,14 +180,14 @@ export const privacyPolicy: LegalBlock = {
       title: "1. What We Collect",
       body: [
         "Waitlist signup: your email address, via our waitlist provider (Loops.so).",
-        "Wallet-based access (at full launch): your public wallet address, via Supabase, to authenticate access to Arkeos. We never ask for or store your private keys or seed phrase.",
+        "Wallet-based access (at full launch): your public wallet address, to authenticate access to Arkeos. We never ask for or store your private keys or seed phrase.",
         "Basic usage data: standard web logs and analytics (e.g. pages visited, device/browser type) collected through our hosting provider (Vercel) and any analytics tools we add.",
       ],
     },
     {
       title: "2. What We Don't Collect",
       body: [
-        "We don't collect private keys, seed phrases, or custody any funds or assets. We don't require KYC to join the waitlist.",
+        "We don't collect private keys or seed phrases, and we don't custody your funds. Slabs you stake in Arcade games are held by Arkeos for the duration of the game and transfer to Arkeos if you lose; outside of Arcade games, we do not custody your slabs. We don't require KYC to join the waitlist.",
       ],
     },
     {
@@ -199,7 +199,7 @@ export const privacyPolicy: LegalBlock = {
     {
       title: "4. Third-Party Processors",
       body: [
-        "We use third-party services to operate Arkeos, including Loops.so (waitlist/email), Supabase (authentication), and Vercel (hosting). Each processes data under their own privacy terms in addition to this policy.",
+        "We use third-party services to operate Arkeos, including Loops.so (waitlist/email) and Vercel (hosting). Each processes data under their own privacy terms in addition to this policy.",
       ],
     },
     {
