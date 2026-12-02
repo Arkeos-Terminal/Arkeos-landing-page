@@ -5,8 +5,8 @@ export const aboutLead =
 
 export const features = [
   {
-    title: "Packs.",
-    body: "Open digital packs. Pull real graded cards up to 50x the pack price. Swap it, keep it or use it to play our games.\nChoose from 5 packs: $25 Nova, $50 Radiant, $100 Inferno, $250 Luxe, or $500 Royal.",
+    title: "Pokéballs.",
+    body: "Open digital Pokéballs. Pull real graded cards up to 50x the Pokéball price. Swap it, keep it or use it to play our games.\nChoose from 5 Pokéballs: $25 Nova, $50 Radiant, $100 Inferno, $250 Luxe, or $500 Royal.",
   },
   {
     title: "Arcade.",
@@ -18,7 +18,7 @@ export const features = [
   },
   {
     title: "Rip Meter.",
-    body: "Hit a rip count, get a free pack. Every rip counts, good or bad.",
+    body: "Hit a rip count, get a free Pokéball. Every rip counts, good or bad.",
   },
   {
     title: "Streak.",
@@ -64,31 +64,31 @@ export const riskDisclaimer: LegalBlock = {
     {
       title: "1. What Arkeos Is",
       body: [
-        `Arkeos ("we," "us") is a collectibles gaming app for tokenized trading cards on Solana. Packs opened on Arkeos are provided by Collector Crypt, which performs the rip; Arkeos provides the interface and the games, quests, and rewards around it. Arcade games, quests, and rewards are Arkeos features. Game payouts are paid in USDC from an Arkeos wallet. Slabs you stake in Arcade games are held by Arkeos for the duration of the game and transfer to Arkeos if you lose. Outside of Arcade games, we do not custody your slabs, and we do not issue the packs.`,
+        `Arkeos ("we," "us") is a collectibles gaming app for tokenized trading cards on Solana. Pokéballs opened on Arkeos are provided by Collector Crypt, which performs the rip; Arkeos provides the interface and the games, quests, and rewards around it. Arcade games, quests, and rewards are Arkeos features. Game payouts are paid in USDC from an Arkeos wallet. Slabs you stake in Arcade games are held by Arkeos for the duration of the game and transfer to Arkeos if you lose. Outside of Arcade games, we do not custody your slabs, and we do not issue the Pokéballs.`,
       ],
     },
     {
       title: "2. Data Is Informational Only — Not a Guarantee",
       body: [
-        `Expected value (EV), profit odds, rarity odds, and slab prices shown on Arkeos are figures at a point in time. They describe averages, not a promise for any single rip, call, or sale. A pack can still return less than you paid. An Arcade call can miss, and a miss keeps the stake. In slab-staking Arcade games, a loss means the slab you staked transfers to Arkeos. Past results are not indicative of future outcomes. We make reasonable efforts to keep figures current but do not warrant that any figure is complete, error-free, or live at the moment you act on it.`,
+        `Expected value (EV), profit odds, rarity odds, and slab prices shown on Arkeos are figures at a point in time. They describe averages, not a promise for any single rip, call, or sale. A Pokéball can still return less than you paid. An Arcade call can miss, and a miss keeps the stake. In slab-staking Arcade games, a loss means the slab you staked transfers to Arkeos. Past results are not indicative of future outcomes. We make reasonable efforts to keep figures current but do not warrant that any figure is complete, error-free, or live at the moment you act on it.`,
       ],
     },
     {
       title: "3. Gacha Mechanics Involve Randomness and Real Financial Risk",
       body: [
-        "Opening a pack is a randomized mechanic. You may receive a slab worth less than you paid. Arcade games are optional bets on the next rip, priced so the game has an edge. Slab-staking Arcade games let you stake a slab you pulled against the house: win and you keep your slab and earn USDC; lose and the slab transfers to Arkeos. No feature of Arkeos, including EV, profit odds, quests, or rewards, removes that risk or guarantees a profit. Only spend — and only stake — what you can afford to lose.",
+        "Opening a Pokéball is a randomized mechanic. You may receive a slab worth less than you paid. Arcade games are optional bets on the next rip, priced so the game has an edge. Slab-staking Arcade games let you stake a slab you pulled against the house: win and you keep your slab and earn USDC; lose and the slab transfers to Arkeos. No feature of Arkeos, including EV, profit odds, quests, or rewards, removes that risk or guarantees a profit. Only spend — and only stake — what you can afford to lose.",
       ],
     },
     {
       title: "4. Not Financial, Investment, or Legal Advice",
       body: [
-        "Nothing on Arkeos constitutes financial, investment, tax, gambling, or legal advice. We do not recommend that you buy, sell, hold, or open any specific pack, card, or asset. You should make your own independent decisions and consult a qualified professional where appropriate.",
+        "Nothing on Arkeos constitutes financial, investment, tax, gambling, or legal advice. We do not recommend that you buy, sell, hold, or open any specific Pokéball, card, or asset. You should make your own independent decisions and consult a qualified professional where appropriate.",
       ],
     },
     {
       title: "5. Third-Party Platforms and Assets",
       body: [
-        "We have no control over, and accept no responsibility for, the solvency, security, accuracy, uptime, or conduct of Collector Crypt or any other third-party platform you reach through Arkeos, including their buyback commitments, vaulting arrangements, or ability to fulfill redemptions. A dispute about a pack, a slab, or a buyback is between you and that platform.",
+        "We have no control over, and accept no responsibility for, the solvency, security, accuracy, uptime, or conduct of Collector Crypt or any other third-party platform you reach through Arkeos, including their buyback commitments, vaulting arrangements, or ability to fulfill redemptions. A dispute about a Pokéball, a slab, or a buyback is between you and that platform.",
       ],
     },
     {
@@ -100,7 +100,7 @@ export const riskDisclaimer: LegalBlock = {
     {
       title: "7. Play Responsibly",
       body: [
-        "If opening packs or gacha machines stops feeling fun, or starts to feel like something you can't stop, that's worth paying attention to. Set a budget before you start, and stop when you reach it — regardless of what the odds say.",
+        "If opening Pokéballs or gacha machines stops feeling fun, or starts to feel like something you can't stop, that's worth paying attention to. Set a budget before you start, and stop when you reach it — regardless of what the odds say.",
       ],
     },
   ],
@@ -114,7 +114,7 @@ export const termsOfService: LegalBlock = {
     {
       title: "1. What Arkeos Is",
       body: [
-        "Arkeos is a collectibles gaming app for tokenized trading cards on Solana. Packs are provided by Collector Crypt and opened through Arkeos. Arcade games, quests, and rewards are ours. We do not issue the packs. Slabs staked in Arcade games are held by Arkeos during play and transfer to Arkeos on a loss; outside of Arcade games, we do not custody your slabs. See the Risk Disclaimer for how rips, Arcade games, and the figures on the site can lose you money.",
+        "Arkeos is a collectibles gaming app for tokenized trading cards on Solana. Pokéballs are provided by Collector Crypt and opened through Arkeos. Arcade games, quests, and rewards are ours. We do not issue the Pokéballs. Slabs staked in Arcade games are held by Arkeos during play and transfer to Arkeos on a loss; outside of Arcade games, we do not custody your slabs. See the Risk Disclaimer for how rips, Arcade games, and the figures on the site can lose you money.",
       ],
     },
     {
