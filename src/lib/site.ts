@@ -11,7 +11,7 @@ export const site = {
   shortName: "Arkeos",
   url: "https://www.arkeos.xyz",
   description:
-    "Arkeos is the world's first collectibles gaming app. Pull real slabs, stake them in games, and bet on your rip. Powered by Collector Crypt. You'll be invited for early access as soon as we launch.",
+    "Arkeos is the collectibles gaming app. Pull real slabs, stake them in games, and bet on your rip. Powered by Collector Crypt. You'll be invited for early access as soon as we launch.",
   xUrl: "https://x.com/arkeosxyz",
   xHandle: "@arkeosxyz",
   email: "support@arkeos.xyz",

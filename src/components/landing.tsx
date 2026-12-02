@@ -27,7 +27,7 @@ export function Landing() {
           Coming soon
         </h1>
         <p className="subtext-outline hero-enter hero-enter-d2 mt-6 max-w-xl text-center text-base font-extrabold leading-snug sm:text-lg">
-          <span className="block">Arkeos is the world's first collectibles gaming app.</span>
+          <span className="block">Arkeos is the collectibles gaming app.</span>
           <span className="mt-1 block font-bold">
             You'll be invited for early access as soon as we launch.
           </span>

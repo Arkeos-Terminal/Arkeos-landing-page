@@ -1,7 +1,7 @@
 import { site } from "@/lib/site";
 
 export const aboutLead =
-  "Arkeos is the world's first collectibles gaming app. Don't let your slabs sit in your wallet. Put them to use. Play Pokémon Blackjack, Slab Battles and more. Predict your pull by calling the type or the grade. It's time your pulls play.\n\nFully transparent by design: every machine and game shows its odds. Verifiable on-chain, and every result is provably fair.\n\nStack rewards with 1.5% rakeback on every rip, weekly and monthly bonuses, quests, raffles. Increase your VIP level for bigger and better rewards.\n\nPowered by Collector Crypt.";
+  "Arkeos is the collectibles gaming app. Don't let your slabs sit in your wallet. Put them to use. Play Pokémon Blackjack, Slab Battles and more. Predict your pull by calling the type or the grade. It's time your pulls play.\n\nFully transparent by design: every machine and game shows its odds. Verifiable on-chain, and every result is provably fair.\n\nStack rewards with 1.5% rakeback on every rip, weekly and monthly bonuses, quests, raffles. Increase your VIP level for bigger and better rewards.\n\nPowered by Collector Crypt.";
 
 export const features = [
   {
