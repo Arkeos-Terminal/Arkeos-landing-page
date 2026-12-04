@@ -1,7 +1,7 @@
 import { site } from "@/lib/site";
 
 export const aboutLead =
-  "Arkeos is the collectibles gaming app. Don't let your slabs sit in your wallet. Put them to use. Play Pokémon Blackjack, Slab Battles and more. Predict your pull by calling the type or the grade. It's time your pulls play.\n\nFully transparent by design: every machine and game shows its odds. Verifiable on-chain, and every result is provably fair.\n\nStack rewards with 1.5% rakeback on every rip, weekly and monthly bonuses, quests, raffles. Increase your VIP level for bigger and better rewards.\n\nPowered by Collector Crypt.";
+  "Arkeos is the collectibles gaming app. Don't let your slabs sit in your wallet. Put them to use. Play Pokémon Blackjack, Slab Battles and more. Predict your pull by calling the type or the grade. It's time your pulls play.\n\nFully transparent by design: every machine and game shows its odds. Verifiable on-chain, and every result is provably fair.\n\nStack rewards with 1.5% cashback on every rip, weekly and monthly bonuses, quests, raffles. Increase your VIP level for bigger and better rewards.\n\nPowered by Collector Crypt.";
 
 export const features = [
   {
@@ -13,7 +13,7 @@ export const features = [
     body: "Stake your slabs, not your crypto. Pokémon Blackjack: draw slabs, add up HP, closest to 400 without busting wins. Slab Battles: your slab vs the house — type weakness or a battle stat decides. Win USDC and keep your slab. Or bet on your rip: call the type or the grade of your next pull, priced from real odds.",
   },
   {
-    title: "Rakeback.",
+    title: "Cashback.",
     body: "1.5% of every rip comes back to you. It builds as you rip. Collect it weekly.",
   },
   {
@@ -38,7 +38,7 @@ export const features = [
   },
   {
     title: "Tiers.",
-    body: "Rips, quests, and games earn XP. Five tiers, unlock exclusive rewards at each.\nUnicorn: rakeback, meter, streak raffle\nPhoenix: monthly bonus\nDragon: fatter rakeback\nGriffin: weekly bonus\nLeviathan: bonus raffle entries and surprise rewards",
+    body: "Rips, quests, and games earn XP. Five tiers, unlock exclusive rewards at each.\nUnicorn: cashback, meter, streak raffle\nPhoenix: monthly bonus\nDragon: fatter cashback\nGriffin: weekly bonus\nLeviathan: bonus raffle entries and surprise rewards",
   },
   {
     title: "No deposit.",
