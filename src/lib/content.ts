@@ -10,7 +10,7 @@ export const features = [
   },
   {
     title: "Game Room.",
-    body: "Stake your slabs, not your crypto. Pokémon Blackjack: draw slabs, add up HP, closest to 400 without busting wins. Slab Battles: your slab vs the house — type weakness or a battle stat decides. Win USDC and keep your slab. Or bet on your rip: call the type or the grade of your next pull, priced from real odds.",
+    body: "Put your slabs in play, not your crypto. Pokémon Blackjack: draw slabs, add up HP, closest to 400 without busting wins. Slab Battles: your slab vs the house — type weakness or a battle stat decides. Win USDC and keep your slab. Or bet on your rip: call the type or the grade of your next pull, priced from real odds.",
   },
   {
     title: "Cashback.",
@@ -64,19 +64,19 @@ export const riskDisclaimer: LegalBlock = {
     {
       title: "1. What Arkeos Is",
       body: [
-        `Arkeos ("we," "us") is a collectibles gaming app for tokenized trading cards on Solana. Pokéballs opened on Arkeos are provided by Collector Crypt, which performs the rip; Arkeos provides the interface and the games, quests, and rewards around it. Game Room games, quests, and rewards are Arkeos features. Game payouts are paid in USDC from an Arkeos wallet. Slabs you stake in Game Room games are held by Arkeos for the duration of the game and transfer to Arkeos if you lose. Outside of Game Room games, we do not custody your slabs, and we do not issue the Pokéballs.`,
+        `Arkeos ("we," "us") is a collectibles gaming app for tokenized trading cards on Solana. Pokéballs opened on Arkeos are provided by Collector Crypt, which performs the rip; Arkeos provides the interface and the games, quests, and rewards around it. Game Room games, quests, and rewards are Arkeos features. Game payouts are paid in USDC from an Arkeos wallet. Slabs you put into Game Room games are held by Arkeos for the duration of the game and transfer to Arkeos if you lose. Outside of Game Room games, we do not custody your slabs, and we do not issue the Pokéballs.`,
       ],
     },
     {
       title: "2. Data Is Informational Only — Not a Guarantee",
       body: [
-        `Expected value (EV), profit odds, rarity odds, and slab prices shown on Arkeos are figures at a point in time. They describe averages, not a promise for any single rip, call, or sale. A Pokéball can still return less than you paid. A Game Room call can miss, and a miss keeps the stake. In slab-staking Game Room games, a loss means the slab you staked transfers to Arkeos. Past results are not indicative of future outcomes. We make reasonable efforts to keep figures current but do not warrant that any figure is complete, error-free, or live at the moment you act on it.`,
+        `Expected value (EV), profit odds, rarity odds, and slab prices shown on Arkeos are figures at a point in time. They describe averages, not a promise for any single rip, call, or sale. A Pokéball can still return less than you paid. A Game Room call can miss, and a miss keeps the stake. In Game Room slab games, a loss means the slab you put in transfers to Arkeos. Past results are not indicative of future outcomes. We make reasonable efforts to keep figures current but do not warrant that any figure is complete, error-free, or live at the moment you act on it.`,
       ],
     },
     {
       title: "3. Gacha Mechanics Involve Randomness and Real Financial Risk",
       body: [
-        "Opening a Pokéball is a randomized mechanic. You may receive a slab worth less than you paid. Game Room games are optional bets on the next rip, priced so the game has an edge. Slab-staking Game Room games let you stake a slab you pulled against the house: win and you keep your slab and earn USDC; lose and the slab transfers to Arkeos. No feature of Arkeos, including EV, profit odds, quests, or rewards, removes that risk or guarantees a profit. Only spend — and only stake — what you can afford to lose.",
+        "Opening a Pokéball is a randomized mechanic. You may receive a slab worth less than you paid. Game Room games are optional bets on the next rip, priced so the game has an edge. Game Room slab games let you put a slab you pulled in play against the house: win and you keep your slab and earn USDC; lose and the slab transfers to Arkeos. No feature of Arkeos, including EV, profit odds, quests, or rewards, removes that risk or guarantees a profit. Only spend — and only play — what you can afford to lose.",
       ],
     },
     {
@@ -114,7 +114,7 @@ export const termsOfService: LegalBlock = {
     {
       title: "1. What Arkeos Is",
       body: [
-        "Arkeos is a collectibles gaming app for tokenized trading cards on Solana. Pokéballs are provided by Collector Crypt and opened through Arkeos. Game Room games, quests, and rewards are ours. We do not issue the Pokéballs. Slabs staked in Game Room games are held by Arkeos during play and transfer to Arkeos on a loss; outside of Game Room games, we do not custody your slabs. See the Risk Disclaimer for how rips, Game Room games, and the figures on the site can lose you money.",
+        "Arkeos is a collectibles gaming app for tokenized trading cards on Solana. Pokéballs are provided by Collector Crypt and opened through Arkeos. Game Room games, quests, and rewards are ours. We do not issue the Pokéballs. Slabs put into Game Room games are held by Arkeos during play and transfer to Arkeos on a loss; outside of Game Room games, we do not custody your slabs. See the Risk Disclaimer for how rips, Game Room games, and the figures on the site can lose you money.",
       ],
     },
     {
@@ -187,7 +187,7 @@ export const privacyPolicy: LegalBlock = {
     {
       title: "2. What We Don't Collect",
       body: [
-        "We don't collect private keys or seed phrases, and we don't custody your funds. Slabs you stake in Game Room games are held by Arkeos for the duration of the game and transfer to Arkeos if you lose; outside of Game Room games, we do not custody your slabs. We don't require KYC to join the waitlist.",
+        "We don't collect private keys or seed phrases, and we don't custody your funds. Slabs you put into Game Room games are held by Arkeos for the duration of the game and transfer to Arkeos if you lose; outside of Game Room games, we do not custody your slabs. We don't require KYC to join the waitlist.",
       ],
     },
     {
