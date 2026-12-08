@@ -29,7 +29,7 @@ export function AppShell({
   return (
     <div
       data-app-theme={theme}
-      className="app-shell relative min-h-dvh text-[#1a120c]"
+      className="app-shell relative min-h-dvh bg-black text-[#1a120c]"
     >
       <AppBackground theme={theme} />
       <TopBar />
@@ -64,7 +64,7 @@ function AppBackground({ theme }: { theme: AppTheme }) {
  * once it is gone. */
 function TopBar() {
   return (
-    <header className="relative z-40">
+    <header className="relative z-40 bg-[#0b1233]">
       <div className="mx-auto flex w-full max-w-[1840px] items-center gap-3 px-3 py-2 sm:px-5 sm:py-3">
         <Link
           to="/app"
@@ -273,6 +273,9 @@ function AppFooter() {
               alt="Arkeos — Collectibles Gaming App."
               className="w-[320px] max-w-full sm:w-[420px]"
             />
+            <p className="mt-4 font-display text-xl tracking-wide text-white sm:text-2xl">
+              COLLECTIBLES GAMING APP.
+            </p>
           </div>
           <nav aria-label="Platform guide">
             <h3 className="font-display text-xl tracking-wide">

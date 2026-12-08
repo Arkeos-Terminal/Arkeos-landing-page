@@ -144,6 +144,42 @@
     text-shadow: 0.06em 0.07em 0 #14110f;
   }
 
+  /* Dark version of the pop headline: black letters with a white
+     outline, for display type sitting on a light card (the native
+     VIP progress card). Same heavy weight as .headline-pop inside
+     .app-shell. */
+  .headline-pop-dark {
+    color: #14110f;
+    -webkit-text-stroke: 0.06em #fff;
+    paint-order: stroke fill;
+    text-shadow: 0.05em 0.06em 0 #fff;
+  }
+
+  .app-shell .headline-pop-dark {
+    -webkit-text-stroke: 0.13em #fff;
+    text-shadow: 0.06em 0.07em 0 #fff;
+  }
+
+  /* Candy-cane fill for the native VIP progress bar: diagonal
+     red/white stripes, like the mockup's barber-pole fill. The fill
+     width is set inline (a percentage), so the bar updates. */
+  .vip-candy {
+    background: repeating-linear-gradient(
+      -45deg,
+      #e30613 0 14px,
+      #ffffff 14px 28px
+    );
+  }
+
+  /* Winter scene for the home page top (header area through Continue
+     Playing). The mockup is black below Continue Playing, so the
+     winter scene lives only on this wrapper — not a fixed full-page
+     background. The image is the high-res Canva export (2560px),
+     so it stays crisp at desktop width. */
+  .winter-top {
+    background: url("/app/bg-christmas.jpg") center top / cover no-repeat;
+  }
+
   /* Footer snow blends: the icicle strip's top edge and the snow ledge's
      bottom edge fade out so neither reads as a hard horizontal cut
      against the sky above / the black footer below. */
@@ -241,7 +277,11 @@
 
 /* The user's Christmas winter scene — fixed, content scrolls over it. */
 .app-bg-christmas {
-  background: url("/app/bg-christmas.png") center top / cover no-repeat;
+  /* RESTART (Dec 8): the mockup is black below Continue Playing, so the
+     winter scene is NOT a fixed full-page background any more. It lives
+     on the home page's top wrapper (.winter-top) only. This layer stays
+     as plain black so the page behind the content is black. */
+  background: #000;
 }
 
 .app-bg-game-room {
