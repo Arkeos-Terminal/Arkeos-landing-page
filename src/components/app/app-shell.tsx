@@ -108,8 +108,8 @@ function TopBar() {
 /* Desktop icon rail (left) — his rail image, with invisible link      */
 /* zones over each icon. Icon centers measured from the asset          */
 /* (121x662): bolt 70, ball 225, pad 335, scroll 455, gift 565.      */
-/* The active icon gets the pink circle from the mockup: a pink disc   */
-/* blended (multiply) over the white pill, so the black icon stays.    */
+/* The rail is a capsule (50px rounding, clipped by the wrapper) and   */
+/* carries no active-state disc — his mockup's rail is plain white.    */
 /* ------------------------------------------------------------------ */
 
 const RAIL = [
@@ -126,7 +126,7 @@ function IconRail({ active }: { active?: string }) {
       aria-label="App sections"
       className="sticky top-4 hidden md:block"
     >
-      <div className="relative w-[84px]">
+      <div className="relative w-[84px] overflow-hidden rounded-[50px]">
         <img
           src="/app/icon-rail.png"
           alt=""
@@ -147,14 +147,7 @@ function IconRail({ active }: { active?: string }) {
                 top: `calc(${item.center * 100}% - 36px)`,
                 height: 72,
               }}
-            >
-              {isActive ? (
-                <span
-                  aria-hidden="true"
-                  className="absolute left-1/2 top-1/2 size-14 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#ff0082] mix-blend-multiply"
-                />
-              ) : null}
-            </Link>
+            />
           );
         })}
       </div>
@@ -178,17 +171,13 @@ function RailCrop({ y, active }: { y: number; active?: boolean }) {
   const imgH = 662 * CROP_SCALE;
   return (
     <span
-      className={cn(
-        "block overflow-hidden rounded-full",
-        active && "bg-[#ff0082]",
-      )}
+      className="block overflow-hidden rounded-full"
       style={{ width: CROP_BOX, height: CROP_BOX }}
     >
       <img
         src="/app/icon-rail.png"
         alt=""
         aria-hidden="true"
-        className={active ? "mix-blend-multiply" : undefined}
         style={{
           width: imgW,
           height: imgH,
@@ -259,8 +248,12 @@ function MobileTabBar({ active }: { active?: string }) {
 
 /* ------------------------------------------------------------------ */
 /* Footer — his icicle strip, footer wordmark, social pill, and snow   */
-/* ledge. The social pill is one image; its two halves link to X and  */
-/* email.                                                              */
+/* ledge. The icicles lie ON the footer like a roof: the black block   */
+/* slides up underneath them (z-10 icicles over it) and its top edge   */
+/* hides behind the drift. The snow ledge is the last thing on the     */
+/* page — no black under it — and the black block's bottom edge fades  */
+/* out into it. The social pill is one image; its two halves link to  */
+/* X and email.                                                        */
 /* ------------------------------------------------------------------ */
 
 function AppFooter() {
@@ -270,26 +263,26 @@ function AppFooter() {
         src="/app/icicles.png"
         alt=""
         aria-hidden="true"
-        className="snow-fade-top block w-full"
+        className="snow-fade-top relative z-10 block w-full"
       />
-      <div className="footer-fade-top relative -mt-6 bg-[#0b0b0f] px-4 pb-10 pt-12 text-white">
-        <div className="mx-auto grid w-full max-w-[1840px] gap-8 sm:grid-cols-[1.4fr_1fr_1fr]">
+      <div className="footer-fade-bottom relative -mt-12 bg-[#0b0b0f] px-8 pb-10 pt-12 text-white sm:px-12">
+        <div className="mx-auto grid w-full max-w-[1840px] gap-10 sm:grid-cols-[1.4fr_1fr_1fr] lg:gap-16">
           <div>
             <img
               src="/app/footer-logo.png"
               alt="Arkeos — Collectibles Gaming App."
-              className="w-[300px] max-w-full sm:w-[380px]"
+              className="w-[320px] max-w-full sm:w-[420px]"
             />
-            <p className="mt-4 max-w-xs text-xs leading-relaxed text-white/60">
+            <p className="mt-4 max-w-xs text-sm leading-relaxed text-white/60">
               Preview build — demo data only. No real rips, bets, or payouts
               yet.
             </p>
           </div>
           <nav aria-label="Platform guide">
-            <h3 className="font-display text-sm tracking-wide">
+            <h3 className="font-display text-base tracking-wide sm:text-lg">
               PLATFORM GUIDE
             </h3>
-            <ul className="mt-3 space-y-2 text-sm text-white/80">
+            <ul className="mt-3 space-y-2 text-base text-white/80">
               <li>
                 <Link to="/app/pokeballs" className="hover:text-white hover:underline">
                   Pokeballs
@@ -318,8 +311,8 @@ function AppFooter() {
             </ul>
           </nav>
           <div>
-            <h3 className="font-display text-sm tracking-wide">SUPPORT</h3>
-            <ul className="mt-3 space-y-2 text-sm text-white/80">
+            <h3 className="font-display text-base tracking-wide sm:text-lg">SUPPORT</h3>
+            <ul className="mt-3 space-y-2 text-base text-white/80">
               <li>
                 <Link to="/docs" className="hover:text-white hover:underline">
                   Docs
@@ -356,12 +349,12 @@ function AppFooter() {
           </div>
         </div>
       </div>
-      <div className="relative -mt-16 bg-[#0b0b0f] pb-20 md:-mt-24 md:pb-4">
+      <div className="relative -mt-12 md:-mt-16">
         <img
           src="/app/snow-ledge.png"
           alt=""
           aria-hidden="true"
-          className="snow-fade-bottom block w-full"
+          className="block w-full"
         />
       </div>
     </footer>

@@ -7,7 +7,10 @@ import { POKEBALLS } from "@/lib/app/mock-data";
  *
  * Every visual is one of the user's own assets (public/app/*), used as-is.
  * No redrawn SVGs, no generated art. Composite images (hero, VIP bar,
- * banners, quest/raffle cards) carry their own text baked in.
+ * banners) carry their own text baked in; the Quests and Raffles cards
+ * are rebuilt as native components (Dec 8) so their rows and the ENTER
+ * NOW button are hoverable — the reward icons and raffles artwork are
+ * still his art, cropped from his cards.
  * Live text is Borsok (display) / Nunito (body) with the thick black
  * outline from the mockup; the ">" chevron is a literal Borsok glyph.
  */
@@ -130,7 +133,7 @@ function PokeballsRow() {
           POKEBALLS {">"}
         </h2>
       </Link>
-      <div className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-4 sm:gap-6">
+      <div className="mt-2 grid grid-cols-2 gap-6 sm:grid-cols-4 sm:gap-4">
         {row.map((ball) => (
           <Link
             key={ball.id}
@@ -140,9 +143,9 @@ function PokeballsRow() {
             <img
               src={BALL_IMG[ball.art]}
               alt={`${ball.name} Pokéball — $${ball.price}`}
-              className="w-44 transition-transform duration-150 group-hover:scale-105 group-active:scale-95 sm:w-56"
+              className="w-full max-w-[320px] transition-all duration-150 group-hover:scale-110 group-hover:drop-shadow-[0_14px_20px_rgba(0,0,0,0.45)] group-active:scale-95"
             />
-            <span className="rounded-pill border-2 border-black bg-white px-5 py-2 font-display text-base shadow-[3px_3px_0_#14110f] sm:text-lg">
+            <span className="rounded-pill border-2 border-black bg-white px-6 py-2.5 font-display text-base shadow-[3px_3px_0_#14110f] transition-transform group-hover:scale-105 sm:text-lg lg:text-xl">
               {ball.name.toUpperCase()} {ball.price}
             </span>
           </Link>
@@ -183,35 +186,93 @@ function GameRoomBanners() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Quests + Raffles — composite cards, used as-is.                     */
+/* Quests + Raffles — real components, not images, so the quest rows   */
+/* and the ENTER NOW button are hoverable and the text is crisp. The   */
+/* reward icons are his art, cropped from his quests card; the raffles */
+/* artwork is his card with the header and the baked-in button removed */
+/* (the live header + button replace them). Both cards share one grid  */
+/* row, so they are always the same height.                           */
 /* ------------------------------------------------------------------ */
+
+const QUESTS = [
+  { name: "PULL A WATER TYPE", bg: "#0d99ff" },
+  { name: "BUST OR GLORY", bg: "#ff0082" },
+  { name: "CALLED IT", bg: "#39cb08" },
+] as const;
 
 function QuestsAndRaffles() {
   return (
     <section
-      className="grid items-start gap-4 md:grid-cols-2"
+      className="grid items-stretch gap-4 md:grid-cols-2"
       aria-label="Quests and raffles"
     >
-      <Link
-        to="/app/quests"
-        className="block transition-transform hover:scale-[1.01]"
-      >
-        <img
-          src="/app/quests-card.png"
-          alt="Quests: Pull a Water Type, Bust or Glory, Called It — each pays 500 XP plus 1 raffle ticket"
-          className="block w-full"
-        />
+      <QuestsCard />
+      <RafflesCard />
+    </section>
+  );
+}
+
+function QuestsCard() {
+  return (
+    <div className="flex h-full flex-col rounded-[2rem] bg-[#ebebeb] p-5 sm:p-7">
+      <Link to="/app/quests" className="group inline-block self-start">
+        <h2 className="headline-pop-dark font-display text-[clamp(1.875rem,3.2vw,3.75rem)] transition-transform group-hover:translate-x-1">
+          QUESTS {">"}
+        </h2>
+      </Link>
+      <div className="mt-5 flex flex-1 flex-col justify-between gap-3">
+        {QUESTS.map((quest) => (
+          <Link
+            key={quest.name}
+            to="/app/quests"
+            className="group flex items-center gap-3"
+          >
+            <span
+              className="flex-1 rounded-full border-2 border-black px-5 py-3.5 font-display text-xl text-white shadow-[3px_3px_0_#14110f] transition-all duration-150 group-hover:scale-[1.02] group-hover:brightness-110 sm:text-2xl"
+              style={{ backgroundColor: quest.bg }}
+            >
+              <span className="headline-pop">{quest.name}</span>
+            </span>
+            <img
+              src="/app/icon-ticket.png"
+              alt="1 raffle ticket"
+              className="size-11 shrink-0 transition-transform duration-150 group-hover:scale-110 sm:size-14"
+            />
+            <img
+              src="/app/icon-star.png"
+              alt="500 XP"
+              className="size-11 shrink-0 transition-transform duration-150 group-hover:scale-110 sm:size-14"
+            />
+          </Link>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function RafflesCard() {
+  return (
+    <div className="relative aspect-[613/282] h-full overflow-hidden rounded-[2rem]">
+      <img
+        src="/app/raffles-art.png"
+        alt="December Grail Raffle — slabs and gifts"
+        className="absolute inset-0 h-full w-full object-cover"
+      />
+      <Link to="/app/rewards" className="group absolute left-5 top-4">
+        <h2 className="headline-pop font-display text-[clamp(1.875rem,3.2vw,3.75rem)] transition-transform group-hover:translate-x-1">
+          RAFFLES {">"}
+        </h2>
       </Link>
       <Link
         to="/app/rewards"
-        className="block transition-transform hover:scale-[1.01]"
+        aria-label="Enter the December Grail Raffle now"
+        className="absolute transition-all duration-150 hover:scale-105 hover:brightness-110 active:scale-95"
+        style={{ left: "7%", top: "58%", width: "44%", height: "27%" }}
       >
-        <img
-          src="/app/raffles-card.png"
-          alt="Raffles: December Grail Raffle, draws December 31 — enter now"
-          className="block w-full"
-        />
+        <span className="flex h-full w-full items-center justify-center rounded-full border-2 border-black bg-[#ff0082] font-display text-xl text-white shadow-[3px_3px_0_#14110f] sm:text-2xl lg:text-3xl">
+          <span className="headline-pop">ENTER NOW</span>
+        </span>
       </Link>
-    </section>
+    </div>
   );
 }
