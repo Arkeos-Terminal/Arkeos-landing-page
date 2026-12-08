@@ -40,6 +40,21 @@ function SectionTitle({ children }: { children: ReactNode }) {
   );
 }
 
+/**
+ * The ">" chevron. Borsok's own ">" glyph is small and thin next to its
+ * chunky letters (measured in the font: ~60% of cap height), which is why
+ * the first rebuild rendered a small chevron. Scale it to 1.5em so it
+ * reads as big and bold as the title text — still the Borsok glyph,
+ * just sized up like the mockup.
+ */
+function Chev() {
+  return (
+    <span aria-hidden="true" className="ml-1 inline-block text-[1.5em] leading-none">
+      {">"}
+    </span>
+  );
+}
+
 /** Rounded black-outlined frame for the user's composite images. */
 function ImgFrame({
   src,
@@ -100,7 +115,7 @@ function ContinuePlaying() {
     <section aria-label="Continue playing">
       <Link to="/app/game-room" className="group block">
         <h2 className="headline-pop font-display text-2xl transition-transform group-hover:translate-x-1 sm:text-3xl">
-          CONTINUE PLAYING {">"}
+          CONTINUE PLAYING <Chev />
         </h2>
         <div className="mt-3">
           <ImgFrame
@@ -123,7 +138,7 @@ function PokeballsRow() {
     <section aria-label="Pokéballs">
       <Link to="/app/pokeballs" className="group inline-block">
         <h2 className="headline-pop font-display text-2xl transition-transform group-hover:translate-x-1 sm:text-3xl">
-          POKEBALLS {">"}
+          POKEBALLS <Chev />
         </h2>
       </Link>
       <div className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-4 sm:gap-6">
@@ -157,7 +172,7 @@ function GameRoomBanners() {
     <section aria-label="Game Room">
       <Link to="/app/game-room" className="group inline-block">
         <h2 className="headline-pop font-display text-2xl transition-transform group-hover:translate-x-1 sm:text-3xl">
-          GAME ROOM {">"}
+          GAME ROOM <Chev />
         </h2>
       </Link>
       <div className="mt-4 flex flex-col gap-4">

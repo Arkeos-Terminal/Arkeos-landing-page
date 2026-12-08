@@ -136,6 +136,14 @@
     text-shadow: 0.05em 0.06em 0 #14110f;
   }
 
+  /* App section titles get the mockup's HEAVY outline — scoped to the app
+     so the landing hero (which the user already approved at 0.06em) is
+     untouched. Measured against his Canva headers: ~0.13em stroke. */
+  .app-shell .headline-pop {
+    -webkit-text-stroke: 0.13em #14110f;
+    text-shadow: 0.06em 0.07em 0 #14110f;
+  }
+
   .font-display {
     font-family: var(--font-display);
     font-weight: 400;

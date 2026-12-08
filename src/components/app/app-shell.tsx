@@ -87,7 +87,7 @@ function TopBar() {
           <img
             src="/app/bell.png"
             alt="Notifications, 1 unread"
-            className="size-10"
+            className="size-12"
           />
           <img
             src="/app/avatar.png"
