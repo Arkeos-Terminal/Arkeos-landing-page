@@ -144,6 +144,18 @@
     text-shadow: 0.06em 0.07em 0 #14110f;
   }
 
+  /* Footer snow blends: the icicle strip's top edge and the snow ledge's
+     bottom edge fade out so neither reads as a hard horizontal cut
+     against the sky above / the black footer below. */
+  .snow-fade-top {
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 32%);
+    mask-image: linear-gradient(to bottom, transparent 0, #000 32%);
+  }
+  .snow-fade-bottom {
+    -webkit-mask-image: linear-gradient(to top, transparent 0, #000 32%);
+    mask-image: linear-gradient(to top, transparent 0, #000 32%);
+  }
+
   .font-display {
     font-family: var(--font-display);
     font-weight: 400;

@@ -34,28 +34,17 @@ export function HomePage() {
 
 function SectionTitle({ children }: { children: ReactNode }) {
   return (
-    <h2 className="headline-pop font-display text-2xl sm:text-3xl">
+    <h2 className="headline-pop font-display text-[clamp(1.875rem,3.2vw,3.75rem)]">
       {children}
     </h2>
   );
 }
 
-/**
- * The ">" chevron. Borsok's own ">" glyph is small and thin next to its
- * chunky letters (measured in the font: ~60% of cap height), which is why
- * the first rebuild rendered a small chevron. Scale it to 1.5em so it
- * reads as big and bold as the title text — still the Borsok glyph,
- * just sized up like the mockup.
- */
-function Chev() {
-  return (
-    <span aria-hidden="true" className="ml-1 inline-block text-[1.5em] leading-none">
-      {">"}
-    </span>
-  );
-}
-
-/** Rounded black-outlined frame for the user's composite images. */
+/** Rounded frame for the user's composite images — no border, no shadow.
+ * The mockup's cards sit clean on the background; the old frame's black
+ * border + hard offset shadow is what made them look boxed in. The images
+ * themselves were also de-shadowed (their baked-in Canva shadow + the
+ * hero/VIP hairline border were stripped), so nothing dark rims them now. */
 function ImgFrame({
   src,
   alt,
@@ -64,7 +53,7 @@ function ImgFrame({
   alt: string;
 }) {
   return (
-    <div className="overflow-hidden rounded-[2rem] border-2 border-black shadow-[5px_5px_0_rgb(20_17_15/0.25)]">
+    <div className="overflow-hidden rounded-[2rem]">
       <img src={src} alt={alt} className="block w-full" />
     </div>
   );
@@ -114,8 +103,8 @@ function ContinuePlaying() {
   return (
     <section aria-label="Continue playing">
       <Link to="/app/game-room" className="group block">
-        <h2 className="headline-pop font-display text-2xl transition-transform group-hover:translate-x-1 sm:text-3xl">
-          CONTINUE PLAYING <Chev />
+        <h2 className="headline-pop font-display text-[clamp(1.875rem,3.2vw,3.75rem)] transition-transform group-hover:translate-x-1">
+          CONTINUE PLAYING {">"}
         </h2>
         <div className="mt-3">
           <ImgFrame
@@ -137,8 +126,8 @@ function PokeballsRow() {
   return (
     <section aria-label="Pokéballs">
       <Link to="/app/pokeballs" className="group inline-block">
-        <h2 className="headline-pop font-display text-2xl transition-transform group-hover:translate-x-1 sm:text-3xl">
-          POKEBALLS <Chev />
+        <h2 className="headline-pop font-display text-[clamp(1.875rem,3.2vw,3.75rem)] transition-transform group-hover:translate-x-1">
+          POKEBALLS {">"}
         </h2>
       </Link>
       <div className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-4 sm:gap-6">
@@ -151,9 +140,9 @@ function PokeballsRow() {
             <img
               src={BALL_IMG[ball.art]}
               alt={`${ball.name} Pokéball — $${ball.price}`}
-              className="w-40 transition-transform duration-150 group-hover:scale-105 group-active:scale-95 sm:w-48"
+              className="w-44 transition-transform duration-150 group-hover:scale-105 group-active:scale-95 sm:w-56"
             />
-            <span className="rounded-pill border-2 border-black bg-white px-4 py-1.5 font-display text-sm shadow-[3px_3px_0_#14110f] sm:text-base">
+            <span className="rounded-pill border-2 border-black bg-white px-5 py-2 font-display text-base shadow-[3px_3px_0_#14110f] sm:text-lg">
               {ball.name.toUpperCase()} {ball.price}
             </span>
           </Link>
@@ -171,8 +160,8 @@ function GameRoomBanners() {
   return (
     <section aria-label="Game Room">
       <Link to="/app/game-room" className="group inline-block">
-        <h2 className="headline-pop font-display text-2xl transition-transform group-hover:translate-x-1 sm:text-3xl">
-          GAME ROOM <Chev />
+        <h2 className="headline-pop font-display text-[clamp(1.875rem,3.2vw,3.75rem)] transition-transform group-hover:translate-x-1">
+          GAME ROOM {">"}
         </h2>
       </Link>
       <div className="mt-4 flex flex-col gap-4">

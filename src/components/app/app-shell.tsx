@@ -33,7 +33,7 @@ export function AppShell({
     >
       <AppBackground theme={theme} />
       <TopBar />
-      <div className="relative z-10 mx-auto flex w-full max-w-6xl items-start gap-4 px-3 pt-4 sm:px-5">
+      <div className="relative z-10 mx-auto flex w-full max-w-[1640px] items-start gap-4 px-3 pt-4 sm:px-5">
         <IconRail active={active} />
         <main className="min-w-0 flex-1 pb-28 md:pb-12">{children}</main>
       </div>
@@ -58,10 +58,14 @@ function AppBackground({ theme }: { theme: AppTheme }) {
 /* Top bar — his wordmark + pill images, as designed.                  */
 /* ------------------------------------------------------------------ */
 
+/* Top bar — his wordmark + pill images, as designed. Transparent, like the
+ * mockup: the header is the background itself, not a navy bar. It scrolls
+ * away with the page (static); the icon rail and mobile tab bar carry nav
+ * once it is gone. */
 function TopBar() {
   return (
-    <header className="sticky top-0 z-40 border-b-2 border-black/60 bg-[#0a1a3d]/85 backdrop-blur">
-      <div className="mx-auto flex w-full max-w-6xl items-center gap-3 px-3 py-2 sm:px-5">
+    <header className="relative z-40">
+      <div className="mx-auto flex w-full max-w-[1640px] items-center gap-3 px-3 py-2 sm:px-5 sm:py-3">
         <Link
           to="/app"
           className="flex shrink-0 items-center"
@@ -70,29 +74,29 @@ function TopBar() {
           <img
             src="/app/logo-wordmark.png"
             alt="Arkeos"
-            className="h-10 w-auto sm:h-24"
+            className="h-12 w-auto sm:h-28"
           />
         </Link>
         <img
           src="/app/search-pill.png"
           alt="Search"
-          className="mx-auto hidden h-[46px] w-auto sm:block"
+          className="mx-auto hidden h-[52px] w-auto sm:block lg:h-[60px]"
         />
         <div className="ml-auto flex items-center gap-2 sm:ml-0">
           <img
             src="/app/wallet-pill.png"
             alt="Wallet balance $2,375.81"
-            className="h-[42px] w-auto sm:h-[46px]"
+            className="h-[52px] w-auto sm:h-[60px]"
           />
           <img
             src="/app/bell.png"
             alt="Notifications, 1 unread"
-            className="size-12"
+            className="size-12 sm:size-14"
           />
           <img
             src="/app/avatar.png"
             alt="Profile"
-            className="size-10 rounded-full border-2 border-black object-cover sm:size-12"
+            className="size-12 rounded-full border-2 border-black object-cover sm:size-14"
           />
         </div>
       </div>
@@ -120,9 +124,9 @@ function IconRail({ active }: { active?: string }) {
   return (
     <nav
       aria-label="App sections"
-      className="sticky top-32 hidden md:block"
+      className="sticky top-4 hidden md:block"
     >
-      <div className="relative w-[76px]">
+      <div className="relative w-[84px]">
         <img
           src="/app/icon-rail.png"
           alt=""
@@ -140,14 +144,14 @@ function IconRail({ active }: { active?: string }) {
               aria-current={isActive ? "page" : undefined}
               className="absolute left-0 w-full"
               style={{
-                top: `calc(${item.center * 100}% - 32px)`,
-                height: 64,
+                top: `calc(${item.center * 100}% - 36px)`,
+                height: 72,
               }}
             >
               {isActive ? (
                 <span
                   aria-hidden="true"
-                  className="absolute left-1/2 top-1/2 size-12 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#ff0082] mix-blend-multiply"
+                  className="absolute left-1/2 top-1/2 size-14 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#ff0082] mix-blend-multiply"
                 />
               ) : null}
             </Link>
@@ -159,13 +163,13 @@ function IconRail({ active }: { active?: string }) {
 }
 
 /* ------------------------------------------------------------------ */
-/* Mobile 4-tab bar (bottom) — icons are crops of his rail image,     */
-/* so they are his art, not substitutes. Quests keeps the amber "!"    */
-/* bubble from the Dec 7 icon decision (Borsok glyph, not an icon).    */
-/* ------------------------------------------------------------------ */
+/* Mobile 4-tab bar (bottom) — icons are crops of his rail image,
+   so they are his art, not substitutes. Quests uses the scroll crop,
+   like the desktop rail — his mockup's Quests icon is the scroll, not
+   the amber "!" the assistant suggested on Dec 7. */
 
 /** Icon centers (y, px) in the 121x662 rail image. */
-const RAIL_CROP_Y = { ball: 225, pad: 335, gift: 565 } as const;
+const RAIL_CROP_Y = { ball: 225, pad: 335, scroll: 455, gift: 565 } as const;
 const CROP_SCALE = 0.7;
 const CROP_BOX = 44;
 
@@ -214,7 +218,7 @@ const TABS = [
     to: "/app/quests",
     id: "quests",
     label: "Quests",
-    cropY: null,
+    cropY: RAIL_CROP_Y.scroll,
   },
   {
     to: "/app/rewards",
@@ -243,13 +247,7 @@ function MobileTabBar({ active }: { active?: string }) {
                 isActive ? "text-[#ff0082]" : "text-neutral-700",
               )}
             >
-              {tab.cropY !== null ? (
-                <RailCrop y={tab.cropY} active={isActive} />
-              ) : (
-                <span className="grid size-11 place-items-center rounded-full bg-[#fab416] font-display text-2xl leading-none text-black ring-2 ring-black">
-                  !
-                </span>
-              )}
+              <RailCrop y={tab.cropY} active={isActive} />
               {tab.label}
             </Link>
           );
@@ -272,15 +270,15 @@ function AppFooter() {
         src="/app/icicles.png"
         alt=""
         aria-hidden="true"
-        className="block w-full"
+        className="snow-fade-top block w-full"
       />
       <div className="bg-[#0b0b0f] px-4 pb-10 pt-6 text-white">
-        <div className="mx-auto grid w-full max-w-6xl gap-8 sm:grid-cols-[1.4fr_1fr_1fr]">
+        <div className="mx-auto grid w-full max-w-[1640px] gap-8 sm:grid-cols-[1.4fr_1fr_1fr]">
           <div>
             <img
               src="/app/footer-logo.png"
               alt="Arkeos — Collectibles Gaming App."
-              className="w-[280px] max-w-full sm:w-[320px]"
+              className="w-[300px] max-w-full sm:w-[380px]"
             />
             <p className="mt-4 max-w-xs text-xs leading-relaxed text-white/60">
               Preview build — demo data only. No real rips, bets, or payouts
@@ -358,12 +356,12 @@ function AppFooter() {
           </div>
         </div>
       </div>
-      <div className="bg-[#0b0b0f] pb-28 md:pb-8">
+      <div className="relative -mt-16 bg-[#0b0b0f] pb-20 md:-mt-24 md:pb-4">
         <img
           src="/app/snow-ledge.png"
           alt=""
           aria-hidden="true"
-          className="block w-full"
+          className="snow-fade-bottom block w-full"
         />
       </div>
     </footer>
