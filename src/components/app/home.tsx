@@ -105,14 +105,14 @@ function HeroBanner() {
 }
 
 /* ------------------------------------------------------------------ */
-/* VIP progress — NATIVE now (Dec 8 restart), not a static image.     */
+/* VIP progress — CLEAN redesign (Dec 8, user direction).              */
 /*                                                                     */
-/* The old card was vip-progress.png: its rank, 55%, bar and          */
-/* 90,000/150,000 were baked-in pixels, so the text went blurry when  */
-/* scaled and nothing could update. This rebuilds it in HTML/CSS:     */
-/* the rank + next rank, the Phoenix/Dragon icons (his art), the      */
-/* percentage, the candy-cane bar and the XP numbers are all live     */
-/* text, so they stay crisp and the bar width follows the data.       */
+/* The user asked for this section to be redesigned from scratch: no  */
+/* candy-cane bar, no Phoenix/Dragon/XP icons — clean, simple and     */
+/* professional. So this is now just typography + one solid bar:      */
+/* the rank names in Borsok, small uppercase Nunito labels, a thin    */
+/* light-grey track with a solid brand-orange fill, the percentage    */
+/* beside the bar, and the XP numbers underneath. Nothing else.       */
 /* Demo values come from mock-data (MOCK_USER.xpTotal + TIERS); the   */
 /* percentage is tierProgress, so it updates when the XP does.        */
 /* ------------------------------------------------------------------ */
@@ -125,80 +125,55 @@ function VipProgress() {
   return (
     <section aria-label="VIP progress">
       <SectionTitle>VIP PROGRESS</SectionTitle>
-      {/* overflow-hidden is a safety net: nothing inside this card
-          (notably the Dragon icon) can ever spill out onto the pink. */}
-      <div className="mt-3 overflow-hidden rounded-[2rem] border-2 border-black bg-white p-5 shadow-[0_8px_20px_rgba(0,0,0,0.25)] sm:px-10 sm:py-6">
-        {/* Rank row */}
-        <div className="flex items-baseline justify-between gap-4">
-          <p className="headline-pop-dark min-w-0 font-display text-base sm:text-xl">
-            YOUR RANK: {vip.current.name.toUpperCase()}
-          </p>
-          <p className="headline-pop-dark min-w-0 text-right font-display text-base sm:text-xl">
-            NEXT RANK: {vip.next.name.toUpperCase()}
-          </p>
+      <div className="mt-3 rounded-[2rem] border-2 border-black bg-white p-6 shadow-[0_8px_20px_rgba(0,0,0,0.25)] sm:p-8">
+        {/* Rank row: current rank left, next rank right. No icons —
+            just the names, so the hierarchy is the typography. */}
+        <div className="flex items-start justify-between gap-4">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-neutral-500">
+              Your rank
+            </p>
+            <p className="mt-1 font-display text-2xl text-[#14110f] sm:text-3xl">
+              {vip.current.name.toUpperCase()}
+            </p>
+          </div>
+          <div className="text-right">
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-neutral-500">
+              Next rank
+            </p>
+            <p className="mt-1 font-display text-2xl text-[#14110f] sm:text-3xl">
+              {vip.next.name.toUpperCase()}
+            </p>
+          </div>
         </div>
-        {/* Bar row: Phoenix + % + candy-cane bar + Dragon.
-            The XP numbers live inside the bar's wrapper, so they sit
-            exactly under the bar's ends. This is a GRID with the bar
-            column as minmax(0,1fr): the bar is the only thing that
-            shrinks, so the Phoenix, the % and the Dragon always keep
-            their size and always stay inside the card. (A flex row
-            kept letting the Dragon get pushed out to the edge.) */}
-        <div className="mt-4 grid grid-cols-[auto_auto_minmax(0,1fr)_auto] items-center gap-3 sm:gap-4">
-          <img
-            src="/app/icon-phoenix.png"
-            alt="Phoenix"
-            className="size-9 shrink-0 sm:size-11"
-          />
-          <span className="headline-pop-dark shrink-0 font-display text-xl sm:text-2xl">
+        {/* Progress bar: thin light-grey track, solid brand-orange
+            fill, percentage beside it. No stripes, no knob. */}
+        <div className="mt-6 flex items-center gap-4">
+          <div
+            className="h-4 min-w-0 flex-1 rounded-full bg-[#ececec]"
+            role="progressbar"
+            aria-valuenow={pct}
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-label={`VIP progress: ${pct} percent to ${vip.next.name}`}
+          >
+            <div
+              className="h-full rounded-full bg-[#fa6600]"
+              style={{ width: `${pct}%` }}
+            />
+          </div>
+          <span className="shrink-0 font-display text-2xl text-[#14110f] sm:text-3xl">
             {pct}%
           </span>
-          <div className="min-w-0 flex-1">
-            <div
-              className="relative h-7 rounded-full border-2 border-black bg-[#e9e9e9] sm:h-9"
-              role="progressbar"
-              aria-valuenow={pct}
-              aria-valuemin={0}
-              aria-valuemax={100}
-              aria-label={`VIP progress: ${pct} percent to ${vip.next.name}`}
-            >
-              <div
-                className="vip-candy absolute inset-y-0 left-0 rounded-full"
-                style={{ width: `${pct}%` }}
-              />
-              <span
-                className="absolute top-1/2 size-8 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-black bg-[#e30613] shadow-[2px_2px_0_rgba(0,0,0,0.35)] sm:size-10"
-                style={{ left: `${pct}%` }}
-              />
-            </div>
-            <div className="mt-2 flex items-baseline justify-between">
-              <span className="flex items-center gap-1.5">
-                <span className="headline-pop-dark font-display text-base sm:text-xl">
-                  {currentXp.toLocaleString()}
-                </span>
-                <img
-                  src="/app/icon-xp.png"
-                  alt="XP"
-                  className="size-5 sm:size-6"
-                />
-              </span>
-              <span className="flex items-center gap-1.5">
-                <span className="headline-pop-dark font-display text-base sm:text-xl">
-                  {nextXp.toLocaleString()}
-                </span>
-                <img
-                  src="/app/icon-xp.png"
-                  alt="XP"
-                  className="size-5 sm:size-6"
-                />
-              </span>
-            </div>
-          </div>
-          <img
-            src="/app/icon-dragon.png"
-            alt="Dragon"
-            className="mr-2 size-9 shrink-0 sm:size-11"
-          />
+        </div>
+        {/* XP numbers underneath the bar. */}
+        <div className="mt-3 flex items-baseline justify-between">
+          <span className="text-base font-semibold text-neutral-600 sm:text-lg">
+            {currentXp.toLocaleString()} XP
+          </span>
+          <span className="text-base font-semibold text-neutral-600 sm:text-lg">
+            {nextXp.toLocaleString()} XP
+          </span>
         </div>
       </div>
     </section>

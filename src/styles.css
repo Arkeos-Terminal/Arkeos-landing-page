@@ -160,17 +160,6 @@
     text-shadow: 0.06em 0.07em 0 #fff;
   }
 
-  /* Candy-cane fill for the native VIP progress bar: diagonal
-     red/white stripes, like the mockup's barber-pole fill. The fill
-     width is set inline (a percentage), so the bar updates. */
-  .vip-candy {
-    background: repeating-linear-gradient(
-      -45deg,
-      #e30613 0 14px,
-      #ffffff 14px 28px
-    );
-  }
-
   /* Winter scene for the home page top (header area through Continue
      Playing). NOT USED any more — the user asked for the landing page
      background (pink sunburst, fixed) instead. Kept for reference;
