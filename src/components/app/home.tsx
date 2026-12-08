@@ -139,10 +139,12 @@ function VipProgress() {
         </div>
         {/* Bar row: Phoenix + % + candy-cane bar + Dragon.
             The XP numbers live inside the bar's wrapper, so they sit
-            exactly under the bar's ends. Icons + % are sized so the
-            row fits at every width — the Dragon was spilling out of
-            the card because the row was too crowded. */}
-        <div className="mt-4 flex items-center gap-3 sm:gap-4">
+            exactly under the bar's ends. This is a GRID with the bar
+            column as minmax(0,1fr): the bar is the only thing that
+            shrinks, so the Phoenix, the % and the Dragon always keep
+            their size and always stay inside the card. (A flex row
+            kept letting the Dragon get pushed out to the edge.) */}
+        <div className="mt-4 grid grid-cols-[auto_auto_minmax(0,1fr)_auto] items-center gap-3 sm:gap-4">
           <img
             src="/app/icon-phoenix.png"
             alt="Phoenix"
