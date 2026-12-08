@@ -127,7 +127,7 @@ function VipProgress() {
       <SectionTitle>VIP PROGRESS</SectionTitle>
       {/* overflow-hidden is a safety net: nothing inside this card
           (notably the Dragon icon) can ever spill out onto the pink. */}
-      <div className="mt-3 overflow-hidden rounded-[2rem] border-2 border-black bg-white p-5 shadow-[0_8px_20px_rgba(0,0,0,0.25)] sm:px-8 sm:py-6">
+      <div className="mt-3 overflow-hidden rounded-[2rem] border-2 border-black bg-white p-5 shadow-[0_8px_20px_rgba(0,0,0,0.25)] sm:px-10 sm:py-6">
         {/* Rank row */}
         <div className="flex items-baseline justify-between gap-4">
           <p className="headline-pop-dark min-w-0 font-display text-base sm:text-xl">
@@ -146,7 +146,7 @@ function VipProgress() {
           <img
             src="/app/icon-phoenix.png"
             alt="Phoenix"
-            className="size-10 shrink-0 sm:size-12"
+            className="size-9 shrink-0 sm:size-11"
           />
           <span className="headline-pop-dark shrink-0 font-display text-xl sm:text-2xl">
             {pct}%
@@ -195,7 +195,7 @@ function VipProgress() {
           <img
             src="/app/icon-dragon.png"
             alt="Dragon"
-            className="size-10 shrink-0 sm:size-12"
+            className="mr-2 size-9 shrink-0 sm:size-11"
           />
         </div>
       </div>
