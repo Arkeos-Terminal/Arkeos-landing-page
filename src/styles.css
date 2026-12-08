@@ -185,3 +185,96 @@
     background-image: url("/background-portrait.png");
   }
 }
+
+/* ------------------------------------------------------------------ */
+/* Arkeos app (/app) — theme layer                                    */
+/*                                                                    */
+/* The app shell renders one fixed background layer per page          */
+/* (.app-bg-*). Christmas is the current season; swapping seasons is  */
+/* a new .app-bg-* variant + one `theme` prop change on AppShell,     */
+/* not a rebuild. Each page picks its own theme (home = Christmas,    */
+/* Game Room hub = game-room, each game subpage = its game).           */
+/* ------------------------------------------------------------------ */
+
+.app-shell {
+  position: relative;
+}
+
+.app-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.app-bg-christmas {
+  background: linear-gradient(180deg, #0a2350 0%, #123a7a 45%, #0a1030 100%);
+}
+
+.app-bg-game-room {
+  background:
+    radial-gradient(90% 60% at 50% 0%, rgb(250 102 0 / 0.28) 0%, transparent 60%),
+    radial-gradient(120% 90% at 50% 110%, #0f6b3a 0%, transparent 55%),
+    linear-gradient(180deg, #2a1545 0%, #1c1033 55%, #0e0a1a 100%);
+}
+
+.app-bg-blackjack {
+  background: radial-gradient(120% 100% at 50% 20%, #0f6b3a 0%, #0a4a28 55%, #062a17 100%);
+}
+
+.app-bg-default {
+  background: linear-gradient(180deg, #101736 0%, #0a0f24 100%);
+}
+
+/* Candy-cane VIP progress fill. */
+.app-candy {
+  background: repeating-linear-gradient(
+    -45deg,
+    #e11d48 0 14px,
+    #fff 14px 28px
+  );
+}
+
+/* White card with the hard black outline used across the app. */
+.app-card {
+  background: #fff;
+  border: 2px solid #14110f;
+  border-radius: 1.5rem;
+  box-shadow: 5px 5px 0 rgb(20 17 15 / 0.18);
+}
+
+/* Pixel-style display text (Energy Call banner). */
+.app-pixel {
+  font-family: "Courier New", ui-monospace, monospace;
+  letter-spacing: 0.06em;
+}
+
+/* Falling snow on the Christmas background. */
+@keyframes app-snow-fall {
+  from {
+    transform: translateY(-8vh) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  to {
+    transform: translateY(108vh) rotate(200deg);
+    opacity: 0.9;
+  }
+}
+
+.app-snowflake {
+  position: absolute;
+  top: -6vh;
+  animation-name: app-snow-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-snowflake {
+    animation: none;
+  }
+}
