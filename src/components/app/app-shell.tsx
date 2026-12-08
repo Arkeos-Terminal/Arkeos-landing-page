@@ -265,8 +265,8 @@ function AppFooter() {
         aria-hidden="true"
         className="snow-fade-top relative z-10 block w-full"
       />
-      <div className="footer-fade-bottom relative -mt-12 bg-[#0b0b0f] px-8 pb-16 pt-12 text-white sm:px-12">
-        <div className="mx-auto grid w-full max-w-[1400px] gap-8 sm:grid-cols-[1.4fr_1fr_1fr] lg:gap-12">
+      <div className="footer-fade-bottom relative -mt-12 bg-[#0b0b0f] px-8 pb-12 pt-10 text-white sm:px-12">
+        <div className="mx-auto grid w-full max-w-[1200px] gap-8 sm:grid-cols-[1.2fr_1fr_1fr] lg:gap-12">
           <div>
             <img
               src="/app/footer-logo.png"
@@ -344,7 +344,7 @@ function AppFooter() {
             </div>
           </div>
         </div>
-        <p className="mx-auto mt-10 max-w-md text-center text-sm leading-relaxed text-white/70">
+        <p className="mx-auto mt-8 max-w-md text-center text-sm leading-relaxed text-white/70">
           Preview build — demo data only. No real rips, bets, or payouts yet.
         </p>
       </div>
