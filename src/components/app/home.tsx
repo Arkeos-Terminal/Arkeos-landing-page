@@ -143,7 +143,7 @@ function PokeballsRow() {
             <img
               src={BALL_IMG[ball.art]}
               alt={`${ball.name} Pokéball — $${ball.price}`}
-              className="w-full max-w-[320px] transition-all duration-150 group-hover:scale-110 group-hover:drop-shadow-[0_14px_20px_rgba(0,0,0,0.45)] group-active:scale-95"
+              className="w-full max-w-[340px] transition-all duration-150 group-hover:scale-110 group-hover:drop-shadow-[0_14px_20px_rgba(0,0,0,0.45)] group-active:scale-95"
             />
             <span className="rounded-pill border-2 border-black bg-white px-6 py-2.5 font-display text-base shadow-[3px_3px_0_#14110f] transition-transform group-hover:scale-105 sm:text-lg lg:text-xl">
               {ball.name.toUpperCase()} {ball.price}

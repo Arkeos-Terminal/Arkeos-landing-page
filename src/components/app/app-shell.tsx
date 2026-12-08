@@ -265,7 +265,7 @@ function AppFooter() {
         aria-hidden="true"
         className="snow-fade-top relative z-10 block w-full"
       />
-      <div className="footer-fade-bottom relative -mt-12 bg-[#0b0b0f] px-8 pb-10 pt-12 text-white sm:px-12">
+      <div className="footer-fade-bottom relative -mt-12 bg-[#0b0b0f] px-8 pb-16 pt-12 text-white sm:px-12">
         <div className="mx-auto grid w-full max-w-[1840px] gap-10 sm:grid-cols-[1.4fr_1fr_1fr] lg:gap-16">
           <div>
             <img
@@ -279,10 +279,10 @@ function AppFooter() {
             </p>
           </div>
           <nav aria-label="Platform guide">
-            <h3 className="font-display text-base tracking-wide sm:text-lg">
+            <h3 className="font-display text-xl tracking-wide">
               PLATFORM GUIDE
             </h3>
-            <ul className="mt-3 space-y-2 text-base text-white/80">
+            <ul className="mt-3 space-y-2 text-lg text-white/80">
               <li>
                 <Link to="/app/pokeballs" className="hover:text-white hover:underline">
                   Pokeballs
@@ -311,8 +311,8 @@ function AppFooter() {
             </ul>
           </nav>
           <div>
-            <h3 className="font-display text-base tracking-wide sm:text-lg">SUPPORT</h3>
-            <ul className="mt-3 space-y-2 text-base text-white/80">
+            <h3 className="font-display text-xl tracking-wide">SUPPORT</h3>
+            <ul className="mt-3 space-y-2 text-lg text-white/80">
               <li>
                 <Link to="/docs" className="hover:text-white hover:underline">
                   Docs
