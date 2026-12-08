@@ -33,7 +33,7 @@ export function AppShell({
     >
       <AppBackground theme={theme} />
       <TopBar />
-      <div className="relative z-10 mx-auto flex w-full max-w-[1640px] items-start gap-4 px-3 pt-4 sm:px-5">
+      <div className="relative z-10 mx-auto flex w-full max-w-[1840px] items-start gap-4 px-3 pt-4 sm:px-5">
         <IconRail active={active} />
         <main className="min-w-0 flex-1 pb-28 md:pb-12">{children}</main>
       </div>
@@ -65,7 +65,7 @@ function AppBackground({ theme }: { theme: AppTheme }) {
 function TopBar() {
   return (
     <header className="relative z-40">
-      <div className="mx-auto flex w-full max-w-[1640px] items-center gap-3 px-3 py-2 sm:px-5 sm:py-3">
+      <div className="mx-auto flex w-full max-w-[1840px] items-center gap-3 px-3 py-2 sm:px-5 sm:py-3">
         <Link
           to="/app"
           className="flex shrink-0 items-center"
@@ -74,7 +74,7 @@ function TopBar() {
           <img
             src="/app/logo-wordmark.png"
             alt="Arkeos"
-            className="h-12 w-auto sm:h-28"
+            className="h-10 w-auto sm:h-28"
           />
         </Link>
         <img
@@ -86,7 +86,7 @@ function TopBar() {
           <img
             src="/app/wallet-pill.png"
             alt="Wallet balance $2,375.81"
-            className="h-[52px] w-auto sm:h-[60px]"
+            className="h-[42px] w-auto sm:h-[60px]"
           />
           <img
             src="/app/bell.png"
@@ -96,7 +96,7 @@ function TopBar() {
           <img
             src="/app/avatar.png"
             alt="Profile"
-            className="size-12 rounded-full border-2 border-black object-cover sm:size-14"
+            className="size-10 rounded-full border-2 border-black object-cover sm:size-14"
           />
         </div>
       </div>
@@ -272,8 +272,8 @@ function AppFooter() {
         aria-hidden="true"
         className="snow-fade-top block w-full"
       />
-      <div className="bg-[#0b0b0f] px-4 pb-10 pt-6 text-white">
-        <div className="mx-auto grid w-full max-w-[1640px] gap-8 sm:grid-cols-[1.4fr_1fr_1fr]">
+      <div className="footer-fade-top relative -mt-6 bg-[#0b0b0f] px-4 pb-10 pt-12 text-white">
+        <div className="mx-auto grid w-full max-w-[1840px] gap-8 sm:grid-cols-[1.4fr_1fr_1fr]">
           <div>
             <img
               src="/app/footer-logo.png"

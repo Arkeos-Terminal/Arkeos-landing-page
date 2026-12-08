@@ -156,6 +156,15 @@
     mask-image: linear-gradient(to top, transparent 0, #000 32%);
   }
 
+  /* The black footer block fades in from transparent at its top edge, so
+     there is no straight horizontal cut where it meets the icicle strip
+     above it — the black dissolves upward into the drips instead. The
+     footer content starts below the fade (pt-12), so nothing is clipped. */
+  .footer-fade-top {
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 48px);
+    mask-image: linear-gradient(to bottom, transparent 0, #000 48px);
+  }
+
   .font-display {
     font-family: var(--font-display);
     font-weight: 400;
