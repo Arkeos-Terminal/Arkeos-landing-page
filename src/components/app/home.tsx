@@ -81,7 +81,7 @@ function ImgFrame({
   alt: string;
 }) {
   return (
-    <div className="overflow-hidden rounded-[2rem] shadow-[0_16px_40px_rgba(0,0,0,0.35)]">
+    <div className="overflow-hidden rounded-[2rem] shadow-[0_8px_20px_rgba(0,0,0,0.25)]">
       <img src={src} alt={alt} className="block w-full" />
     </div>
   );
@@ -125,26 +125,30 @@ function VipProgress() {
   return (
     <section aria-label="VIP progress">
       <SectionTitle>VIP PROGRESS</SectionTitle>
-      <div className="mt-3 rounded-[2rem] border-2 border-black bg-white p-5 shadow-[0_16px_40px_rgba(0,0,0,0.35)] sm:px-8 sm:py-6">
+      {/* overflow-hidden is a safety net: nothing inside this card
+          (notably the Dragon icon) can ever spill out onto the pink. */}
+      <div className="mt-3 overflow-hidden rounded-[2rem] border-2 border-black bg-white p-5 shadow-[0_8px_20px_rgba(0,0,0,0.25)] sm:px-8 sm:py-6">
         {/* Rank row */}
         <div className="flex items-baseline justify-between gap-4">
-          <p className="headline-pop-dark font-display text-lg sm:text-2xl">
+          <p className="headline-pop-dark min-w-0 font-display text-base sm:text-xl">
             YOUR RANK: {vip.current.name.toUpperCase()}
           </p>
-          <p className="headline-pop-dark font-display text-lg sm:text-2xl">
+          <p className="headline-pop-dark min-w-0 text-right font-display text-base sm:text-xl">
             NEXT RANK: {vip.next.name.toUpperCase()}
           </p>
         </div>
         {/* Bar row: Phoenix + % + candy-cane bar + Dragon.
             The XP numbers live inside the bar's wrapper, so they sit
-            exactly under the bar's ends. */}
+            exactly under the bar's ends. Icons + % are sized so the
+            row fits at every width — the Dragon was spilling out of
+            the card because the row was too crowded. */}
         <div className="mt-4 flex items-center gap-3 sm:gap-4">
           <img
             src="/app/icon-phoenix.png"
             alt="Phoenix"
-            className="size-11 shrink-0 sm:size-14"
+            className="size-10 shrink-0 sm:size-12"
           />
-          <span className="headline-pop-dark shrink-0 font-display text-2xl sm:text-3xl">
+          <span className="headline-pop-dark shrink-0 font-display text-xl sm:text-2xl">
             {pct}%
           </span>
           <div className="min-w-0 flex-1">
@@ -191,7 +195,7 @@ function VipProgress() {
           <img
             src="/app/icon-dragon.png"
             alt="Dragon"
-            className="size-11 shrink-0 sm:size-14"
+            className="size-10 shrink-0 sm:size-12"
           />
         </div>
       </div>
@@ -306,31 +310,46 @@ const QUESTS = [
 ] as const;
 
 function QuestsAndRaffles() {
+  /* Both headers sit ABOVE their cards, on the pink background, like
+     every other section header (VIP PROGRESS, POKEBALLS, GAME ROOM).
+     The QUESTS header used to sit inside the light-grey card, where
+     its white fill vanished against the light grey and only the black
+     outline showed — so it read as black while every other header
+     read as white. Up here it is white on pink, like the rest. */
   return (
     <section
-      className="grid items-stretch gap-4 md:grid-cols-2"
+      className="grid gap-4 md:grid-cols-2"
       aria-label="Quests and raffles"
     >
-      <QuestsCard />
-      <RafflesCard />
+      <div className="flex flex-col">
+        <Link to="/app/quests" className="group mb-3 inline-block self-start">
+          <h2 className="headline-pop font-display text-[clamp(1.5rem,2.4vw,2.5rem)] transition-transform group-hover:translate-x-1">
+            QUESTS {">"}
+          </h2>
+        </Link>
+        <QuestsCard />
+      </div>
+      <div className="flex flex-col">
+        <Link to="/app/rewards" className="group mb-3 inline-block self-start">
+          <h2 className="headline-pop font-display text-[clamp(1.5rem,2.4vw,2.5rem)] transition-transform group-hover:translate-x-1">
+            RAFFLES {">"}
+          </h2>
+        </Link>
+        <RafflesCard />
+      </div>
     </section>
   );
 }
 
 function QuestsCard() {
   return (
-    <div className="flex h-full flex-col rounded-[2rem] bg-[#ebebeb] p-5 shadow-[0_16px_40px_rgba(0,0,0,0.35)] sm:p-7">
-      <Link to="/app/quests" className="group inline-block self-start">
-        <h2 className="headline-pop font-display text-[clamp(1.5rem,2.4vw,2.5rem)] transition-transform group-hover:translate-x-1">
-          QUESTS {">"}
-        </h2>
-      </Link>
-      <div className="mt-5 flex flex-1 flex-col justify-between gap-3">
+    <div className="flex h-full flex-1 flex-col rounded-[2rem] bg-[#ebebeb] p-5 shadow-[0_8px_20px_rgba(0,0,0,0.25)] sm:p-7">
+      <div className="flex flex-1 flex-col justify-between gap-3">
         {QUESTS.map((quest) => (
           <Link
             key={quest.name}
             to="/app/quests"
-            className="group flex items-center gap-2"
+            className="group flex items-center gap-3"
           >
             <span
               className="flex-1 rounded-full border-2 border-black px-5 py-3.5 font-display text-xl text-white shadow-[3px_3px_0_#14110f] transition-all duration-150 group-hover:scale-[1.02] group-hover:brightness-110 sm:text-2xl"
@@ -342,12 +361,12 @@ function QuestsCard() {
               <img
                 src="/app/icon-ticket.png"
                 alt="1 raffle ticket"
-                className="size-11 transition-transform duration-150 group-hover:scale-110 sm:size-13"
+                className="size-10 transition-transform duration-150 group-hover:scale-110 sm:size-12"
               />
               <img
                 src="/app/icon-star.png"
                 alt="500 XP"
-                className="-ml-2 size-11 transition-transform duration-150 group-hover:scale-110 sm:size-13"
+                className="-ml-2 size-10 transition-transform duration-150 group-hover:scale-110 sm:size-12"
               />
             </span>
           </Link>
@@ -359,22 +378,17 @@ function QuestsCard() {
 
 function RafflesCard() {
   return (
-    <div className="relative aspect-[613/282] h-full overflow-hidden rounded-[2rem] shadow-[0_16px_40px_rgba(0,0,0,0.35)]">
+    <div className="relative aspect-[613/282] h-full flex-1 overflow-hidden rounded-[2rem] shadow-[0_8px_20px_rgba(0,0,0,0.25)]">
       <img
         src="/app/raffles-art.png"
         alt="December Grail Raffle — slabs and gifts"
         className="absolute inset-0 h-full w-full object-cover"
       />
-      <Link to="/app/rewards" className="group absolute left-5 top-4">
-        <h2 className="headline-pop font-display text-[clamp(1.5rem,2.4vw,2.5rem)] transition-transform group-hover:translate-x-1">
-          RAFFLES {">"}
-        </h2>
-      </Link>
       <Link
         to="/app/rewards"
         aria-label="Enter the December Grail Raffle now"
         className="absolute transition-all duration-150 hover:scale-105 hover:brightness-110 active:scale-95"
-        style={{ left: "28%", top: "72%", width: "44%", height: "22%" }}
+        style={{ left: "28%", top: "64%", width: "44%", height: "20%" }}
       >
         <span className="flex h-full w-full items-center justify-center rounded-full border-2 border-black bg-[#ff0082] font-display text-xl text-white shadow-[3px_3px_0_#14110f] sm:text-2xl lg:text-3xl">
           <span className="headline-pop">ENTER NOW</span>

@@ -273,9 +273,6 @@ function AppFooter() {
               alt="Arkeos — Collectibles Gaming App."
               className="w-[320px] max-w-full sm:w-[420px]"
             />
-            <p className="mt-4 font-display text-xl tracking-wide text-white sm:text-2xl">
-              COLLECTIBLES GAMING APP.
-            </p>
           </div>
           <nav aria-label="Platform guide">
             <h3 className="font-display text-xl tracking-wide">
