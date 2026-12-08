@@ -172,12 +172,11 @@
   }
 
   /* Winter scene for the home page top (header area through Continue
-     Playing). The mockup is black below Continue Playing, so the
-     winter scene lives only on this wrapper — not a fixed full-page
-     background. The image is the high-res Canva export (2560px),
-     so it stays crisp at desktop width. */
+     Playing). NOT USED any more — the user asked for the landing page
+     background (pink sunburst, fixed) instead. Kept for reference;
+     the home top wrapper no longer applies it. */
   .winter-top {
-    background: url("/app/bg-christmas.jpg") center top / cover no-repeat;
+    background: transparent;
   }
 
   /* Footer snow blends: the icicle strip's top edge and the snow ledge's
@@ -275,13 +274,12 @@
   overflow: hidden;
 }
 
-/* The user's Christmas winter scene — fixed, content scrolls over it. */
+/* The landing page background (pink sunburst) — fixed, so it stays
+   put while the content scrolls over it. This is what the user
+   asked for: the background from the landing page, not the winter
+   scene and not black. */
 .app-bg-christmas {
-  /* RESTART (Dec 8): the mockup is black below Continue Playing, so the
-     winter scene is NOT a fixed full-page background any more. It lives
-     on the home page's top wrapper (.winter-top) only. This layer stays
-     as plain black so the page behind the content is black. */
-  background: #000;
+  background: url("/background.png") center / cover no-repeat;
 }
 
 .app-bg-game-room {

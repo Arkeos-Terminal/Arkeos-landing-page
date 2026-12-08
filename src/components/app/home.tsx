@@ -43,19 +43,14 @@ const BALL_IMG: Record<string, string> = {
 export function HomePage() {
   return (
     <div className="flex flex-col gap-8 sm:gap-10">
-      {/* Winter scene: header area through Continue Playing only.
-          Below this wrapper the page is black, like the mockup. */}
-      <div className="winter-top relative -mx-3 px-3 pb-10 pt-6 sm:-mx-5 sm:px-5">
+      {/* Top sections. The background is the landing page sunburst
+          (fixed, via .app-bg-christmas) — no winter wrapper any more. */}
+      <div className="relative px-0 pb-2 pt-2">
         <div className="flex flex-col gap-8 sm:gap-10">
           <HeroBanner />
           <VipProgress />
           <ContinuePlaying />
         </div>
-        {/* The winter scene fades into the black below it. */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black to-transparent"
-        />
       </div>
       <PokeballsRow />
       <GameRoomBanners />
