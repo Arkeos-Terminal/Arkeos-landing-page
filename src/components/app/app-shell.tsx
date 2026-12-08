@@ -126,7 +126,7 @@ function IconRail({ active }: { active?: string }) {
       aria-label="App sections"
       className="sticky top-4 hidden md:block"
     >
-      <div className="relative w-[84px] overflow-hidden rounded-[50px]">
+      <div className="relative w-[110px] overflow-hidden rounded-[50px] shadow-[0_10px_30px_rgba(0,0,0,0.35)]">
         <img
           src="/app/icon-rail.png"
           alt=""
@@ -266,17 +266,13 @@ function AppFooter() {
         className="snow-fade-top relative z-10 block w-full"
       />
       <div className="footer-fade-bottom relative -mt-12 bg-[#0b0b0f] px-8 pb-16 pt-12 text-white sm:px-12">
-        <div className="mx-auto grid w-full max-w-[1840px] gap-10 sm:grid-cols-[1.4fr_1fr_1fr] lg:gap-16">
+        <div className="mx-auto grid w-full max-w-[1400px] gap-8 sm:grid-cols-[1.4fr_1fr_1fr] lg:gap-12">
           <div>
             <img
               src="/app/footer-logo.png"
               alt="Arkeos — Collectibles Gaming App."
               className="w-[320px] max-w-full sm:w-[420px]"
             />
-            <p className="mt-4 max-w-xs text-sm leading-relaxed text-white/60">
-              Preview build — demo data only. No real rips, bets, or payouts
-              yet.
-            </p>
           </div>
           <nav aria-label="Platform guide">
             <h3 className="font-display text-xl tracking-wide">
@@ -327,7 +323,7 @@ function AppFooter() {
                 </a>
               </li>
             </ul>
-            <div className="relative mt-4 w-[150px]">
+            <div className="relative mt-4 w-[180px]">
               <img
                 src="/app/social-pill.png"
                 alt="Arkeos on X and email"
@@ -348,6 +344,9 @@ function AppFooter() {
             </div>
           </div>
         </div>
+        <p className="mx-auto mt-10 max-w-md text-center text-sm leading-relaxed text-white/70">
+          Preview build — demo data only. No real rips, bets, or payouts yet.
+        </p>
       </div>
       <div className="relative -mt-12 md:-mt-16">
         <img

@@ -37,17 +37,18 @@ export function HomePage() {
 
 function SectionTitle({ children }: { children: ReactNode }) {
   return (
-    <h2 className="headline-pop font-display text-[clamp(1.875rem,3.2vw,3.75rem)]">
+    <h2 className="headline-pop font-display text-[clamp(1.5rem,2.4vw,2.5rem)]">
       {children}
     </h2>
   );
 }
 
-/** Rounded frame for the user's composite images — no border, no shadow.
- * The mockup's cards sit clean on the background; the old frame's black
- * border + hard offset shadow is what made them look boxed in. The images
- * themselves were also de-shadowed (their baked-in Canva shadow + the
- * hero/VIP hairline border were stripped), so nothing dark rims them now. */
+/** Rounded frame for the user's composite images. The mockup's cards sit
+ * clean on the background, so there is no hard border — but they do need
+ * a soft drop shadow to ground them, or they float flat on the scene.
+ * The images themselves were de-shadowed (their baked-in Canva shadow +
+ * the hero/VIP hairline border were stripped), so this soft CSS shadow
+ * is the only depth they get. */
 function ImgFrame({
   src,
   alt,
@@ -56,7 +57,7 @@ function ImgFrame({
   alt: string;
 }) {
   return (
-    <div className="overflow-hidden rounded-[2rem]">
+    <div className="overflow-hidden rounded-[2rem] shadow-[0_16px_40px_rgba(0,0,0,0.35)]">
       <img src={src} alt={alt} className="block w-full" />
     </div>
   );
@@ -106,7 +107,7 @@ function ContinuePlaying() {
   return (
     <section aria-label="Continue playing">
       <Link to="/app/game-room" className="group block">
-        <h2 className="headline-pop font-display text-[clamp(1.875rem,3.2vw,3.75rem)] transition-transform group-hover:translate-x-1">
+        <h2 className="headline-pop font-display text-[clamp(1.5rem,2.4vw,2.5rem)] transition-transform group-hover:translate-x-1">
           CONTINUE PLAYING {">"}
         </h2>
         <div className="mt-3">
@@ -129,24 +130,24 @@ function PokeballsRow() {
   return (
     <section aria-label="Pokéballs">
       <Link to="/app/pokeballs" className="group inline-block">
-        <h2 className="headline-pop font-display text-[clamp(1.875rem,3.2vw,3.75rem)] transition-transform group-hover:translate-x-1">
+        <h2 className="headline-pop font-display text-[clamp(1.5rem,2.4vw,2.5rem)] transition-transform group-hover:translate-x-1">
           POKEBALLS {">"}
         </h2>
       </Link>
-      <div className="mt-2 grid grid-cols-2 gap-6 sm:grid-cols-4 sm:gap-4">
+      <div className="mx-auto mt-2 grid w-full max-w-[1400px] grid-cols-2 gap-6 sm:grid-cols-4 sm:gap-4">
         {row.map((ball) => (
           <Link
             key={ball.id}
             to="/app/pokeballs"
-            className="group flex flex-col items-center gap-3"
+            className="group flex flex-col items-center gap-2"
           >
             <img
               src={BALL_IMG[ball.art]}
               alt={`${ball.name} Pokéball — $${ball.price}`}
-              className="w-full max-w-[420px] transition-all duration-150 group-hover:scale-110 group-hover:drop-shadow-[0_14px_20px_rgba(0,0,0,0.45)] group-active:scale-95"
+              className="w-full max-w-[300px] transition-all duration-150 group-hover:scale-110 group-hover:drop-shadow-[0_14px_20px_rgba(0,0,0,0.45)] group-active:scale-95"
             />
-            <span className="rounded-pill border-2 border-black bg-white px-6 py-2.5 font-display text-base shadow-[3px_3px_0_#14110f] transition-transform group-hover:scale-105 sm:text-lg lg:text-xl">
-              {ball.name.toUpperCase()} {ball.price}
+            <span className="rounded-pill border-2 border-black bg-white px-7 py-3 font-display text-lg shadow-[3px_3px_0_#14110f] transition-transform group-hover:scale-105 sm:text-xl">
+              {`${ball.name.toUpperCase()} $${ball.price}`}
             </span>
           </Link>
         ))}
@@ -163,7 +164,7 @@ function GameRoomBanners() {
   return (
     <section aria-label="Game Room">
       <Link to="/app/game-room" className="group inline-block">
-        <h2 className="headline-pop font-display text-[clamp(1.875rem,3.2vw,3.75rem)] transition-transform group-hover:translate-x-1">
+        <h2 className="headline-pop font-display text-[clamp(1.5rem,2.4vw,2.5rem)] transition-transform group-hover:translate-x-1">
           GAME ROOM {">"}
         </h2>
       </Link>
@@ -214,9 +215,9 @@ function QuestsAndRaffles() {
 
 function QuestsCard() {
   return (
-    <div className="flex h-full flex-col rounded-[2rem] bg-[#ebebeb] p-5 sm:p-7">
+    <div className="flex h-full flex-col rounded-[2rem] bg-[#ebebeb] p-5 shadow-[0_16px_40px_rgba(0,0,0,0.35)] sm:p-7">
       <Link to="/app/quests" className="group inline-block self-start">
-        <h2 className="headline-pop-dark font-display text-[clamp(1.875rem,3.2vw,3.75rem)] transition-transform group-hover:translate-x-1">
+        <h2 className="headline-pop font-display text-[clamp(1.5rem,2.4vw,2.5rem)] transition-transform group-hover:translate-x-1">
           QUESTS {">"}
         </h2>
       </Link>
@@ -228,21 +229,25 @@ function QuestsCard() {
             className="group flex items-center gap-3"
           >
             <span
-              className="flex-1 rounded-full border-2 border-black px-5 py-3.5 font-display text-xl text-white shadow-[3px_3px_0_#14110f] transition-all duration-150 group-hover:scale-[1.02] group-hover:brightness-110 sm:text-2xl"
+              className="flex flex-1 items-center gap-3 rounded-full border-2 border-black px-5 py-3 font-display text-xl text-white shadow-[3px_3px_0_#14110f] transition-all duration-150 group-hover:scale-[1.02] group-hover:brightness-110 sm:text-2xl"
               style={{ backgroundColor: quest.bg }}
             >
-              <span className="headline-pop">{quest.name}</span>
+              <span className="headline-pop flex-1 text-center">
+                {quest.name}
+              </span>
+              <span className="flex shrink-0 items-center gap-2">
+                <img
+                  src="/app/icon-ticket.png"
+                  alt="1 raffle ticket"
+                  className="size-10 transition-transform duration-150 group-hover:scale-110 sm:size-11"
+                />
+                <img
+                  src="/app/icon-star.png"
+                  alt="500 XP"
+                  className="size-10 transition-transform duration-150 group-hover:scale-110 sm:size-11"
+                />
+              </span>
             </span>
-            <img
-              src="/app/icon-ticket.png"
-              alt="1 raffle ticket"
-              className="size-11 shrink-0 transition-transform duration-150 group-hover:scale-110 sm:size-14"
-            />
-            <img
-              src="/app/icon-star.png"
-              alt="500 XP"
-              className="size-11 shrink-0 transition-transform duration-150 group-hover:scale-110 sm:size-14"
-            />
           </Link>
         ))}
       </div>
@@ -252,14 +257,14 @@ function QuestsCard() {
 
 function RafflesCard() {
   return (
-    <div className="relative aspect-[613/282] h-full overflow-hidden rounded-[2rem]">
+    <div className="relative aspect-[613/282] h-full overflow-hidden rounded-[2rem] shadow-[0_16px_40px_rgba(0,0,0,0.35)]">
       <img
         src="/app/raffles-art.png"
         alt="December Grail Raffle — slabs and gifts"
         className="absolute inset-0 h-full w-full object-cover"
       />
       <Link to="/app/rewards" className="group absolute left-5 top-4">
-        <h2 className="headline-pop font-display text-[clamp(1.875rem,3.2vw,3.75rem)] transition-transform group-hover:translate-x-1">
+        <h2 className="headline-pop font-display text-[clamp(1.5rem,2.4vw,2.5rem)] transition-transform group-hover:translate-x-1">
           RAFFLES {">"}
         </h2>
       </Link>
