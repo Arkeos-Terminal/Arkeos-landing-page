@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Arkeos | Home</title>
+<meta name="claude:search" content="Home screen of Arkeos, a collectibles gaming app. Shows a Christmas-themed game room banner, VIP rank progress, Pokéball pulls, slab games like Pokémon Blackjack and Slab Battles, quests and a raffle. Dark, bold, sticker-style gaming dashboard with a fixed snowy background.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+@font-face{font-family:'Borsok';src:url(/app/assets/fonts/Borsok.woff2) format('woff2');font-weight:400;font-display:block;ascent-override:83%;descent-override:17.3%;line-gap-override:0%}
+@font-face{font-family:'Nunito';src:url(/app/assets/fonts/Nunito-Bold.woff2) format('woff2');font-weight:700;font-display:block}
+:root{--hf:'Borsok','Arial Black',sans-serif;--bf:'Nunito',system-ui,sans-serif;--grey:#ececec;--pink:#ff0082;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html{background:#f58f5c;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;position:relative;min-height:100vh;overflow-x:hidden;font-family:var(--bf);font-weight:700;color:#fff;background:transparent}
+a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
+a:focus-visible,input:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+.scene{position:fixed;inset:0;z-index:-2;background:#f58f5c url(/app/assets/sun.svg) center/cover no-repeat}
+.h{font-family:var(--hf);font-weight:400;text-transform:uppercase;letter-spacing:.03em;color:#fff;-webkit-text-stroke:var(--sw,.11em) #000;paint-order:stroke fill;text-shadow:.05em .07em 0 #000}
+.card{transition:transform .15s,filter .15s}
+.card:hover{transform:translateY(-3px) scale(1.01);filter:brightness(1.08)}
+.card:active{transform:scale(.99)}
+.top{display:flex;align-items:flex-start;height:125px;padding:10px 17px 0 12px}
+.logo{width:389px;height:auto}
+.search{display:flex;align-items:center;gap:12px;flex:0 0 408px;height:63px;margin:31px 0 0 77px;padding:0 41px 7px 34px;background:url(/app/assets/pillS.webp) 0 0/100% 100% no-repeat}
+.search input{flex:1;min-width:0;border:0;background:none;font:700 20px var(--bf);color:#111}
+.search input::placeholder{color:#111;opacity:1}
+.wallet{display:flex;align-items:center;gap:12px;flex:0 0 216px;height:77px;margin:24px 0 0 55px;justify-content:center;padding:9px 16px 15px 9px;background:url(/app/assets/pillW.webp) 0 0/100% 100% no-repeat;font:400 22px var(--hf);color:#111;letter-spacing:.02em}
+.bell{position:relative;flex:0 0 62px;height:62px;margin:22px 0 0 18px;border-radius:50%;background:#f4f4f4;border:3px solid #000;box-shadow:4px 5px 0 #0007;display:grid;place-items:center}
+.bell i{position:absolute;top:8px;right:10px;width:13px;height:13px;border-radius:50%;background:#f33;border:2px solid #fff}
+.ava{position:relative;flex:0 0 86px;height:86px;margin:16px 0 0 26px}
+.ava img{position:absolute;inset:0;width:100%;height:100%}
+.ava img+img{inset:4px 8px 8px 4px;width:calc(100% - 12px);height:calc(100% - 12px);border-radius:50%;object-fit:cover}
+.rail{position:absolute;left:0;top:123px;width:128px;height:707px;z-index:3}
+.rail>img{width:100%;height:100%}
+.rail a{position:absolute;left:12px;width:98px;height:92px;border-radius:20px;transition:background .15s}
+.rail a:hover{background:#ff008238}
+.hero{display:block;position:relative;container-type:inline-size;margin:9px 0 0 140px;width:min(1210px,calc(100% - 156px))}
+.hero>img{width:100%}
+.hero .ht{position:absolute;left:4.7%;top:31%;font-size:5cqw;line-height:1;white-space:nowrap}
+.hero .hs{position:absolute;left:4.7%;top:55%;font-size:2cqw;line-height:1.28;--sw:.14em}
+.vipw{margin:36px 0 0 144px;width:min(1186px,calc(100% - 164px))}
+.t{display:flex;align-items:center;gap:10px;margin:0 0 20px;font-size:34px;line-height:1}
+.vip{margin-top:20px;padding:46px 56px 44px;border:5px solid #000;border-radius:42px;background:var(--grey);box-shadow:9px 10px 0 #000a;color:#000}
+.vg{display:grid;grid-template-columns:auto auto 1fr auto;column-gap:22px;align-items:center}
+.vt{grid-column:1/-1;display:flex;justify-content:space-between;margin-bottom:34px;font-size:26px;line-height:1;--sw:5px}
+.vg img{width:64px;height:auto}.vg .dg{width:84px}.vg b{font-size:36px;line-height:1;--sw:5px}
+.bar{position:relative;height:52px;border:4px solid #000;border-radius:30px;background:#f6f6f6;box-shadow:0 7px 0 rgba(0,0,0,.38),0 14px 18px rgba(0,0,0,.28),inset 0 6px 0 rgba(0,0,0,.14)}
+.bar i{position:absolute;inset:0 auto 0 0;border-radius:26px 0 0 26px;background:linear-gradient(#fff7,#fff0 42%,#0003),repeating-linear-gradient(115deg,#e8202c 0 22px,#fff 22px 44px)}
+.bar u{position:absolute;top:50%;width:66px;height:66px;transform:translate(-50%,-50%);border:4px solid #000;border-radius:50%;background:radial-gradient(circle at 34% 28%,#ff9d9d,#ff2a33 52%,#b3000f);box-shadow:0 7px 0 rgba(0,0,0,.4),0 13px 16px rgba(0,0,0,.35),inset -4px -6px 0 rgba(0,0,0,.2),inset 3px 4px 0 rgba(255,255,255,.35)}
+.vx{grid-column:3;display:flex;justify-content:space-between;margin-top:34px;font-size:22px;line-height:1;--sw:4px}
+.vx span{display:flex;align-items:center;gap:8px}.vx img{width:30px}
+.w{width:min(1310px,calc(100% - 20px));margin:0 auto}
+.sec{margin-top:40px}
+.sec>.t{padding-left:6.6%}
+.cp{display:block}.cp img{width:100%}
+.balls{display:grid;grid-template-columns:repeat(4,1fr);text-align:center;margin-top:-6px}
+.balls a{position:relative;display:flex;flex-direction:column;align-items:center}
+.balls a::before{content:"";position:absolute;inset:0;z-index:2}
+.balls img{width:134%;max-width:none;margin:0 -17% -2%;pointer-events:none}
+.lab{position:relative;display:flex;align-items:center;justify-content:center;min-width:214px;height:67px;margin-top:-6px;padding:0 22px;border:4px solid #000;border-radius:34px;background:var(--grey);box-shadow:4px 5px 0 #0008;font-size:28px;line-height:1;--sw:5px}
+.gr{display:grid;gap:4px}
+.qr{display:flex;margin-top:30px}
+.qb,.rf{position:relative;container-type:inline-size}
+.qb{flex:676}.rf{flex:632;margin-left:-.6%}
+.qb>img,.rf>img{width:100%}
+.qb .t,.rf .t{position:absolute;margin:0;font-size:4.4cqw}
+.qb .t{left:7.2%;top:7%}.rf .t{left:8.2%;top:7%;font-size:4.7cqw}
+.qbg{position:absolute;left:.89%;top:1.6%;width:96.2%;height:92.6%;border:5px solid #000;border-radius:5.6cqw;box-shadow:8px 9px 0 #000a;background:url(/app/assets/beach.webp) center/cover}
+.qb .p,.rf .p{position:absolute;display:flex;align-items:center;justify-content:center;border-radius:99px;line-height:1;white-space:nowrap;transition:background .15s}
+.qb .p{left:4.44%;width:72.1%;height:12.2%;font-size:4cqw;--sw:.13em}
+.qb .p:hover,.rf .p:hover{background:#ffffff30}
+.rf .p{left:9.81%;top:68.85%;width:38.92%;height:13.24%;font-size:4.2cqw;--sw:.13em}
+footer{position:relative;margin-top:50px;min-height:526px;background:#0d0d0d}
+.ice{position:absolute;left:0;right:0;top:-6px;width:100%;height:auto}
+.foot{position:absolute;left:0;right:0;bottom:0;width:100%;height:auto}
+.fg{position:relative;z-index:2;display:grid;grid-template-columns:auto auto auto;justify-content:start;gap:0;padding:138px 0 120px 60px}
+.fg>div:nth-child(1){width:705px}
+.fg>div:nth-child(2){width:296px}
+.fg img{width:413px}
+.fg h3{margin:0 0 14px;font-size:26px;--sw:4px}
+.fg ul{list-style:none;margin:0;padding:0;display:grid;gap:11px;font:700 16px var(--bf)}
+.fg li a:hover{text-decoration:underline}
+.tag{margin:6px 0 0 34px;font-size:20px;--sw:4px}
+.soc{display:inline-flex;gap:24px;align-items:center;margin-top:20px;padding:11px 28px;border:3px solid #fff9;border-radius:30px;background:#111}
+.bn{display:none}
+@media(max-width:1000px){
+.rail{display:none}.top{flex-wrap:wrap;height:auto;gap:10px;padding:12px}.logo{width:200px}.search{order:9;flex:1 1 100%;margin:0}.wallet{margin:0 0 0 auto;flex:0 0 190px;font-size:18px}.bell{margin:0}.ava{margin:0;flex:0 0 62px;height:62px}
+.hero{margin:12px 12px 0;width:calc(100% - 24px)}.vipw{margin:26px 12px 0;width:calc(100% - 24px)}
+.vip{padding:20px 16px 18px}.vg{column-gap:10px}.vt{font-size:14px;margin-bottom:14px}.vg img{width:34px}.vg .dg{width:46px}.vg b{font-size:20px}.bar{height:30px}.bar u{width:40px;height:40px}.vx{margin-top:16px;font-size:14px}
+.t{font-size:24px}.balls{grid-template-columns:1fr 1fr;row-gap:20px}.lab{min-width:0;font-size:20px;height:50px;padding:0 14px}
+.qr{flex-direction:column;gap:16px}.rf{margin:0}
+.fg{grid-template-columns:1fr 1fr;gap:28px;padding:130px 16px 190px}.fg>div:nth-child(n){width:auto}.fg>div:first-child{grid-column:1/-1}.fg img{width:260px}.tag{margin-left:20px}
+footer{min-height:0}
+.bn{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:9;justify-content:space-around;padding:10px 4px calc(10px + env(safe-area-inset-bottom,0px));background:#111;border-top:3px solid #000;font:700 13px var(--bf)}
+}
+@media(prefers-reduced-motion:reduce){.card,.card:hover,.card:active{transition:none;transform:none}}
+</style></head>
+<body>
+<div class="scene"></div>
+<header class="top">
+<a href="#home" aria-label="Arkeos home"><img class="logo" src="/app/assets/logo.webp" alt="Arkeos"></a>
+<label class="search"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="3.2" stroke-linecap="round"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6"/></svg><input type="search" placeholder="Search" aria-label="Search"></label>
+<a class="wallet card" href="#wallet" aria-label="Wallet balance"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.4" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="15" rx="3"/><path d="M2.5 9h19M16 14.5h2"/></svg>$2,375.81</a>
+<a class="bell card" href="#notifications" aria-label="Notifications, 1 unread"><svg width="32" height="32" viewBox="0 0 24 24" fill="#ff0082" stroke="#000" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0-6 6v4l-2 3h16l-2-3V9a6 6 0 0 0-6-6zM10 19a2 2 0 0 0 4 0z"/></svg><i></i></a>
+<a class="ava card" href="#profile" aria-label="Profile"><img src="/app/assets/avaR.webp" alt=""><img src="/app/assets/avaP.webp" alt=""></a>
+</header>
+<nav class="rail" aria-label="Main"><img src="/app/assets/rail.webp" alt="">
+<a href="#home" style="top:38px" aria-label="Home"></a><a href="#pokeballs" style="top:198px" aria-label="Pokéballs"></a><a href="#game-room" style="top:319px" aria-label="Game Room"></a><a href="#quests" style="top:428px" aria-label="Quests"></a><a href="#rewards" style="top:540px" aria-label="Rewards"></a></nav>
+<main>
+<a class="hero card" href="#game-room" aria-label="Enter the Game Room"><img src="/app/assets/hero.webp" alt=""><span class="h ht">Enter the game room...</span><span class="h hs">Battle and play games with<br>your slabs to win USDC.</span></a>
+<section class="vipw"><h2 class="h t" style="margin:0">VIP Progress</h2>
+<div class="vip"><div class="vg"><div class="vt h"><span>Your rank: Phoenix</span><span>Next rank: Dragon</span></div>
+<img src="/app/assets/phx.webp" alt=""><b class="h">55%</b><div class="bar" role="progressbar" aria-label="VIP progress to Dragon" aria-valuenow="55" aria-valuemin="0" aria-valuemax="100"><i style="width:55%"></i><u style="left:55%"></u></div><img class="dg" src="/app/assets/drg.webp" alt="">
+<div class="vx h"><span>90,000<img src="/app/assets/xp.webp" alt="XP"></span><span>150,000<img src="/app/assets/xp.webp" alt="XP"></span></div></div></div></section>
+<div class="w">
+<section class="sec" id="continue"><h2 class="h t"><a href="#game-room">Continue Playing &gt;</a></h2><a class="cp card" href="#game-room" aria-label="Pokémon Blackjack: continue playing"><img src="/app/assets/bj.webp" alt="Pokémon Blackjack"></a></section>
+<section class="sec" id="pokeballs"><h2 class="h t"><a href="#pokeballs">Pokeballs &gt;</a></h2>
+<div class="balls"><a class="card" href="#pokeballs"><img src="/app/assets/b1.webp" alt="Nova Pokéball"><span class="lab h">Nova 25</span></a><a class="card" href="#pokeballs"><img src="/app/assets/b2.webp" alt="Radiant Pokéball"><span class="lab h">Radiant 50</span></a><a class="card" href="#pokeballs"><img src="/app/assets/b3.webp" alt="Inferno Pokéball"><span class="lab h">Inferno 100</span></a><a class="card" href="#pokeballs"><img src="/app/assets/b4.webp" alt="Luxe Pokéball"><span class="lab h">Luxe 250</span></a></div></section>
+<section class="sec" id="game-room"><h2 class="h t"><a href="#game-room">Game Room &gt;</a></h2>
+<div class="gr"><a class="cp card" href="#game-room" aria-label="Energy Call"><img src="/app/assets/ec.webp" alt="Energy Call"></a><a class="cp card" href="#game-room" aria-label="Pokémon Blackjack"><img src="/app/assets/bj.webp" alt="Pokémon Blackjack"></a><a class="cp card" href="#game-room" aria-label="Slab Battles"><img src="/app/assets/sb.webp" alt="Slab Battles"></a></div></section>
+<div class="qr">
+<section class="qb" id="quests"><div class="qbg"></div><img style="position:relative" src="/app/assets/quests.webp" alt=""><h2 class="h t"><a href="#quests">Quests &gt;</a></h2>
+<a class="p h" href="#quests" style="top:25.8%">Pull a water type</a><a class="p h" href="#quests" style="top:47.33%">Bust or glory</a><a class="p h" href="#quests" style="top:69.2%">Called it</a></section>
+<section class="rf" id="rewards"><img src="/app/assets/raffle.webp" alt=""><h2 class="h t"><a href="#rewards">Raffles &gt;</a></h2><a class="p h" href="#rewards">Enter now</a></section></div>
+</div></main>
+<footer><img class="ice" src="/app/assets/ice.webp" alt=""><img class="foot" src="/app/assets/foot.webp" alt="">
+<div class="fg"><div><img src="/app/assets/flogo.webp" alt="Arkeos"><p class="h tag">Collectibles gaming app.</p></div>
+<div><h3 class="h">Platform Guide</h3><ul><li><a href="#pokeballs">Pokeballs</a></li><li><a href="#game-room">Games</a></li><li><a href="#rewards">Rewards</a></li><li><a href="#rewards">VIP</a></li><li><a href="#fairness">Fairness</a></li></ul></div>
+<div><h3 class="h">Support</h3><ul><li><a href="#docs">Docs</a></li><li><a href="mailto:support@arkeos.xyz">support@arkeos.xyz</a></li></ul>
+<div class="soc"><a href="https://x.com/arkeosxyz" aria-label="Arkeos on X"><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff"><path d="M18.2 2.5h3.3l-7.2 8.3 8.5 10.7h-6.7l-5.2-6.5-6 6.5H1.6l7.7-8.8L1.2 2.5H8l4.7 6 5.5-6zm-1.2 17h1.8L7 4.4H5z"/></svg></a><a href="mailto:support@arkeos.xyz" aria-label="Email support"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="M3 7l9 7 9-7"/></svg></a></div></div></div>
+</footer>
+<nav class="bn" aria-label="Main"><a href="#home">Home</a><a href="#pokeballs">Pokéballs</a><a href="#game-room">Game Room</a><a href="#quests">Quests</a><a href="#rewards">Rewards</a></nav>
+</body></html>
