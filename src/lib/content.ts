@@ -38,7 +38,7 @@ export const features = [
   },
   {
     title: "Tiers.",
-    body: "Rips, quests, and games earn XP. Five tiers, unlock exclusive rewards at each.\nUnicorn: cashback, meter, streak raffle\nPhoenix: monthly bonus\nDragon: fatter cashback\nGriffin: weekly bonus\nLeviathan: bonus raffle entries and surprise rewards",
+    body: "Rips, quests, and games earn XP. Five tiers, unlock exclusive rewards at each.\nAmethyst: cashback, meter, streak raffle\nSapphire: monthly bonus\nRuby: fatter cashback\nEmerald: weekly bonus\nDiamond: bonus raffle entries and surprise rewards",
   },
   {
     title: "No deposit.",
