@@ -72,23 +72,24 @@ main{padding:112px 28px 0 112px}
 .pt:hover{transform:translateY(-4px) scale(1.03) rotate(-.6deg)}
 .pt:hover .ti{animation:pop .5s var(--spring)}
 .gs{margin-top:64px}
-.gs>.t{flex-wrap:wrap;align-items:center;gap:.28em .4em;margin:0 0 28px;padding-left:22px}
-.gs>.t .sub{font-size:17px;line-height:1.3;--sw:.14em;letter-spacing:.04em;margin-left:.3em}
+.gs>.t{flex-wrap:wrap;align-items:center;gap:.28em .5em;margin:0 0 30px;padding-left:6px}
+.gs>.t .sub{font-size:26px;line-height:1.3;--sw:.14em;letter-spacing:.04em;margin-left:.3em}
 .gb{display:grid;gap:26px}
-.b{position:relative;display:block;container-type:inline-size;margin:0 -9px 0 -17px}
-.b img{width:100%;height:auto}
-.b::before{content:"";position:absolute;inset:0 1.2% 1.8% 0;z-index:3;pointer-events:none;border-radius:4cqw;background:linear-gradient(110deg,#fff0 35%,#ffffff70 50%,#fff0 65%);transform:translateX(-130%);overflow:hidden}
-.ys{display:flex;align-items:center;gap:18px;margin:0 0 28px;padding-left:22px}
+.b{--l:0;--rr:.01;--d:calc(1 - var(--l) - var(--rr));position:relative;display:block;container-type:inline-size;width:calc(100% / var(--d));margin-left:calc(-100% * var(--l) / var(--d))}
+.b picture{display:block}
+.b img{display:block;width:100%;height:auto}
+.b::before{content:"";position:absolute;inset:0 calc(var(--rr)*100%) 6% calc(var(--l)*100%);z-index:3;pointer-events:none;border-radius:4cqw;background:linear-gradient(110deg,#fff0 35%,#ffffff70 50%,#fff0 65%);transform:translateX(-130%);overflow:hidden}
+.ys{display:flex;align-items:center;gap:18px;margin:0 0 30px;padding-left:6px}
 .ys .t{margin:0}
 .cnt{display:grid;place-items:center;min-width:60px;height:50px;padding:0 14px;border-radius:18px;font-size:28px;line-height:1;--sw:.12em}
 .cnt:hover{transform:rotate(-4deg) scale(1.1)}
-.em{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;min-height:340px;padding:56px 28px;margin:0 12px 0 22px;text-align:center}
+.em{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;min-height:340px;padding:56px 28px;margin:0 12px 0 0;text-align:center}
 .em:hover{transform:translateY(-4px)}
 .em h3{margin:0;font-size:36px;line-height:1.1;--sw:.12em}
 .em p{margin:0;font-size:22px;line-height:1.2;--sw:.13em}
 .pk{display:inline-flex;align-items:center;justify-content:center;margin-top:12px;height:64px;padding:0 38px;border:4px solid #000;border-radius:99px;background:var(--pink);font-size:24px;line-height:1;--sw:.13em;box-shadow:4px 5px 0 #0008;transition:transform .3s var(--spring),filter .2s,box-shadow .2s}
 .qg{display:block;margin:72px 0 0}
-.qg .qm{display:none}
+.qg .qm,.qg .qh{display:none}
 footer{margin-top:90px}
 @media (hover:hover) and (pointer:fine){
 .card:hover{transform:translateY(-5px) scale(1.035) rotate(-.5deg);filter:brightness(1.1) saturate(1.12) drop-shadow(0 10px 12px #0000003d)}
@@ -127,24 +128,20 @@ footer{margin-top:50px;min-height:0}.copy{padding:14px 16px calc(104px + env(saf
 .pt{padding:12px 22px 10px 16px;font-size:24px;border-radius:24px}
 .gs{margin-top:40px}
 .gs>.t{margin-bottom:18px;padding-left:4px;gap:.2em .5em}
-.gs>.t .sub{flex-basis:100%;margin:0;font-size:12px}
+.gs>.t .sub{flex-basis:100%;margin:0;font-size:15px}
 .t{font-size:22px}
 .gb{gap:18px}
-.b{margin:0}
+.b{width:auto;margin:0;aspect-ratio:var(--ar,5);overflow:hidden;border-radius:20px;border:3px solid #fff;box-shadow:5px 6px 0 #00000080;background:#111}
 .b::before{display:none}
-.b{aspect-ratio:4.6;overflow:hidden;border-radius:20px;border:3px solid #fff;box-shadow:5px 6px 0 #00000080;background:#111}
-.b img{width:100%;height:100%;object-fit:cover;object-position:var(--op,70%) 50%;transform:scale(1.12)}
-.b.n{background:#08080a}.b.n img{object-fit:contain;transform:none}
-.b.y{background:#000}
+.b img{width:100%;height:100%;object-fit:cover}
 .ys{margin-bottom:18px;padding-left:4px}
 .cnt{min-width:44px;height:38px;font-size:20px;border-radius:14px}
 .em{min-height:240px;padding:36px 18px;margin:0;border-radius:26px}
 .em h3{font-size:24px}.em p{font-size:15px}.pk{height:52px;padding:0 28px;font-size:18px}
 .qg{margin-top:48px;display:grid;gap:16px}
+.qg .qh{display:flex;margin:0 0 4px;padding-left:4px}
 .qg .qd{display:none}
-.qg .qm{display:block;border-radius:20px;border:3px solid #fff;box-shadow:5px 6px 0 #00000080;background:#f0d2ab url(/app/img/gq.webp) no-repeat}
-.qg .q1{aspect-ratio:1268/418;background-size:195.4% auto;background-position:0 0}
-.qg .q2{aspect-ratio:1185/418;background-size:209.1% auto;background-position:100% 0}
+.qg .qm{display:block;width:100%;height:auto;border-radius:20px;border:3px solid #fff;box-shadow:5px 6px 0 #00000080;box-sizing:border-box}
 footer{margin-top:60px}
 
 }
@@ -176,12 +173,12 @@ footer{margin-top:60px}
 <main><div class="gw">
 <h1 class="gl pt h"><svg class="ti"><use href="#i-pad"/></svg>Game Room</h1>
 <section class="gs" id="slab-games"><h2 class="h t"><svg class="ti"><use href="#i-slab"/></svg>Slab Games<span class="h sub">Put a slab in play, win USDC.</span></h2>
-<div class="gb"><a class="b card" href="#blackjack" style="--op:74%" aria-label="Pokémon Blackjack"><img src="/app/img/bj.webp" alt="Pokémon Blackjack"></a><a class="b card" href="#slab-battles" style="--op:95%" aria-label="Slab Battles"><img src="/app/img/sb.webp" alt="Slab Battles"></a><div class="b n y card" role="img" aria-label="Coming soon"><img src="/app/img/cs.webp" alt="Coming soon"></div></div></section>
+<div class="gb"><a class="b card" href="#blackjack" style="--l:0.00082;--rr:0.00899;--ar:5.19" aria-label="Pokémon Blackjack"><picture><source media="(max-width:1000px)" srcset="/app/img/bjm.webp"><img src="/app/img/bjc.webp" alt="Pokémon Blackjack" width="1223" height="193"></picture></a><a class="b card" href="#slab-battles" style="--l:0.03009;--rr:0.00950;--ar:6.066" aria-label="Slab Battles"><picture><source media="(max-width:1000px)" srcset="/app/img/sbm.webp"><img src="/app/img/sbc.webp" alt="Slab Battles" width="1263" height="177"></picture></a><div class="b card" style="--l:0.00000;--rr:0.01020;--ar:6.696" role="img" aria-label="Coming soon"><picture><source media="(max-width:1000px)" srcset="/app/img/csm.webp"><img src="/app/img/csc.webp" alt="Coming soon" width="2452" height="355"></picture></div></div></section>
 <section class="gs" id="betting-games"><h2 class="h t"><svg class="ti"><use href="#i-dice"/></svg>Betting Games<span class="h sub">Predict your pull before you rip.</span></h2>
-<div class="gb"><a class="b card" href="#energy-shot" style="--op:90%" aria-label="Energy Shot"><img src="/app/img/es.webp" alt="Energy Shot"></a><a class="b n card" href="#call-the-grade" aria-label="Call the Grade"><img src="/app/img/cg.webp" alt="Call the Grade"></a><div class="b n y card" role="img" aria-label="Coming soon"><img src="/app/img/cs.webp" alt="Coming soon"></div></div></section>
+<div class="gb"><a class="b card" href="#energy-shot" style="--l:0.02072;--rr:0.01036;--ar:6.276" aria-label="Energy Shot"><picture><source media="(max-width:1000px)" srcset="/app/img/esm.webp"><img src="/app/img/esc.webp" alt="Energy Shot" width="1255" height="177"></picture></a><a class="b card" href="#call-the-grade" style="--l:0.00000;--rr:0.01060;--ar:7.106" aria-label="Call the Grade"><picture><source media="(max-width:1000px)" srcset="/app/img/cgm.webp"><img src="/app/img/cgc.webp" alt="Call the Grade" width="1226" height="175"></picture></a><div class="b card" style="--l:0.00000;--rr:0.01020;--ar:6.696" role="img" aria-label="Coming soon"><picture><source media="(max-width:1000px)" srcset="/app/img/csm.webp"><img src="/app/img/csc.webp" alt="Coming soon" width="2452" height="355"></picture></div></div></section>
 <section class="gs" id="your-slabs"><div class="ys"><h2 class="h t"><svg class="ti"><use href="#i-slabs"/></svg>Your Slabs</h2><span class="gl cnt h" aria-label="0 slabs">0</span></div>
 <div class="gl em"><h3 class="h">You have no available slabs</h3><p class="h">Open a Pokéball to get one</p><a class="pk h card" href="/app/#pokeballs">Open a Pokéball</a></div></section>
-<section class="qg" id="quests"><img class="qd" src="/app/img/gq.webp" alt="Quests: Bust or Glory (Blackjack), Called It (Energy Shot)" style="width:calc(100% + 26px);margin:0 -9px 0 -17px;max-width:none"><div class="qm q1" role="img" aria-label="Quests: Bust or Glory, Blackjack"></div><div class="qm q2" role="img" aria-label="Quests: Called It, Energy Shot"></div></section>
+<section class="qg" id="quests"><h2 class="h t qh"><svg class="ti"><use href="#i-scroll"/></svg>Quests</h2><div class="b qd" style="--l:0;--rr:.01009" role="img" aria-label="Quests: Bust or Glory (Blackjack), Called It (Energy Shot)"><img src="/app/img/gq.webp" alt="" width="2478" height="450"></div><img class="qm" src="/app/img/gqm1.webp" alt="Quests: Bust or Glory (Blackjack)" width="1260" height="280"><img class="qm" src="/app/img/gqm2.webp" alt="Quests: Called It (Energy Shot)" width="1178" height="280"></section>
 </div></main>
 
 <footer><img class="ice" src="/app/img/ice.webp" alt=""><img class="foot" src="/app/img/foot.webp" alt="">
