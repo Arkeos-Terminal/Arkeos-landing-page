@@ -43,7 +43,7 @@ a:focus-visible,button:focus-visible{outline:1.5px solid var(--pink);outline-off
 .gi{width:30px;height:30px;color:#26262e;fill:none;stroke:url(#gl);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 0 #ffffffb3);transition:transform .3s var(--spring)}
 .rail a::after{content:attr(data-label);position:absolute;left:calc(100% + 16px);top:50%;transform:translate(-10px,-50%) scale(.8);transform-origin:left center;opacity:0;pointer-events:none;white-space:nowrap;padding:13px 18px 11px;border-radius:22px;background:var(--glassd),#22222a;border:1px solid #ffffff59;box-shadow:0 10px 24px #0000004d,inset 0 2px 1px #ffffff59;font:400 18px/1 var(--hf);text-transform:uppercase;letter-spacing:.03em;color:#fff;-webkit-text-stroke:.11em #000;paint-order:stroke fill;text-shadow:.05em .07em 0 #000;transition:opacity .2s,transform .4s var(--spring)}
 .rail a:hover::after,.rail a:focus-visible::after{opacity:1;transform:translate(0,-50%) scale(1)}
-main{padding:106px 24px 0 112px}
+main{padding:112px 28px 0 112px}
 .hero{display:block;position:relative;container-type:inline-size;aspect-ratio:1196/376;background:#1b1b1b url(/app/img/eevee.webp) center 53%/cover no-repeat;border-radius:38px;overflow:hidden;box-shadow:8px 9px 0 #00000096}
 .hg{position:absolute;inset:0}.hg>img{position:absolute}.hf{inset:0;width:100%;height:100%;clip-path:inset(14% 0 0 0)}.hn{left:68.9%;top:39.9%;width:31.1%;height:auto}
 .hero::after,.qb::after,.rf::after{content:"";position:absolute;inset:0;border:4px solid #fff;border-radius:inherit;pointer-events:none;z-index:4}
@@ -73,7 +73,7 @@ main{padding:106px 24px 0 112px}
 .pop h3{margin:0 0 8px;font-size:22px;line-height:1;--sw:4px}
 .pop p{margin:0 0 6px}
 .w{margin:0 -9px 0 -17px}
-.sec{margin-top:58px}
+.sec{margin-top:64px}
 .sec>.t{padding-left:22px}
 .cp{display:block}.cp img{width:100%}
 .balls{display:grid;grid-template-columns:repeat(4,1fr);text-align:center;margin-top:-6px}
@@ -81,7 +81,7 @@ main{padding:106px 24px 0 112px}
 .balls a::before{content:"";position:absolute;inset:0;z-index:2}
 .balls img{width:134%;max-width:none;margin:0 -17% -2%;pointer-events:none}
 .lab{position:relative;display:flex;align-items:center;justify-content:center;min-width:214px;height:67px;margin-top:-6px;padding:0 22px;border:4px solid #000;border-radius:34px;background:var(--grey);box-shadow:4px 5px 0 #0008;font-size:28px;line-height:1;--sw:5px;transition:transform .3s var(--spring)}
-.gr{display:grid;gap:4px}
+.gr{display:grid;gap:26px}
 .qr{display:grid;grid-template-columns:650fr 609fr;gap:17px;align-items:start;margin:48px 17px 0 17px}
 .qb,.rf{position:relative;container-type:inline-size;border-radius:38px;overflow:hidden;box-shadow:8px 9px 0 #0000008c}
 .qb{aspect-ratio:650/345;background:url(/app/img/map.webp) center/cover}
@@ -143,13 +143,13 @@ footer{position:relative;margin-top:70px;min-height:526px;background:#0d0d0d}
 .vh{margin-bottom:8px}.vh .un{font-size:15px}.vtools{gap:10px}.vtools img{width:24px}.info{width:22px;height:22px;font-size:13px;border-width:2px}
 .vg{column-gap:10px}.vg b{font-size:17px}.bar{height:24px;border-width:3px}.bar u{width:34px;height:34px;border-width:3px}.vl{font-size:11px;margin-top:10px}
 .pop{right:10px;top:46px;width:calc(100% - 20px)}
-.t{font-size:19px;margin-bottom:14px}.sec{margin-top:34px}.sec>.t{padding-left:4px}
+.t{font-size:19px;margin-bottom:14px}.sec{margin-top:40px}.sec>.t{padding-left:4px}
 .w{margin:0}
 .cp{aspect-ratio:4.6;overflow:hidden;border-radius:20px;border:3px solid #fff;box-shadow:5px 6px 0 #00000080}
 .cp img{width:100%;height:100%;object-fit:cover;object-position:var(--op,70%) 50%;transform:scale(1.12)}
 .balls{grid-template-columns:1fr 1fr;row-gap:16px;margin-top:0}.balls img{width:120%;margin:0 -10% -2%}
 .lab{min-width:0;width:92%;font-size:clamp(13px,4.4vw,17px);height:46px;padding:0 8px;border-width:3px;border-radius:26px;white-space:nowrap}
-.qr{grid-template-columns:1fr;gap:18px;margin:34px 0 0}.qb,.rf{border-radius:26px;box-shadow:5px 6px 0 #0000008c}
+.qr{grid-template-columns:1fr;gap:18px;margin:34px 0 0}.gr{gap:18px}.qb,.rf{border-radius:26px;box-shadow:5px 6px 0 #0000008c}
 footer{margin-top:50px;min-height:0}.copy{padding:14px 16px calc(104px + env(safe-area-inset-bottom,0px))}
 .fg{grid-template-columns:1fr 1fr;gap:22px 16px;padding:100px 22px 150px}
 .fg>div:nth-child(1){order:3;grid-column:1/-1;margin-top:8px}
