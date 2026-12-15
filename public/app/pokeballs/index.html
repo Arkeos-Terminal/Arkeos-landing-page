@@ -704,8 +704,8 @@ window.ArkPokeballs={set:function(k,d){BALLS.forEach(function(b,i){if(b.k===k){f
 (function(){var tr=document.getElementById('pbTrack');if(!tr)return;var sl=[].slice.call(tr.querySelectorAll('.pbslide'));var raf=0;
 function paint(){raf=0;var mid=tr.scrollLeft+tr.clientWidth/2;
 sl.forEach(function(s){var c=s.offsetLeft+s.offsetWidth/2;var d=(c-mid)/s.offsetWidth;var a=Math.min(1,Math.abs(d));
-var sc=1-a*.34;var rot=d*-14;var y=a*a*26;
-s.style.transform='translateY('+y+'px) scale('+sc+') rotate('+rot+'deg)';
+var sc=1-a*.34;var y=a*a*26;
+s.style.transform='translateY('+y+'px) scale('+sc+')';
 s.style.opacity=String(1-a*.55);});}
 function queue(){if(!raf)raf=requestAnimationFrame(paint)}
 tr.addEventListener('scroll',queue,{passive:true});addEventListener('resize',queue);paint();setTimeout(paint,60);setTimeout(paint,350);})();
