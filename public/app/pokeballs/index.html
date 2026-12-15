@@ -516,6 +516,19 @@ background-size:260% 100%;background-position:130% 0;mix-blend-mode:screen}
 .tv{font-size:27px}
 .tile{padding:15px 10px}
 }
+
+/* pb v17 */
+.tile{overflow:visible}
+.tinfo{position:absolute;top:8px;right:8px}
+.ttip{left:auto;right:0;top:34px;width:min(230px,72vw);z-index:20;text-align:left}
+.tl{font-size:8.5px;letter-spacing:.14em}
+.tv{font-size:40px}
+.tabs{background:linear-gradient(150deg,#ffffff2e,#ffffff10 55%,#ffffff24)}
+.tablens{background:linear-gradient(150deg,#ffffff59,#ffffff14 45%,#a90ff240);border:1.5px solid #ffffffd9;box-shadow:inset 0 2px 3px #ffffffcc,inset 0 -10px 16px #ffffff33,inset 2px 0 6px #ffffff59,inset -2px 0 6px #ffffff59,0 8px 20px #0006;backdrop-filter:blur(3px) saturate(160%);-webkit-backdrop-filter:blur(3px) saturate(160%)}
+.tab[aria-selected=true]{color:#e9b8ff}
+@keyframes lenspop{0%{transform:scale(1)}40%{transform:scale(1.12,.92)}100%{transform:scale(1)}}
+.tablens.pop{animation:lenspop .5s cubic-bezier(.32,1.65,.38,1)}
+@media(max-width:1000px){.tv{font-size:31px}.tl{font-size:8px}}
 </style></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3a46"/><stop offset="1" stop-color="#1c1c24"/></linearGradient>
@@ -567,7 +580,7 @@ background-size:260% 100%;background-position:130% 0;mix-blend-mode:screen}
 <div class="tile"><span class="tl o">Swap rate <button type="button" class="tinfo" aria-label="About swap rate" onclick="this.nextElementSibling.classList.toggle('show')">i</button><span class="ttip">Sell back instantly for 85% of the pull’s value, paid in USDC right away. Or keep the slab and play it in the Game Room.</span></span><b class="tv h" id="vProfit">85%</b><span class="tc o">Sell back instantly for 85% of the pull’s value</span></div>
 <div class="tile"><span class="tl o">XP per rip</span><b class="tv h" id="vXp">625</b><span class="tc o">25 XP per $1</span></div>
 <div class="tile"><span class="tl o">Cashback</span><b class="tv h" id="vCash">$0.38</b><span class="tc o">1.5% of every rip</span></div>
-<div class="tile"><span class="tl o">After the pull</span><b class="tv h">Sell or keep</b><span class="tc o">Or play it in the Game Room</span></div>
+<div class="tile"><span class="tl o">Max pull</span><b class="tv h">50x</b><span class="tc o">Or play it in the Game Room</span></div>
 </div>
 
 <div class="pbtabs" role="tablist" aria-label="Pokéball details">
@@ -741,4 +754,4 @@ tr.addEventListener('scroll',queue,{passive:true});addEventListener('resize',que
 </script>
 <script>(function(){var tabs=document.querySelector('.tabs');if(!tabs)return;var lens=document.createElement('span');lens.className='tablens';tabs.prepend(lens);
 function move(){var a=tabs.querySelector('.tab.on,.tab[aria-selected="true"]')||tabs.querySelector('.tab');if(!a)return;lens.style.left=a.offsetLeft+'px';lens.style.width=a.offsetWidth+'px'}
-tabs.addEventListener('click',function(){setTimeout(move,30)});addEventListener('resize',move);move();setTimeout(move,300);})();</script></body></html>
+tabs.addEventListener('click',function(){setTimeout(move,30);lens.classList.remove('pop');void lens.offsetWidth;lens.classList.add('pop')});addEventListener('resize',move);move();setTimeout(move,300);})();</script></body></html>
