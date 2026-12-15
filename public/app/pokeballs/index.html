@@ -466,6 +466,27 @@ background-size:260% 100%;background-position:130% 0;mix-blend-mode:screen}
 .qslider{flex:1 1 auto;min-width:0}
 .qval{flex:0 0 auto}
 }
+
+/* pb v12 */
+.tc{font-family:Borsok,sans-serif;letter-spacing:.02em}
+.tile{position:relative;overflow:hidden}
+.tl{position:relative}
+.tinfo{display:inline-grid;place-items:center;width:18px;height:18px;margin-left:4px;padding:0;border:2px solid #fff;border-radius:50%;background:#a90ff2;color:#fff;font:700 12px Nunito,sans-serif;cursor:pointer;vertical-align:middle}
+.ttip{display:none;position:absolute;left:0;top:24px;z-index:5;width:210px;padding:10px 12px;border:2px solid #ffffffbf;border-radius:14px;background:#1b0b2ee8;color:#fff;font:600 13px/1.35 Nunito,sans-serif}
+.ttip.show{display:block}
+@media(max-width:1000px){
+.pbm{background:none!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;overflow:visible}
+.pbm::after{display:none!important}
+.pbstage{background:none}
+.pbslide{flex:0 0 58%!important}
+.pbslide:first-child{margin-left:21%}
+.pbslide:last-child{margin-right:21%}
+.pbinfo{background:var(--glass);border:1.5px solid #ffffffbf;border-radius:30px;box-shadow:var(--gshadow);backdrop-filter:blur(22px) saturate(180%);-webkit-backdrop-filter:blur(22px) saturate(180%)}
+.tv{font-size:19px}
+.tc{font-size:11.5px}
+.bn{padding:5px 8px;border-radius:28px}
+.bn a,.bn button{height:44px}
+}
 </style></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3a46"/><stop offset="1" stop-color="#1c1c24"/></linearGradient>
@@ -514,7 +535,7 @@ background-size:260% 100%;background-position:130% 0;mix-blend-mode:screen}
 <div class="pbstats">
 <div class="tile"><span class="tl o">Price</span><b class="tv h" id="vPrice">$25</b><span class="tc o">Per Pokéball</span></div>
 <div class="tile"><span class="tl o">EV</span><b class="tv h" id="vEv">—</b><span class="tc o">Average pull value</span></div>
-<div class="tile"><span class="tl o">Swap rate</span><b class="tv h" id="vProfit">85%</b><span class="tc o">Sell back instantly for 85% of the pull’s value</span></div>
+<div class="tile"><span class="tl o">Swap rate <button type="button" class="tinfo" aria-label="About swap rate" onclick="this.nextElementSibling.classList.toggle('show')">i</button><span class="ttip">Sell back instantly for 85% of the pull’s value, paid in USDC right away. Or keep the slab and play it in the Game Room.</span></span><b class="tv h" id="vProfit">85%</b><span class="tc o">Sell back instantly for 85% of the pull’s value</span></div>
 <div class="tile"><span class="tl o">XP per rip</span><b class="tv h" id="vXp">625</b><span class="tc o">25 XP per $1</span></div>
 <div class="tile"><span class="tl o">Cashback</span><b class="tv h" id="vCash">$0.38</b><span class="tc o">1.5% of every rip</span></div>
 <div class="tile"><span class="tl o">After the pull</span><b class="tv h">Sell or keep</b><span class="tc o">Or play it in the Game Room</span></div>
