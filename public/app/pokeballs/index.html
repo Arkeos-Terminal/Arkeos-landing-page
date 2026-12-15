@@ -401,6 +401,15 @@ transition:transform .25s cubic-bezier(.32,1.65,.38,1)}
 .qslider::-moz-range-thumb{width:38px;height:38px;border-radius:50%;background:radial-gradient(circle at 32% 26%,#ffffff,#e9d5ff 42%,#a90ff2 78%);border:2px solid #fff}
 .qval{min-width:56px;height:48px;display:grid;place-items:center;border:2px solid #fff;border-radius:99px;
 background:linear-gradient(180deg,#c04dff,#a90ff2 45%,#7d0bb8);font-size:24px;--sw:.13em;box-shadow:inset 0 2px 3px #ffffffb3,0 3px 0 #0006}
+
+/* pb v3: big balls, no broken hover, bulk open */
+.pbm{margin-right:-16px}
+.pbslide .bimg{aspect-ratio:1/1.05}
+.pbslide .bimg img{width:345%}
+.pbslide.on .bimg img,.pbslide.on:hover .bimg img{animation:none}
+.qty{flex-wrap:wrap}
+.qty .ql{flex:0 0 100%}
+@media(max-width:1000px){.pbm{margin-right:0}}
 </style></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3a46"/><stop offset="1" stop-color="#1c1c24"/></linearGradient>
@@ -449,7 +458,7 @@ background:linear-gradient(180deg,#c04dff,#a90ff2 45%,#7d0bb8);font-size:24px;--
 <div class="pbstats">
 <div class="tile"><span class="tl o">Price</span><b class="tv h" id="vPrice">$25</b><span class="tc o">Per Pokéball</span></div>
 <div class="tile"><span class="tl o">EV</span><b class="tv h" id="vEv">—</b><span class="tc o">Average pull value</span></div>
-<div class="tile"><span class="tl o">Profit odds</span><b class="tv h" id="vProfit">—</b><span class="tc o">Chance to pull a slab worth more than the Pokéball</span></div>
+<div class="tile"><span class="tl o">Swap rate</span><b class="tv h" id="vProfit">85%</b><span class="tc o">Sell back instantly for 85% of its value</span></div>
 <div class="tile"><span class="tl o">XP per rip</span><b class="tv h" id="vXp">625</b><span class="tc o">25 XP per $1</span></div>
 <div class="tile"><span class="tl o">Cashback</span><b class="tv h" id="vCash">$0.38</b><span class="tc o">1.5% of every rip</span></div>
 <div class="tile"><span class="tl o">After the pull</span><b class="tv h">Sell or keep</b><span class="tc o">Or play it in the Game Room</span></div>
@@ -464,7 +473,7 @@ background:linear-gradient(180deg,#c04dff,#a90ff2 45%,#7d0bb8);font-size:24px;--
 <div class="pbpanes">
 <div class="pane" id="pane-odds" role="tabpanel" aria-labelledby="tab-odds">
 <div class="orow" data-t="common" style="--tc:#aab0c4"><span class="tn h"><i></i>Common</span><span class="otr"><span class="ofl"></span></span><span class="opc h">—</span><span class="ovr o">Value range —</span></div>
-<div class="orow" data-t="uncommon" style="--tc:#4ade80"><span class="tn h"><i></i>Uncommon</span><span class="otr"><span class="ofl"></span></span><span class="opc h">—</span><span class="ovr o">Value range —</span></div>
+<div class="orow" data-t="uncommon" style="--tc:#fab416"><span class="tn h"><i></i>Uncommon</span><span class="otr"><span class="ofl"></span></span><span class="opc h">—</span><span class="ovr o">Value range —</span></div>
 <div class="orow" data-t="rare" style="--tc:#4ea8ff"><span class="tn h"><i></i>Rare</span><span class="otr"><span class="ofl"></span></span><span class="opc h">—</span><span class="ovr o">Value range —</span></div>
 <div class="orow" data-t="epic" style="--tc:#c04dff"><span class="tn h"><i></i>Epic</span><span class="otr"><span class="ofl"></span></span><span class="opc h">—</span><span class="ovr o">Value range —</span></div>
 <p class="o pnote" id="oddsNote">Odds and values load live from the machine once it is connected.</p>
@@ -475,7 +484,7 @@ background:linear-gradient(180deg,#c04dff,#a90ff2 45%,#7d0bb8);font-size:24px;--
 </div>
 
 <div class="pbbuy">
-<div class="qty"><span class="o ql">Open</span><input type="range" id="pbQty" class="qslider" min="1" max="10" step="1" value="1" aria-label="How many to open"><span class="qval h" id="pbQtyVal">1</span></div>
+<div class="qty"><span class="o ql">Bulk open</span><input type="range" id="pbQty" class="qslider" min="1" max="10" step="1" value="1" aria-label="How many to open"><span class="qval h" id="pbQtyVal">1</span></div>
 <button type="button" class="pk h card" id="pbOpen">Open for $25</button>
 <p class="o pbperk" id="pbPerk">+625 XP and $0.38 cashback. Sell back or keep every slab.</p>
 </div>
@@ -579,7 +588,7 @@ function usd(n){return '$'+n.toFixed(2)}
 BALLS.forEach(function(b,i){var d=document.createElement('button');d.type='button';d.setAttribute('role','tab');d.setAttribute('aria-label',b.n);d.addEventListener('click',function(){go(i)});dots.appendChild(d)});
 function render(){var b=BALLS[cur];
 $('pbName').textContent=b.n;$('pbPrice').textContent=money(b.p);$('vPrice').textContent=money(b.p);
-$('vEv').textContent=b.ev!=null?money(b.ev):'—';$('vProfit').textContent=b.profit!=null?b.profit+'%':'—';
+$('vEv').textContent=b.ev!=null?money(b.ev):'—';$('vProfit').textContent='85%';
 $('vXp').textContent=(b.p*25).toLocaleString('en-US');$('vCash').textContent=usd(b.p*.015);
 var T=['common','uncommon','rare','epic'],live=!!b.odds;
 T.forEach(function(t){var r=document.querySelector('.orow[data-t="'+t+'"]');var v=live?b.odds[t]:null,rg=b.ranges&&b.ranges[t];
