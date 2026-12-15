@@ -266,6 +266,13 @@ background:radial-gradient(90px 60px at 0% 0%,#ffffff 0%,#ffffff00 70%),radial-g
 /* gradient rim v4: top corners only, slim */
 .top::after,.rail::after,.bn::after,.pill::before,.msearch::before,.bell::before,.ava::before,.cp::before,.gl::after{
 background:radial-gradient(110px 70px at 0% 0%,#ffffff 0%,#ffffff00 72%),radial-gradient(110px 70px at 100% 0%,#ffffff 0%,#ffffff00 72%),linear-gradient(180deg,#ffffff33,#ffffff00 28%,#ffffff00 80%,#d98cff1a)!important;padding:1.5px!important}
+
+/* gradient rim v5: top-right + bottom-left corners */
+.top::after,.rail::after,.bn::after,.cp::before,.gl::after{
+background:radial-gradient(110px 70px at 100% 0%,#ffffff 0%,#ffffff00 72%),radial-gradient(110px 70px at 0% 100%,#ffffff 0%,#ffffff00 72%),linear-gradient(180deg,#ffffff26,#ffffff00 28%,#ffffff00 80%,#d98cff14)!important;padding:1.5px!important}
+.pill::before,.msearch::before,.bell::before,.ava::before{
+background:radial-gradient(110px 70px at 100% 0%,#ffffff 0%,#ffffff00 72%),radial-gradient(110px 70px at 0% 100%,#ffffff 0%,#ffffff00 72%),linear-gradient(180deg,#ffffff26,#ffffff00 28%,#ffffff00 80%,#d98cff14)!important;padding:1px!important}
+.pill,.bell,.ava{border-width:1px!important}
 </style></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3a46"/><stop offset="1" stop-color="#1c1c24"/></linearGradient>
