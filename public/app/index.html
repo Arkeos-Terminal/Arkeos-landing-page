@@ -204,6 +204,14 @@ html{background:#0a0014}
 .bell i{background:#a90ff2}
 .hero .ht{top:35%;line-height:1.05}.hero .hs{top:75%}@media(max-width:1000px){.hero{margin-left:16px;margin-right:16px}.htx .ht{font-size:10cqw;line-height:1.05}}
 @media(max-width:1000px){.hero{margin-left:0;margin-right:0;background-image:linear-gradient(#00000066,#00000066),url(/app/img/eevee.webp)}.hg{filter:brightness(.7)}.htx .ht{--sw:.19em}.htx .hs{--sw:.17em}}
+
+.bn .lens,.rail .lens{position:absolute;border-radius:99px;pointer-events:none;z-index:0;
+background:linear-gradient(150deg,#d98cff66,#a90ff23d 45%,#a90ff21a 65%,#c04dff4d);
+box-shadow:inset 0 2px 2px #ffffffd9,inset 0 -3px 5px #e9d5ff99,inset 3px 0 5px #ffffff73,inset -3px 0 5px #2a004d59,0 10px 22px #a90ff24d;
+backdrop-filter:blur(.5px) saturate(190%) brightness(1.12);-webkit-backdrop-filter:blur(.5px) saturate(190%) brightness(1.12);
+transition:left .55s cubic-bezier(.32,1.65,.38,1),top .55s cubic-bezier(.32,1.65,.38,1),width .3s,height .3s}
+.bn a,.bn button,.rail a{position:relative;z-index:1}
+.bn a[aria-current="page"] .gi,.rail a[aria-current="page"] .gi{stroke:#fff}
 </style></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3a46"/><stop offset="1" stop-color="#1c1c24"/></linearGradient>
@@ -273,5 +281,15 @@ function rs(){w=innerWidth;h=innerHeight;c.width=w*d;c.height=h*d;x.setTransform
 function tick(){x.clearRect(0,0,w,h);for(var i=0;i<f.length;i++){var q=f[i];q.y+=q.s;q.p+=.012;q.x+=Math.sin(q.p)*.35;if(q.y>h+10)f[i]=q=mk(false);
 x.beginPath();x.arc(q.x,q.y,q.r,0,6.283);x.shadowColor='rgba(120,140,255,.6)';x.shadowBlur=q.r*2.4;x.fillStyle='rgba(255,255,255,'+q.a+')';x.fill()}requestAnimationFrame(tick)}
 addEventListener('resize',rs);rs();tick()})();
+</script>
+
+<script>
+(function(){function lensIn(nav){if(!nav)return;var items=[].slice.call(nav.querySelectorAll('a'));var path=location.pathname.replace(/\/$/,'');
+var active=items.filter(function(a){return a.getAttribute('aria-current')==='page'||a.pathname.replace(/\/$/,'')===path;})[0];
+if(!active)return;var lens=document.createElement('div');lens.className='lens';nav.appendChild(lens);
+function place(el){lens.style.left=el.offsetLeft+'px';lens.style.top=el.offsetTop+'px';lens.style.width=el.offsetWidth+'px';lens.style.height=el.offsetHeight+'px';}
+place(active);addEventListener('resize',function(){place(active);});
+items.forEach(function(a){a.addEventListener('pointerdown',function(){place(a);});});}
+lensIn(document.querySelector('.bn'));lensIn(document.querySelector('.rail'));})();
 </script>
 </body></html>

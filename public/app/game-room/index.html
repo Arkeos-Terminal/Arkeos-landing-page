@@ -188,6 +188,14 @@ html{background:#0a0014}
 @media(max-width:1000px){.logo{filter:drop-shadow(2px 3px 2px #00000099)}}
 .b::after{border-radius:90px}@media(max-width:1000px){.b::after{border-radius:20px}}
 .bell i{background:#a90ff2}
+
+.bn .lens,.rail .lens{position:absolute;border-radius:99px;pointer-events:none;z-index:0;
+background:linear-gradient(150deg,#d98cff66,#a90ff23d 45%,#a90ff21a 65%,#c04dff4d);
+box-shadow:inset 0 2px 2px #ffffffd9,inset 0 -3px 5px #e9d5ff99,inset 3px 0 5px #ffffff73,inset -3px 0 5px #2a004d59,0 10px 22px #a90ff24d;
+backdrop-filter:blur(.5px) saturate(190%) brightness(1.12);-webkit-backdrop-filter:blur(.5px) saturate(190%) brightness(1.12);
+transition:left .55s cubic-bezier(.32,1.65,.38,1),top .55s cubic-bezier(.32,1.65,.38,1),width .3s,height .3s}
+.bn a,.bn button,.rail a{position:relative;z-index:1}
+.bn a[aria-current="page"] .gi,.rail a[aria-current="page"] .gi{stroke:#fff}
 </style></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3a46"/><stop offset="1" stop-color="#1c1c24"/></linearGradient>
@@ -208,10 +216,10 @@ html{background:#0a0014}
 <a class="bell card" href="/app/#notifications" aria-label="Notifications, 1 unread"><svg width="30" height="30" viewBox="0 0 24 24" fill="#ff0082" stroke="#000" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0-6 6v4l-2 3h16l-2-3V9a6 6 0 0 0-6-6zM10 19a2 2 0 0 0 4 0z"/></svg><i></i></a>
 <a class="ava card" href="/app/#profile" aria-label="Profile"><img src="/app/img/avaP.webp" alt=""></a></div></header>
 <nav class="rail" aria-label="Main">
-<a href="/app/#pokeballs" data-label="Pokeballs" aria-label="Pokéballs"><svg class="gi"><use href="#i-pball"/></svg></a>
+<a href="/app/pokeballs" data-label="Pokeballs" aria-label="Pokéballs"><svg class="gi"><use href="#i-pball"/></svg></a>
 <a href="/app/game-room" data-label="Game Room" aria-label="Game Room" aria-current="page"><svg class="gi"><use href="#i-pad"/></svg></a>
-<a href="/app/#quests" data-label="Quests" aria-label="Quests"><svg class="gi"><use href="#i-scroll"/></svg></a>
-<a href="/app/#rewards" data-label="Rewards" aria-label="Rewards"><svg class="gi"><use href="#i-gift"/></svg></a></nav>
+<a href="/app/quests" data-label="Quests" aria-label="Quests"><svg class="gi"><use href="#i-scroll"/></svg></a>
+<a href="/app/rewards" data-label="Rewards" aria-label="Rewards"><svg class="gi"><use href="#i-gift"/></svg></a></nav>
 <main><div class="gw">
 <h1 class="gl pt h"><svg class="ti"><use href="#i-pad"/></svg>Game Room</h1>
 <section class="gs" id="slab-games"><h2 class="h t"><svg class="ti"><use href="#i-slab"/></svg>Slab Games<span class="h sub">Put a slab in play, win USDC.</span></h2>
@@ -219,23 +227,23 @@ html{background:#0a0014}
 <section class="gs" id="betting-games"><h2 class="h t"><svg class="ti"><use href="#i-dice"/></svg>Betting Games<span class="h sub">Predict your pull before you rip.</span></h2>
 <div class="gb"><a class="b card amb" href="/app/game-room/energy-shot" style="--l:0.0;--rr:0.01044;--ar:5.201;--bg:url(/app/img/gm-es.webp);--gt:0%;--gb:1.6%" aria-label="Energy Shot"><picture><source media="(max-width:1000px)" srcset="/app/img/gm-es.webp"><img src="/app/img/g-es.webp" alt="Energy Shot" width="3065" height="445"></picture></a><a class="b card ext" href="/app/game-room/call-the-grade" style="--l:0.0;--rr:0.0106;--ar:5.617;--bg:url(/app/img/gm-cg2.webp);--gt:0%;--gb:1.4%" aria-label="Call the Grade"><picture><source media="(max-width:1000px)" srcset="/app/img/gm-cg2.webp"><img src="/app/img/g-cg.webp" alt="Call the Grade" width="2452" height="352"></picture></a><div class="b card ext" style="--l:0.0;--rr:0.0102;--ar:5.87;--bg:url(/app/img/gm-cs2.webp);--gt:0%;--gb:0%" role="img" aria-label="Coming soon"><picture><source media="(max-width:1000px)" srcset="/app/img/gm-cs2.webp"><img src="/app/img/g-cs.webp" alt="" width="2452" height="355"></picture></div></div></section>
 <section class="gs" id="your-slabs"><div class="ys"><h2 class="h t"><svg class="ti"><use href="#i-slabs"/></svg>Your Slabs</h2><span class="gl cnt h" aria-label="0 slabs">0</span></div>
-<div class="gl em"><h3 class="h">You have no available slabs</h3><p class="h">Open a Pokéball to get one</p><a class="pk h card" href="/app/#pokeballs">Open a Pokéball</a></div></section>
+<div class="gl em"><h3 class="h">You have no available slabs</h3><p class="h">Open a Pokéball to get one</p><a class="pk h card" href="/app/pokeballs">Open a Pokéball</a></div></section>
 <section class="qg" id="quests"><h2 class="h t qh"><svg class="ti"><use href="#i-scroll"/></svg>Quests</h2><div class="qx qd" style="aspect-ratio:2453/418;background-image:url(/app/img/gqbg.webp)"><button type="button" class="qk card" style="left:1.549%;top:34.5%;width:27.436%;height:26.555%;--bd:0.285cqw;--fs:2.568cqw;--sh:0.245cqw 0.285cqw"><span class="qp h" style="inset:0;background:#ff0082;font-size:2.528cqw">Bust or Glory</span></button><div class="qk" style="left:29.270%;top:34.5%;width:21.851%;height:26.555%;--bd:0.285cqw;--fs:2.568cqw;--sh:0.245cqw 0.285cqw;cursor:default"><span class="qp h" style="left:0.000%;top:0.000%;width:66.791%;height:100.000%;background:#ff0000;font-size:1.65cqw;padding-right:1.49cqw">Blackjack</span><span class="qc t" style="left:60.448%;top:0.000%;width:21.269%;height:102.703%"></span><span class="qc x" style="left:77.612%;top:-0.901%;width:21.269%;height:102.703%"></span></div><button type="button" class="qk card" style="left:53.771%;top:34.7%;width:20.954%;height:27.273%;--bd:0.285cqw;--fs:2.568cqw;--sh:0.245cqw 0.285cqw"><span class="qp h" style="inset:0;background:#33cc0e;font-size:2.528cqw">Called it</span></button><div class="qk" style="left:75.132%;top:34.5%;width:23.808%;height:26.555%;--bd:0.285cqw;--fs:2.568cqw;--sh:0.245cqw 0.285cqw;cursor:default"><span class="qp h" style="left:0.000%;top:0.000%;width:71.747%;height:100.000%;background:#ff0082;font-size:1.65cqw;padding-right:1.99cqw">Energy Shot</span><span class="qc t" style="left:63.356%;top:0.000%;width:19.521%;height:102.703%"></span><span class="qc x" style="left:79.452%;top:-0.901%;width:19.521%;height:102.703%"></span></div><p class="qs h" style="left:1.5%;width:49.6%;top:62.5%;font-size:1.95cqw">Win Blackjack within 10 HP of the target.</p><p class="qs h" style="left:53.8%;width:45.1%;top:62.5%;font-size:1.95cqw">Call the energy type, then rip it.</p></div><div class="qx qm" style="aspect-ratio:1260/330;background-image:url(/app/img/gqbgA.webp)"><button type="button" class="qk card" style="left:2.381%;top:13%;width:53.413%;height:33.6%;--bd:0.556cqw;--fs:5.000cqw;--sh:0.476cqw 0.556cqw"><span class="qp h" style="inset:0;background:#ff0082;font-size:4.921cqw">Bust or Glory</span></button><div class="qk" style="left:56.349%;top:13%;width:42.540%;height:33.6%;--bd:0.556cqw;--fs:5.000cqw;--sh:0.476cqw 0.556cqw;cursor:default"><span class="qp h" style="left:0.000%;top:0.000%;width:66.791%;height:100.000%;background:#ff0000;font-size:3.4cqw;padding-right:2.69cqw">Blackjack</span><span class="qc t" style="left:60.448%;top:0.000%;width:21.269%;height:102.703%"></span><span class="qc x" style="left:77.612%;top:-0.901%;width:21.269%;height:102.703%"></span></div><p class="qs h" style="left:2%;width:96%;top:57%;font-size:3.3cqw">Win Blackjack within 10 HP of the target.</p></div><div class="qx qm" style="aspect-ratio:1178/330;background-image:url(/app/img/gqbgB.webp)"><button type="button" class="qk card" style="left:4.329%;top:13.5%;width:43.633%;height:33.7%;--bd:0.594cqw;--fs:5.348cqw;--sh:0.509cqw 0.594cqw"><span class="qp h" style="inset:0;background:#33cc0e;font-size:5.263cqw">Called it</span></button><div class="qk" style="left:48.812%;top:13.5%;width:49.576%;height:33.7%;--bd:0.594cqw;--fs:5.348cqw;--sh:0.509cqw 0.594cqw;cursor:default"><span class="qp h" style="left:0.000%;top:0.000%;width:71.747%;height:100.000%;background:#ff0082;font-size:3.6cqw;padding-right:4.16cqw">Energy Shot</span><span class="qc t" style="left:63.356%;top:0.000%;width:19.521%;height:102.703%"></span><span class="qc x" style="left:79.452%;top:-0.901%;width:19.521%;height:102.703%"></span></div><p class="qs h" style="left:2%;width:96%;top:57%;font-size:3.3cqw">Call the energy type, then rip it.</p></div></section>
 </div></main>
 
 <footer><img class="ice" src="/app/img/ice.webp" alt=""><img class="foot" src="/app/img/foot.webp" alt="">
 <div class="fg"><div><img src="/app/img/flogo.webp" alt="Arkeos"><p class="h tag">Collectibles gaming app.</p></div>
-<div><h3 class="h">Platform Guide</h3><ul><li><a href="/app/#pokeballs">Pokeballs</a></li><li><a href="/app/game-room">Games</a></li><li><a href="/app/#rewards">Rewards</a></li><li><a href="/app/#vip">VIP</a></li><li><a href="/app/#fairness">Fairness</a></li></ul></div>
+<div><h3 class="h">Platform Guide</h3><ul><li><a href="/app/pokeballs">Pokeballs</a></li><li><a href="/app/game-room">Games</a></li><li><a href="/app/rewards">Rewards</a></li><li><a href="/app/#vip">VIP</a></li><li><a href="/app/#fairness">Fairness</a></li></ul></div>
 <div><h3 class="h">Support</h3><ul><li><a href="/app/#docs">Docs</a></li><li><a href="mailto:support@arkeos.xyz">support@arkeos.xyz</a></li></ul>
 <div class="soc"><a href="https://x.com/arkeosxyz" aria-label="Arkeos on X"><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff"><path d="M18.2 2.5h3.3l-7.2 8.3 8.5 10.7h-6.7l-5.2-6.5-6 6.5H1.6l7.7-8.8L1.2 2.5H8l4.7 6 5.5-6zm-1.2 17h1.8L7 4.4H5z"/></svg></a><a href="mailto:support@arkeos.xyz" aria-label="Email support"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="M3 7l9 7 9-7"/></svg></a></div></div></div>
 </footer>
 <div class="copy"><p>&copy; 2026 Arkeos. All rights reserved.</p></div>
 <label class="msearch pill" id="msearch"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="3.2" stroke-linecap="round"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6"/></svg><input type="search" placeholder="Search" aria-label="Search"></label>
 <nav class="bn" aria-label="Main">
-<a href="/app/#pokeballs" aria-label="Pokéballs"><svg class="gi"><use href="#i-pball"/></svg></a>
+<a href="/app/pokeballs" aria-label="Pokéballs"><svg class="gi"><use href="#i-pball"/></svg></a>
 <a href="/app/game-room" aria-label="Game Room" aria-current="page"><svg class="gi"><use href="#i-pad"/></svg></a>
-<a href="/app/#quests" aria-label="Quests"><svg class="gi"><use href="#i-scroll"/></svg></a>
-<a href="/app/#rewards" aria-label="Rewards"><svg class="gi"><use href="#i-gift"/></svg></a>
+<a href="/app/quests" aria-label="Quests"><svg class="gi"><use href="#i-scroll"/></svg></a>
+<a href="/app/rewards" aria-label="Rewards"><svg class="gi"><use href="#i-gift"/></svg></a>
 <button type="button" id="bsearch" aria-label="Search" aria-expanded="false"><svg class="gi"><use href="#i-search"/></svg></button></nav>
 <script>
 var bs=document.getElementById('bsearch'),ms=document.getElementById('msearch');
@@ -250,5 +258,15 @@ function rs(){w=innerWidth;h=innerHeight;c.width=w*d;c.height=h*d;x.setTransform
 function tick(){x.clearRect(0,0,w,h);for(var i=0;i<f.length;i++){var q=f[i];q.y+=q.s;q.p+=.012;q.x+=Math.sin(q.p)*.35;if(q.y>h+10)f[i]=q=mk(false);
 x.beginPath();x.arc(q.x,q.y,q.r,0,6.283);x.shadowColor='rgba(120,140,255,.6)';x.shadowBlur=q.r*2.4;x.fillStyle='rgba(255,255,255,'+q.a+')';x.fill()}requestAnimationFrame(tick)}
 addEventListener('resize',rs);rs();tick()})();
+</script>
+
+<script>
+(function(){function lensIn(nav){if(!nav)return;var items=[].slice.call(nav.querySelectorAll('a'));var path=location.pathname.replace(/\/$/,'');
+var active=items.filter(function(a){return a.getAttribute('aria-current')==='page'||a.pathname.replace(/\/$/,'')===path;})[0];
+if(!active)return;var lens=document.createElement('div');lens.className='lens';nav.appendChild(lens);
+function place(el){lens.style.left=el.offsetLeft+'px';lens.style.top=el.offsetTop+'px';lens.style.width=el.offsetWidth+'px';lens.style.height=el.offsetHeight+'px';}
+place(active);addEventListener('resize',function(){place(active);});
+items.forEach(function(a){a.addEventListener('pointerdown',function(){place(a);});});}
+lensIn(document.querySelector('.bn'));lensIn(document.querySelector('.rail'));})();
 </script>
 </body></html>
