@@ -428,6 +428,20 @@ background:linear-gradient(180deg,#c04dff,#a90ff2 45%,#7d0bb8);font-size:24px;--
 /* pb v6: three visible even at the ends */
 .pbslide:first-child{margin-left:33.333%}
 .pbslide:last-child{margin-right:33.333%}
+
+/* pb v9: idle bob, hover lift, gloss sweep on selected */
+@keyframes pbbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.pbslide .bimg{overflow:visible;transition:transform .35s cubic-bezier(.32,1.65,.38,1)}
+.pbslide .bimg img{animation:pbbob 3.6s ease-in-out infinite}
+.pbslide:nth-child(2) .bimg img{animation-delay:-.7s}.pbslide:nth-child(3) .bimg img{animation-delay:-1.4s}
+.pbslide:nth-child(4) .bimg img{animation-delay:-2.1s}.pbslide:nth-child(5) .bimg img{animation-delay:-2.8s}
+.pbslide:hover .bimg{transform:translateY(-10px) scale(1.06)}
+.pbslide .bimg::after{content:"";position:absolute;inset:4% 6%;border-radius:50%;pointer-events:none;opacity:0;
+background:linear-gradient(115deg,transparent 32%,#ffffffb3 48%,#ffffff26 56%,transparent 70%);
+background-size:260% 100%;background-position:130% 0;mix-blend-mode:screen}
+@keyframes pbgloss{0%,72%{background-position:130% 0;opacity:0}78%{opacity:1}92%,100%{background-position:-60% 0;opacity:0}}
+.pbslide.on .bimg::after{animation:pbgloss 4.8s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.pbslide .bimg img,.pbslide.on .bimg::after{animation:none}}
 </style></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3a46"/><stop offset="1" stop-color="#1c1c24"/></linearGradient>
