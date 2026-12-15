@@ -196,6 +196,15 @@ backdrop-filter:blur(.5px) saturate(190%) brightness(1.12);-webkit-backdrop-filt
 transition:left .55s cubic-bezier(.32,1.65,.38,1),top .55s cubic-bezier(.32,1.65,.38,1),width .3s,height .3s}
 .bn a,.bn button,.rail a{position:relative;z-index:1}
 .bn a[aria-current="page"] .gi,.rail a[aria-current="page"] .gi{stroke:#fff}
+
+.pill,.msearch{background:linear-gradient(150deg,#ffffff30,#ffffff12 42%,#a90ff214 68%,#ffffff24)!important;
+border:1.5px solid #ffffff66!important;
+box-shadow:inset 0 2px 2px #ffffffd9,inset 0 -3px 5px #e9d5ff66,inset 3px 0 5px #ffffff4d,inset -3px 0 5px #00000033,0 14px 30px #00000059!important;
+backdrop-filter:blur(6px) saturate(200%) brightness(1.14)!important;-webkit-backdrop-filter:blur(6px) saturate(200%) brightness(1.14)!important}
+.pill::before,.msearch::before{content:"";position:absolute;inset:1px;border-radius:inherit;pointer-events:none;
+background:linear-gradient(115deg,#ffffff66,#ffffff00 34%,#ffffff00 66%,#d98cff4d);
+-webkit-mask:linear-gradient(#000,#000) content-box,linear-gradient(#000,#000);-webkit-mask-composite:xor;mask-composite:exclude;padding:1.5px}
+.pill{position:relative;overflow:hidden}
 </style></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3a46"/><stop offset="1" stop-color="#1c1c24"/></linearGradient>
