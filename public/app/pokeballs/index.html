@@ -410,6 +410,14 @@ background:linear-gradient(180deg,#c04dff,#a90ff2 45%,#7d0bb8);font-size:24px;--
 .qty{flex-wrap:wrap}
 .qty .ql{flex:0 0 100%}
 @media(max-width:1000px){.pbm{margin-right:0}}
+
+/* pb v4: cropped balls full size, container matches header */
+@media(min-width:1001px){.gw{max-width:none}}
+.pbtrack{padding:14px 33.5% 10px}
+.pbslide{flex:0 0 33%}
+.pbslide .bimg{aspect-ratio:1/1.09;width:100%}
+.pbslide .bimg img{position:static;width:94%;max-width:94%;margin:0 auto;transform:none;filter:drop-shadow(0 22px 26px #0009)}
+.tn i{flex:0 0 auto}
 </style></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3a46"/><stop offset="1" stop-color="#1c1c24"/></linearGradient>
@@ -441,11 +449,11 @@ background:linear-gradient(180deg,#c04dff,#a90ff2 45%,#7d0bb8);font-size:24px;--
 <section class="pbm gl" id="machine" aria-label="Pokéball machines">
 <div class="pbstage">
 <div class="pbtrack" id="pbTrack" tabindex="0" role="listbox" aria-label="Swipe to choose a Pokéball">
-<button type="button" class="pbslide" data-k="nova" role="option" aria-label="Nova, $25"><span class="bimg"><img src="/app/img/b1.webp" alt="Nova Pokéball" width="688" height="384"></span></button>
-<button type="button" class="pbslide" data-k="radiant" role="option" aria-label="Radiant, $50"><span class="bimg"><img src="/app/img/b2.webp" alt="Radiant Pokéball" width="688" height="384"></span></button>
-<button type="button" class="pbslide" data-k="inferno" role="option" aria-label="Inferno, $100"><span class="bimg"><img src="/app/img/b3.webp" alt="Inferno Pokéball" width="688" height="384"></span></button>
-<button type="button" class="pbslide" data-k="luxe" role="option" aria-label="Luxe, $250"><span class="bimg"><img src="/app/img/b4.webp" alt="Luxe Pokéball" width="688" height="384"></span></button>
-<button type="button" class="pbslide" data-k="royal" role="option" aria-label="Royal, $500"><span class="bimg"><img src="/app/img/royal.webp" alt="Royal Pokéball" width="688" height="384"></span></button>
+<button type="button" class="pbslide" data-k="nova" role="option" aria-label="Nova, $25"><span class="bimg"><img src="/app/img/b1-crop.webp" alt="Nova Pokéball" width="688" height="384"></span></button>
+<button type="button" class="pbslide" data-k="radiant" role="option" aria-label="Radiant, $50"><span class="bimg"><img src="/app/img/b2-crop.webp" alt="Radiant Pokéball" width="688" height="384"></span></button>
+<button type="button" class="pbslide" data-k="inferno" role="option" aria-label="Inferno, $100"><span class="bimg"><img src="/app/img/b3-crop.webp" alt="Inferno Pokéball" width="688" height="384"></span></button>
+<button type="button" class="pbslide" data-k="luxe" role="option" aria-label="Luxe, $250"><span class="bimg"><img src="/app/img/b4-crop.webp" alt="Luxe Pokéball" width="688" height="384"></span></button>
+<button type="button" class="pbslide" data-k="royal" role="option" aria-label="Royal, $500"><span class="bimg"><img src="/app/img/royal-crop.webp" alt="Royal Pokéball" width="688" height="384"></span></button>
 </div>
 <button type="button" class="pbarr prev card" id="pbPrev" aria-label="Previous Pokéball"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
 <button type="button" class="pbarr next card" id="pbNext" aria-label="Next Pokéball"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
