@@ -266,6 +266,10 @@ padding:2px!important}
 .cp::before,.b::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:5;
 background:conic-gradient(from 215deg at 50% 50%,#ffffff 0deg,#ffffff00 55deg,#ffffff14 110deg,#d98cff59 180deg,#ffffff00 235deg,#ffffffcc 305deg,#ffffff 360deg);
 -webkit-mask:linear-gradient(#000,#000) content-box,linear-gradient(#000,#000);-webkit-mask-composite:xor;mask-composite:exclude;padding:2px}
+
+/* gradient rim v3: thick bright corners, thin faded sides */
+.top::after,.rail::after,.bn::after,.pill::before,.msearch::before,.bell::before,.ava::before,.cp::before{
+background:radial-gradient(90px 60px at 0% 0%,#ffffff 0%,#ffffff00 70%),radial-gradient(90px 60px at 100% 0%,#ffffff 0%,#ffffff00 70%),radial-gradient(90px 60px at 0% 100%,#d98cff 0%,#d98cff00 70%),radial-gradient(90px 60px at 100% 100%,#d98cff 0%,#d98cff00 70%),linear-gradient(180deg,#ffffff40,#ffffff00 30%,#ffffff00 75%,#d98cff26)!important;padding:3px!important}
 </style></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3a46"/><stop offset="1" stop-color="#1c1c24"/></linearGradient>
