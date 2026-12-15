@@ -418,6 +418,12 @@ background:linear-gradient(180deg,#c04dff,#a90ff2 45%,#7d0bb8);font-size:24px;--
 .pbslide .bimg{aspect-ratio:1/1.09;width:100%}
 .pbslide .bimg img{position:static;width:94%;max-width:94%;margin:0 auto;transform:none;filter:drop-shadow(0 22px 26px #0009)}
 .tn i{flex:0 0 auto}
+
+/* pb v5: slide width against full track, not padded box */
+.pbtrack{padding:14px 0 10px!important}
+.pbslide{flex:0 0 33.333%!important}
+.pbslide:first-child{margin-left:33.333%}
+.pbslide:last-child{margin-right:33.333%}
 </style></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3a46"/><stop offset="1" stop-color="#1c1c24"/></linearGradient>
