@@ -539,6 +539,16 @@ background-size:260% 100%;background-position:130% 0;mix-blend-mode:screen}
 .tab[aria-selected=true]{color:#fff}
 .tabs{overflow:visible;background:linear-gradient(150deg,#ffffff45,#ffffff14 50%,#ffffff38);box-shadow:inset 0 3px 4px #ffffffb3,inset 0 -12px 20px #ffffff26,inset 3px 0 8px #ffffff40,inset -3px 0 8px #ffffff40,0 14px 30px #0007}
 .tablens{top:-7px;bottom:-7px;background:linear-gradient(155deg,#ffffff80,#ffffff1a 42%,#a90ff24d 75%,#ffffff59);border:2px solid #ffffffe6;box-shadow:inset 0 4px 6px #ffffff,inset 0 -14px 22px #ffffff40,inset 4px 0 10px #ffffff80,inset -4px 0 10px #ffffff80,0 12px 26px #0008;backdrop-filter:blur(2px) saturate(190%) brightness(1.12);-webkit-backdrop-filter:blur(2px) saturate(190%) brightness(1.12)}
+
+/* pb v19 */
+.ttip{width:min(230px,78vw)}
+.tile:nth-child(odd) .ttip{left:0;right:auto}
+.tile:nth-child(even) .ttip{left:auto;right:0}
+.tl{font-size:10.5px}
+.ql{font-family:Borsok,sans-serif;letter-spacing:.04em}
+.tabs{background:var(--glass);border:1.5px solid #ffffffbf;box-shadow:var(--gshadow),inset 0 2px 3px #ffffff59}
+.tablens{top:4px;bottom:4px;background:linear-gradient(150deg,#ffffff59,#ffffff14 45%,#a90ff240);border:1.5px solid #ffffffd9;box-shadow:inset 0 2px 3px #ffffffcc,inset 0 -10px 16px #ffffff33,0 8px 20px #0006;backdrop-filter:blur(3px) saturate(160%);-webkit-backdrop-filter:blur(3px) saturate(160%)}
+@media(max-width:1000px){.tl{font-size:10px}}
 </style></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3a46"/><stop offset="1" stop-color="#1c1c24"/></linearGradient>
