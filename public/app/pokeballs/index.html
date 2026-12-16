@@ -529,6 +529,16 @@ background-size:260% 100%;background-position:130% 0;mix-blend-mode:screen}
 @keyframes lenspop{0%{transform:scale(1)}40%{transform:scale(1.12,.92)}100%{transform:scale(1)}}
 .tablens.pop{animation:lenspop .5s cubic-bezier(.32,1.65,.38,1)}
 @media(max-width:1000px){.tv{font-size:31px}.tl{font-size:8px}}
+
+/* pb v18 */
+.tile{position:relative}
+.tl{position:static}
+.tile .tinfo{position:absolute;top:10px;right:10px;z-index:6}
+.ttip{top:40px;right:10px;text-transform:none;letter-spacing:0;font:600 14px/1.45 Nunito,sans-serif}
+.ttiph{display:block;font-family:Borsok,sans-serif;font-size:17px;letter-spacing:.03em;margin-bottom:5px;text-transform:none}
+.tab[aria-selected=true]{color:#fff}
+.tabs{overflow:visible;background:linear-gradient(150deg,#ffffff45,#ffffff14 50%,#ffffff38);box-shadow:inset 0 3px 4px #ffffffb3,inset 0 -12px 20px #ffffff26,inset 3px 0 8px #ffffff40,inset -3px 0 8px #ffffff40,0 14px 30px #0007}
+.tablens{top:-7px;bottom:-7px;background:linear-gradient(155deg,#ffffff80,#ffffff1a 42%,#a90ff24d 75%,#ffffff59);border:2px solid #ffffffe6;box-shadow:inset 0 4px 6px #ffffff,inset 0 -14px 22px #ffffff40,inset 4px 0 10px #ffffff80,inset -4px 0 10px #ffffff80,0 12px 26px #0008;backdrop-filter:blur(2px) saturate(190%) brightness(1.12);-webkit-backdrop-filter:blur(2px) saturate(190%) brightness(1.12)}
 </style></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3a46"/><stop offset="1" stop-color="#1c1c24"/></linearGradient>
@@ -576,8 +586,8 @@ background-size:260% 100%;background-position:130% 0;mix-blend-mode:screen}
 <div class="pbhead"><h2 class="h" id="pbName">Nova</h2><span class="pbpr h" id="pbPrice">$25</span></div>
 <div class="pbstats">
 <div class="tile"><span class="tl o">Price</span><b class="tv h" id="vPrice">$25</b><span class="tc o">Per Pokéball</span></div>
-<div class="tile"><span class="tl o">EV <button type="button" class="tinfo" aria-label="About EV" onclick="this.nextElementSibling.classList.toggle('show')">i</button><span class="ttip">Expected value: the average value of a pull from this Pokéball, based on the slabs inside it.</span></span><b class="tv h" id="vEv">—</b><span class="tc o">Average pull value</span></div>
-<div class="tile"><span class="tl o">Swap rate <button type="button" class="tinfo" aria-label="About swap rate" onclick="this.nextElementSibling.classList.toggle('show')">i</button><span class="ttip">Sell back instantly for 85% of the pull’s value, paid in USDC right away. Or keep the slab and play it in the Game Room.</span></span><b class="tv h" id="vProfit">85%</b><span class="tc o">Sell back instantly for 85% of the pull’s value</span></div>
+<div class="tile"><span class="tl o">EV <button type="button" class="tinfo" aria-label="About EV" onclick="this.nextElementSibling.classList.toggle('show')">i</button><span class="ttip"><b class="ttiph">Expected value</b>The average value of a pull from this Pokéball, based on the slabs inside it.</span></span><b class="tv h" id="vEv">—</b><span class="tc o">Average pull value</span></div>
+<div class="tile"><span class="tl o">Swap rate <button type="button" class="tinfo" aria-label="About swap rate" onclick="this.nextElementSibling.classList.toggle('show')">i</button><span class="ttip"><b class="ttiph">Swap rate</b>Sell back instantly for 85% of the pull’s value, paid in USDC right away. Or keep the slab and play it in the Game Room.</span></span><b class="tv h" id="vProfit">85%</b><span class="tc o">Sell back instantly for 85% of the pull’s value</span></div>
 <div class="tile"><span class="tl o">XP per rip</span><b class="tv h" id="vXp">625</b><span class="tc o">25 XP per $1</span></div>
 <div class="tile"><span class="tl o">Cashback</span><b class="tv h" id="vCash">$0.38</b><span class="tc o">1.5% of every rip</span></div>
 <div class="tile"><span class="tl o">Max pull</span><b class="tv h">50x</b><span class="tc o">Or play it in the Game Room</span></div>
