@@ -566,6 +566,16 @@ background-size:260% 100%;background-position:130% 0;mix-blend-mode:screen}
 .ql{-webkit-text-stroke:2.2px #000}.ttiph{-webkit-text-stroke:0;color:#fff;letter-spacing:.06em}
 /* pb v24 */
 #pbOpen{border:2.5px solid #fff!important;background:linear-gradient(150deg,#d17dffcc,#a90ff2b3 48%,#7b0bb8cc);backdrop-filter:blur(18px) saturate(190%);-webkit-backdrop-filter:blur(18px) saturate(190%);box-shadow:inset 0 3px 4px #ffffffb3,inset 0 -12px 20px #4a0570cc,inset 3px 0 8px #ffffff40,inset -3px 0 8px #ffffff40,0 14px 32px #a90ff280}
+
+/* pb v25 */
+@keyframes ptfloat{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-4px) scale(1.03)}}
+.pt{font-size:34px!important;padding:14px 34px!important;animation:ptfloat 3.4s ease-in-out infinite;cursor:pointer}
+@media(max-width:1000px){
+.pt,.pbtag{display:none!important}
+.pbslide{flex:0 0 52%!important}
+.pbslide:first-child{margin-left:24%}
+.pbslide:last-child{margin-right:24%}
+}
 </style></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3a46"/><stop offset="1" stop-color="#1c1c24"/></linearGradient>
