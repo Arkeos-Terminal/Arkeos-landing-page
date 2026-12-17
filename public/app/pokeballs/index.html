@@ -940,12 +940,13 @@ tr.addEventListener('scroll',queue,{passive:true});addEventListener('resize',que
 function move(){var a=tabs.querySelector('.tab.on,.tab[aria-selected="true"]')||tabs.querySelector('.tab');if(!a)return;lens.style.left=a.offsetLeft+'px';lens.style.width=a.offsetWidth+'px'}
 tabs.addEventListener('click',function(){setTimeout(move,30);lens.classList.remove('pop');void lens.offsetWidth;lens.classList.add('pop')});addEventListener('resize',move);move();setTimeout(move,300);})();</script>
 <script>
-function toggleTip(btn){var tip=btn.nextElementSibling;var open=tip.classList.contains('show');
+function toggleTip(btn){var tip=btn._tip||btn.nextElementSibling;btn._tip=tip;var open=tip.classList.contains('show');
 document.querySelectorAll('.ttip.show').forEach(function(t){t.classList.remove('show')});
-if(open)return;tip.classList.add('show');
-var r=btn.getBoundingClientRect();var th=tip.offsetHeight;
+if(open)return;document.body.appendChild(tip);tip.classList.add('show');
+var r=btn.getBoundingClientRect();var th=tip.offsetHeight,tw=tip.offsetWidth;
 var top=r.bottom+10; if(top+th>innerHeight-90) top=Math.max(90,r.top-th-10);
-tip.style.top=top+'px';}
+var left=Math.max(24,Math.min(innerWidth-tw-24,r.left+r.width/2-tw/2));
+tip.style.top=top+'px';tip.style.left=left+'px';tip.style.transform='none';}
 document.addEventListener('click',function(e){if(!e.target.closest('.tinfo')&&!e.target.closest('.ttip'))document.querySelectorAll('.ttip.show').forEach(function(t){t.classList.remove('show')})});
 addEventListener('scroll',function(){document.querySelectorAll('.ttip.show').forEach(function(t){t.classList.remove('show')})},{passive:true});
 </script>
