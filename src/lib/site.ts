@@ -10,8 +10,7 @@ export const site = {
   name: "Arkeos Gaming",
   shortName: "Arkeos",
   url: "https://www.arkeos.xyz",
-  description:
-    "Arkeos Gaming — play, bet and battle with real graded Pokémon cards and win real grails and USDC. Powered by Solana. You'll be invited for early access as soon as we launch.",
+  description: "",
   xUrl: "https://x.com/arkeosxyz",
   xHandle: "@arkeosxyz",
   email: "support@arkeos.xyz",
