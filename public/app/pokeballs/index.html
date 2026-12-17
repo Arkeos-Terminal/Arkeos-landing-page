@@ -704,6 +704,12 @@ background-size:260% 100%;background-position:130% 0;mix-blend-mode:screen}
 .ttip.show{z-index:1000!important}
 .tile .ttip{left:50%!important;right:auto!important;top:44px;width:min(224px,86vw);transform:translateX(-50%)}
 @media(min-width:1001px) and (max-width:1400px){.pbhead .pt,.pt{font-size:30px!important;padding:14px 28px 12px 22px!important}}
+
+/* quest subtext bigger mobile */
+@media(max-width:1000px){.qm .qs{font-size:4.5cqw!important}}
+
+/* tooltip within border */
+.ttip.show{position:fixed!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;width:min(320px,calc(100vw - 48px))!important;z-index:2000!important}
 </style></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3a46"/><stop offset="1" stop-color="#1c1c24"/></linearGradient>
@@ -751,8 +757,8 @@ background-size:260% 100%;background-position:130% 0;mix-blend-mode:screen}
 <div class="pbhead"><h2 class="h" id="pbName">Nova</h2><span class="pbpr h" id="pbPrice">$25</span></div>
 <div class="pbstats">
 <div class="tile"><span class="tl o">Price</span><b class="tv h" id="vPrice">$25</b><span class="tc o">Per Pokéball</span></div>
-<div class="tile"><span class="tl o">EV <button type="button" class="tinfo" aria-label="About EV" onclick="this.nextElementSibling.classList.toggle('show')">i</button><span class="ttip"><b class="ttiph">Expected value</b>The average value of a pull from this Pokéball, based on the slabs inside it.</span></span><b class="tv h" id="vEv">—</b><span class="tc o">Average pull value</span></div>
-<div class="tile"><span class="tl o">Swap rate <button type="button" class="tinfo" aria-label="About swap rate" onclick="this.nextElementSibling.classList.toggle('show')">i</button><span class="ttip"><b class="ttiph">Swap rate</b>Sell back instantly for 85% of the pull’s value, paid in USDC right away. Or keep the slab and play it in the Game Room.</span></span><b class="tv h" id="vProfit">85%</b><span class="tc o">Sell back instantly for 85% of the pull’s value</span></div>
+<div class="tile"><span class="tl o">EV <button type="button" class="tinfo" aria-label="About EV" onclick="toggleTip(this)">i</button><span class="ttip"><b class="ttiph">Expected value</b>The average value of a pull from this Pokéball, based on the slabs inside it.</span></span><b class="tv h" id="vEv">—</b><span class="tc o">Average pull value</span></div>
+<div class="tile"><span class="tl o">Swap rate <button type="button" class="tinfo" aria-label="About swap rate" onclick="toggleTip(this)">i</button><span class="ttip"><b class="ttiph">Swap rate</b>Sell back instantly for 85% of the pull’s value, paid in USDC right away. Or keep the slab and play it in the Game Room.</span></span><b class="tv h" id="vProfit">85%</b><span class="tc o">Sell back instantly for 85% of the pull’s value</span></div>
 <div class="tile"><span class="tl o">XP per rip</span><b class="tv h" id="vXp">625</b><span class="tc o">25 XP per $1</span></div>
 <div class="tile"><span class="tl o">Cashback</span><b class="tv h" id="vCash">$0.38</b><span class="tc o">1.5% of every rip</span></div>
 <div class="tile"><span class="tl o">Max pull</span><b class="tv h">50x</b><span class="tc o">Or play it in the Game Room</span></div>
@@ -901,8 +907,11 @@ root.style.setProperty('--ac',b.ac);root.style.setProperty('--acg',b.g);
 render();
 if(hash!==false&&history.replaceState)history.replaceState(null,'','#'+b.k)}
 function center(i,smooth){var s=sl[i+1];var x=s.offsetLeft-(tr.clientWidth-s.offsetWidth)/2;x=Math.max(0,Math.min(tr.scrollWidth-tr.clientWidth,x));tr.scrollTo({left:x,behavior:smooth?'smooth':'auto'})}
-function go(i){i=(i+BALLS.length)%BALLS.length;set(i);center(i,true)}
-var raf=0;tr.addEventListener('scroll',function(){if(raf)return;raf=requestAnimationFrame(function(){raf=0;var mid=tr.scrollLeft+tr.clientWidth/2,best=0,bd=1e9;sl.forEach(function(s,j){var d=Math.abs(s.offsetLeft+s.offsetWidth/2-mid);if(d<bd){bd=d;best=j}});var bi=((best-1+BALLS.length)%BALLS.length);set(bi);if(best===0||best===sl.length-1){center(bi,false)}})},{passive:true});
+function centerRaw(j,smooth){var s=sl[j];var x=s.offsetLeft-(tr.clientWidth-s.offsetWidth)/2;x=Math.max(0,Math.min(tr.scrollWidth-tr.clientWidth,x));tr.scrollTo({left:x,behavior:smooth?'smooth':'auto'})}
+function go(i){var raw=i+1;if(i>=BALLS.length){set(0);centerRaw(sl.length-1,true);settleTeleport(0)}else if(i<0){set(BALLS.length-1);centerRaw(0,true);settleTeleport(BALLS.length-1)}else{set(i);center(i,true)}}
+var raf=0,settleT=0;
+function settleTeleport(bi){clearTimeout(settleT);settleT=setTimeout(function(){center(bi,false)},450)}
+tr.addEventListener('scroll',function(){clearTimeout(settleT);if(raf)return;raf=requestAnimationFrame(function(){raf=0;var mid=tr.scrollLeft+tr.clientWidth/2,best=0,bd=1e9;sl.forEach(function(s,j){var d=Math.abs(s.offsetLeft+s.offsetWidth/2-mid);if(d<bd){bd=d;best=j}});var bi=((best-1+BALLS.length)%BALLS.length);set(bi);if(best===0||best===sl.length-1){settleTeleport(bi)}})},{passive:true});
 sl.forEach(function(s,j){s.addEventListener('click',function(){go((j-1+BALLS.length)%BALLS.length)})});
 $('pbPrev').addEventListener('click',function(){go(cur-1)});$('pbNext').addEventListener('click',function(){go(cur+1)});
 tr.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){e.preventDefault();go(cur+1)}else if(e.key==='ArrowLeft'){e.preventDefault();go(cur-1)}});
@@ -929,4 +938,15 @@ tr.addEventListener('scroll',queue,{passive:true});addEventListener('resize',que
 </script>
 <script>(function(){var tabs=document.querySelector('.tabs');if(!tabs)return;var lens=document.createElement('span');lens.className='tablens';tabs.prepend(lens);
 function move(){var a=tabs.querySelector('.tab.on,.tab[aria-selected="true"]')||tabs.querySelector('.tab');if(!a)return;lens.style.left=a.offsetLeft+'px';lens.style.width=a.offsetWidth+'px'}
-tabs.addEventListener('click',function(){setTimeout(move,30);lens.classList.remove('pop');void lens.offsetWidth;lens.classList.add('pop')});addEventListener('resize',move);move();setTimeout(move,300);})();</script></body></html>
+tabs.addEventListener('click',function(){setTimeout(move,30);lens.classList.remove('pop');void lens.offsetWidth;lens.classList.add('pop')});addEventListener('resize',move);move();setTimeout(move,300);})();</script>
+<script>
+function toggleTip(btn){var tip=btn.nextElementSibling;var open=tip.classList.contains('show');
+document.querySelectorAll('.ttip.show').forEach(function(t){t.classList.remove('show')});
+if(open)return;tip.classList.add('show');
+var r=btn.getBoundingClientRect();var th=tip.offsetHeight;
+var top=r.bottom+10; if(top+th>innerHeight-90) top=Math.max(90,r.top-th-10);
+tip.style.top=top+'px';}
+document.addEventListener('click',function(e){if(!e.target.closest('.tinfo')&&!e.target.closest('.ttip'))document.querySelectorAll('.ttip.show').forEach(function(t){t.classList.remove('show')})});
+addEventListener('scroll',function(){document.querySelectorAll('.ttip.show').forEach(function(t){t.classList.remove('show')})},{passive:true});
+</script>
+</body></html>
