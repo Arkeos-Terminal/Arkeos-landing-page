@@ -7,11 +7,11 @@
 export const LOOPS_FORM_ENDPOINT = "https://app.loops.so/api/newsletter-form/cmrpwh87403lq0j12kw6wenco";
 
 export const site = {
-  name: "Arkeos",
+  name: "Arkeos Gaming",
   shortName: "Arkeos",
   url: "https://www.arkeos.xyz",
   description:
-    "Arkeos is the collectibles gaming app. Pull real slabs, put them in play, and bet on your rip. Powered by Collector Crypt. You'll be invited for early access as soon as we launch.",
+    "Arkeos Gaming — play, bet and battle with real graded Pokémon cards and win real grails and USDC. Powered by Solana. You'll be invited for early access as soon as we launch.",
   xUrl: "https://x.com/arkeosxyz",
   xHandle: "@arkeosxyz",
   email: "support@arkeos.xyz",

@@ -1,7 +1,7 @@
 import { site } from "@/lib/site";
 
 export const aboutLead =
-  "Arkeos is the collectibles gaming app. Don't let your slabs sit in your wallet. Put them to use. Play Pokémon Blackjack, Slab Battles and more. Predict your pull by calling the type or the grade. It's time your pulls play.\n\nFully transparent by design: every machine and game shows its odds. Verifiable on-chain, and every result is provably fair.\n\nStack rewards with 1.5% cashback on every rip, weekly and monthly bonuses, quests, raffles. Increase your VIP level for bigger and better rewards.\n\nPowered by Collector Crypt.";
+  "Arkeos Gaming lets you play, bet and battle with real graded Pokémon cards and win real grails and USDC. Don't let your slabs sit in your wallet. Put them to use. Play Pokémon Blackjack, Slab Battles and more. Predict your pull by calling the type or the grade. It's time your pulls play.\n\nFully transparent by design: every machine and game shows its odds. Verifiable on-chain, and every result is provably fair.\n\nStack rewards with 1.5% cashback on every rip, weekly and monthly bonuses, quests, raffles. Increase your VIP level for bigger and better rewards.";
 
 export const features = [
   {
@@ -62,9 +62,9 @@ export const riskDisclaimer: LegalBlock = {
   updated: site.lastUpdated,
   sections: [
     {
-      title: "1. What Arkeos Is",
+      title: "1. What Arkeos Gaming Is",
       body: [
-        `Arkeos ("we," "us") is a collectibles gaming app for tokenized trading cards on Solana. Pokéballs opened on Arkeos are provided by Collector Crypt, which performs the rip; Arkeos provides the interface and the games, quests, and rewards around it. Game Room games, quests, and rewards are Arkeos features. Game payouts are paid in USDC from an Arkeos wallet. Slabs you put into Game Room games are held by Arkeos for the duration of the game and transfer to Arkeos if you lose. Outside of Game Room games, we do not custody your slabs, and we do not issue the Pokéballs.`,
+        `Arkeos Gaming ("Arkeos," "we," "us") is a collectibles gaming app for tokenized trading cards on Solana. Pokéballs opened on Arkeos are provided by Collector Crypt, which performs the rip; Arkeos provides the interface and the games, quests, and rewards around it. Game Room games, quests, and rewards are Arkeos features. Game payouts are paid in USDC from an Arkeos wallet. Slabs you put into Game Room games are held by Arkeos for the duration of the game and transfer to Arkeos if you lose. Outside of Game Room games, we do not custody your slabs, and we do not issue the Pokéballs.`,
       ],
     },
     {
@@ -109,12 +109,12 @@ export const riskDisclaimer: LegalBlock = {
 export const termsOfService: LegalBlock = {
   heading: "Terms of Service",
   updated: site.lastUpdated,
-  intro: `By accessing or using Arkeos ("we," "us"), you agree to these Terms. If you don't agree, don't use Arkeos.`,
+  intro: `By accessing or using Arkeos Gaming ("Arkeos," "we," "us"), you agree to these Terms. If you don't agree, don't use Arkeos.`,
   sections: [
     {
-      title: "1. What Arkeos Is",
+      title: "1. What Arkeos Gaming Is",
       body: [
-        "Arkeos is a collectibles gaming app for tokenized trading cards on Solana. Pokéballs are provided by Collector Crypt and opened through Arkeos. Game Room games, quests, and rewards are ours. We do not issue the Pokéballs. Slabs put into Game Room games are held by Arkeos during play and transfer to Arkeos on a loss; outside of Game Room games, we do not custody your slabs. See the Risk Disclaimer for how rips, Game Room games, and the figures on the site can lose you money.",
+        "Arkeos Gaming is a collectibles gaming app for tokenized trading cards on Solana. Pokéballs are provided by Collector Crypt and opened through Arkeos. Game Room games, quests, and rewards are ours. We do not issue the Pokéballs. Slabs put into Game Room games are held by Arkeos during play and transfer to Arkeos on a loss; outside of Game Room games, we do not custody your slabs. See the Risk Disclaimer for how rips, Game Room games, and the figures on the site can lose you money.",
       ],
     },
     {
