@@ -304,6 +304,12 @@ background:radial-gradient(150px 95px at 100% 0%,#ffffff 0%,#ffffff 18%,#ffffff0
 
 /* home banner fit: outline baked in art, no container box (desktop/tablet) */
 @media(min-width:1001px){.cp{aspect-ratio:auto!important;border:0!important;box-shadow:none!important;overflow:visible!important;background:none!important}.cp::before,.cp::after{display:none!important}.cp picture{height:auto!important}.cp img{width:100%!important;height:auto!important;object-fit:contain!important;transform:none!important}.cp.amb::before{display:none!important}}
+
+/* home balls subtle bob */
+@keyframes ballbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.balls img{animation:ballbob 3.6s ease-in-out infinite}
+.balls a:nth-child(2) img{animation-delay:-.9s}.balls a:nth-child(3) img{animation-delay:-1.8s}.balls a:nth-child(4) img{animation-delay:-2.7s}
+@media(prefers-reduced-motion:reduce){.balls img{animation:none}}
 </style></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3a46"/><stop offset="1" stop-color="#1c1c24"/></linearGradient>
