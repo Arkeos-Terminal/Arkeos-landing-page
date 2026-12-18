@@ -17,10 +17,6 @@ export const features = [
     body: "1.5% of every rip comes back to you. It builds as you rip. Collect it weekly.",
   },
   {
-    title: "Rip Meter.",
-    body: "Hit a rip count, get a free Pokéball. Every rip counts, good or bad.",
-  },
-  {
     title: "Streak.",
     body: "Rip daily, earn a raffle entry. A bad pull still keeps your streak.",
   },
@@ -38,7 +34,7 @@ export const features = [
   },
   {
     title: "Tiers.",
-    body: "Rips, quests, and games earn XP. Five tiers, unlock exclusive rewards at each.\nAmethyst: cashback, meter, streak raffle\nSapphire: monthly bonus\nRuby: fatter cashback\nEmerald: weekly bonus\nDiamond: bonus raffle entries and surprise rewards",
+    body: "Rips, quests, and games earn XP. Five tiers, unlock exclusive rewards at each.\nAmethyst: cashback, streak raffle\nSapphire: monthly bonus\nRuby: fatter cashback\nEmerald: weekly bonus\nDiamond: bonus raffle entries and surprise rewards",
   },
   {
     title: "No deposit.",
