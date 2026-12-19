@@ -723,6 +723,14 @@ background-size:260% 100%;background-position:130% 0;mix-blend-mode:screen}
 /* quest subtext outline */
 .qs{--sw:.19em!important}
 @media(max-width:1000px){.qs.qs-long{font-size:3.5cqw!important;white-space:nowrap;top:61.5%!important}}
+
+/* discount code bar */
+.pbcode{display:flex;gap:10px;margin:14px 0}
+.pbcode input{flex:1;min-width:0;padding:16px 22px;border-radius:99px;border:2px solid #ffffff59;background:linear-gradient(150deg,#ffffff2e,#ffffff14);backdrop-filter:blur(14px) saturate(170%);-webkit-backdrop-filter:blur(14px) saturate(170%);color:#fff;font:700 16px var(--bf);outline:none;text-transform:uppercase}
+.pbcode input::placeholder{color:#ffffffb3;text-transform:none}
+.pbcode input:focus{border-color:#a90ff2;box-shadow:0 0 0 3px #a90ff255}
+.pbcode button{flex:none;padding:16px 28px;border-radius:99px;border:2px solid #fff;background:linear-gradient(150deg,#454550cc,#26262ed9);color:#fff;cursor:pointer;font-size:16px}
+.pbcode button:hover{filter:brightness(1.2)}
 </style></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3a46"/><stop offset="1" stop-color="#1c1c24"/></linearGradient>
@@ -798,6 +806,7 @@ background-size:260% 100%;background-position:130% 0;mix-blend-mode:screen}
 
 <div class="pbbuy">
 <div class="qty"><span class="o ql">Bulk open</span><input type="range" id="pbQty" class="qslider" min="1" max="10" step="1" value="1" aria-label="How many to open"><span class="qval h" id="pbQtyVal">1</span></div>
+<div class="pbcode"><input type="text" id="pbCode" placeholder="Discount code" aria-label="Discount code" autocomplete="off"><button type="button" class="h" id="pbCodeApply">Apply</button></div>
 <button type="button" class="pk h card" id="pbOpen">Open for $25</button>
 <p class="o pbperk" id="pbPerk">+625 XP and $0.38 cashback. Sell back or keep every slab.</p>
 </div>
@@ -941,6 +950,7 @@ tr.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){e.preventDefa
 tabs.forEach(function(t){t.addEventListener('click',function(){tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',String(on));document.getElementById(x.getAttribute('aria-controls')).hidden=!on})})});
 var qs=$('pbQty');function qpaint(){qs.style.setProperty('--fill',((qty-1)/9*100)+'%');$('pbQtyVal').textContent=qty}qs.addEventListener('input',function(){qty=+qs.value;qpaint();render()});qpaint();
 var toast=document.createElement('div');toast.className='toast o';toast.setAttribute('role','status');document.body.appendChild(toast);var tt=0;
+var codeBtn=$('pbCodeApply');if(codeBtn)codeBtn.addEventListener('click',function(){var v=$('pbCode').value.trim();toast.textContent=v?'Discount codes go live at launch.':'Enter a discount code first.';toast.classList.add('show');clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove('show')},3200)});
 $('pbOpen').addEventListener('click',function(){toast.textContent='Opening goes live soon. You will connect a wallet or sign in with Google, then sign to open.';toast.classList.add('show');clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove('show')},3800)});
 var start=0,h=(location.hash||'').slice(1);BALLS.forEach(function(b,i){if(b.k===h)start=i});
 set(start,false);center(start,false);
