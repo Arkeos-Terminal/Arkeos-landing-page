@@ -1,7 +1,7 @@
 import { site } from "@/lib/site";
 
 export const aboutLead =
-  "Arkeos Gaming lets you play, bet and battle with real graded Pokémon cards and win real slabs and USDC. Don't let your slabs sit in your wallet. Put them to use. Play Pokémon Blackjack, Slab Battles and more. Predict your pull by calling the type or the grade. It's time your pulls play.\n\nFully transparent by design: every machine and game shows its odds. Verifiable on-chain, and every result is provably fair.\n\nStack rewards with 1.5% cashback on every rip, weekly and monthly bonuses, quests, raffles. Increase your VIP level for bigger and better rewards.";
+  "Arkeos Gaming lets you play, bet and battle with real graded Pokémon cards and win real slabs and USDC. Don't let your slabs sit in your wallet. Put them to use. Play Pokémon Blackjack, Slab Battles and more. Predict your pull by calling the type or the grade. It's time your pulls play.\n\nFully transparent by design: every machine and game shows its odds. Verifiable on-chain, and every result is provably fair.\n\nStack rewards with 1.5% cashback on every rip, weekly and monthly bonuses, quests, raffles. Increase your rank for bigger and better rewards.";
 
 export const features = [
   {
