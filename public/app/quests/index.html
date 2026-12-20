@@ -333,9 +333,9 @@ background:radial-gradient(150px 95px at 100% 0%,#ffffff 0%,#ffffff 18%,#ffffff0
 .pk.qvsm{height:46px;padding:0 26px;margin:0;font-size:17px;cursor:pointer}
 .qvsh{display:flex;align-items:center;flex-wrap:wrap;gap:8px 22px;margin:0 0 28px;padding-left:6px}.qvsh .t{margin:0}.qvsh .sub{margin:0;font-size:22px;line-height:1.2;--sw:.12em}.qvfoot{margin:18px 0 0 6px;font-size:14px}
 .qvsh .qvfl{width:1.05em;height:1.05em}
-.qvpill{display:inline-flex;align-items:center;gap:8px;padding:9px 18px 7px;border:2px solid #fff;border-radius:99px;background:#ffffff1f;font-size:15px;line-height:1;--sw:.13em}.qvpill b{font-weight:400;font-variant-numeric:tabular-nums}
+.qvpill{display:inline-flex;align-items:center;gap:10px;padding:15px 28px 13px;border:2.5px solid #fff;border-radius:99px;background:#ffffff1f;font-size:23px;line-height:1;--sw:.13em}.qvpill b{font-weight:400;font-variant-numeric:tabular-nums}
 /* daily */
-.qvgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.qvgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}@media(min-width:1001px) and (max-width:1400px){.qvgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .qvq{position:relative;display:flex;flex-direction:column;gap:14px;padding:26px 24px 24px;transition:transform .35s var(--spring),box-shadow .3s}
 .in .qvq{animation:qin .8s var(--spring) backwards;animation-delay:calc(var(--i,0)*110ms)}
 .qvqh{display:flex;align-items:center;justify-content:space-between;gap:12px}
@@ -416,6 +416,7 @@ background:radial-gradient(150px 95px at 100% 0%,#ffffff 0%,#ffffff 18%,#ffffff0
 .qvtk{padding:22px 18px 22px;border-left:0;border-top:1.5px solid #ffffff33}.qvtn b{font-size:56px}.qvtn .qvcoin{width:48px;height:48px}
 .qvrules{margin-top:44px;font-size:17px}.toast{bottom:calc(104px + env(safe-area-inset-bottom,0px))}.qvdemo{bottom:calc(96px + env(safe-area-inset-bottom,0px));right:8px}
 }
+@media(min-width:1001px){.pt{display:inline-flex!important;border-radius:99px}}
 </style><style>/* banner liquid-glass white outline restore Dec 17 */.b{border:3px solid #fff!important;box-shadow:inset 0 2px 2px #ffffffb3,inset 0 -3px 6px #e9d5ff59,inset 3px 0 6px #ffffff40,inset -3px 0 6px #0000002e,0 18px 38px #00000059!important}.b::after{display:block!important;content:"";position:absolute;inset:0;z-index:3;pointer-events:none;border-radius:inherit;background:linear-gradient(180deg,#ffffff4d,#ffffff14 16%,#fff0 42%,#fff0 82%,#ffffff1f)}</style><style>/* banner outline fitted to art Dec 17 v2 */.b{border:none!important}.b::after{inset:var(--gt,0%) calc(var(--rr)*100%) var(--gb,6%) calc(var(--l)*100%)!important;border:3px solid #fff;border-radius:90px}@media(max-width:1000px){.b{border:3px solid #fff!important}.b::after{inset:0!important;border:none;border-radius:20px}}</style><style>/* banner outer frame removal Dec 17 v3 */@media(min-width:1001px){.b{box-shadow:none!important;background:none!important}}</style><style>/* banner outline follows art alpha Dec 17 v4 */@media(min-width:1001px){.b::after{border:none!important}.b img{filter:drop-shadow(2.5px 0 0 #fff) drop-shadow(-2.5px 0 0 #fff) drop-shadow(0 2.5px 0 #fff) drop-shadow(0 -2.5px 0 #fff)}}</style><style>/* banner outline at pill edge Dec 17 v5 */@media(min-width:1001px){.b img{filter:none!important}.b::after{border:3px solid #fff!important;inset:var(--gt,0%) calc(var(--rr)*100%) 11% calc(var(--l)*100%)!important;border-radius:90px}}</style><style>/* banner outline baked into art Dec 17 v6 */@media(min-width:1001px){.b::after{border:none!important;inset:0!important}}</style><style>/* banner align + no shine frame Dec 17 v7 */@media(min-width:1001px){.b{--l:0!important;--rr:0!important;width:100%!important;margin-left:0!important}.b::before{display:none!important}}</style></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3a46"/><stop offset="1" stop-color="#1c1c24"/></linearGradient>
@@ -449,7 +450,7 @@ background:radial-gradient(150px 95px at 100% 0%,#ffffff 0%,#ffffff 18%,#ffffff0
 </defs></svg>
 
 <h1 class="gl pt h"><svg class="ti"><use href="#i-scroll"/></svg>Quests</h1>
-<p class="h qvtag">Simple, fun, and unique. A bad rip can still be good.</p>
+<p class="h qvtag">Complete quests to earn rewards and increase your rank.</p>
 
 <section class="qvgl rv" aria-label="At a glance">
 <div class="gl qvgt g1"><span class="qvgi"><svg class="qvfl"><use href="#q-flame"/></svg></span><div class="qvgx"><span class="tl o">Streak</span><b class="qvgv h"><span id="qvGStreak">0</span><small class="h">days</small></b><span class="tc o" id="qvGStreakC">Open a Pokéball or play a game today</span></div></div>
@@ -547,7 +548,7 @@ var CTA={l:'Open a Pokéball',h:'/app/pokeballs/'},DQ_XP=500;
 var S={signedIn:false,tickets:0,completed:0,xpEarned:0,
 streak:{days:0,today:false,claimed:{15:false,30:false}},
 raffle:{entered:0,grail:null,revealDay:15},
-daily:[{id:'rip3',t:'Triple Rip',d:'Open 3 Pokéballs today.',goal:3,p:0,ico:'balls',cta:CTA},{id:'type',t:'Type Hunter',d:'Hit a fire type today.',goal:1,p:0,ico:'fire',cta:CTA},{id:'slab',t:'Fresh Slab',d:'Add a slab to your collection.',goal:1,p:0,ico:'slab',cta:CTA}],
+daily:[{id:'bust',t:'Bust or Glory',d:'Win Pokémon Blackjack within 10 HP of the target.',goal:1,p:0,ico:'slab',cta:{h:'/app/game-room',l:'Play Blackjack'}},{id:'called',t:'Called It',d:'Call the energy type, then rip it.',goal:1,p:0,ico:'scroll',cta:{h:'/app/game-room',l:'Play Energy Shot'}},{id:'rip3',t:'Triple Rip',d:'Open 3 Pokéballs today.',goal:3,p:0,ico:'balls',cta:CTA},{id:'fire',t:'Pull a Fire Type',d:'Hit a fire type today.',goal:1,p:0,ico:'fire',cta:CTA}],
 monthly:{t:'Hit one of each type',d:'Pull a slab of every Pokémon type before the month ends. 18 types, 18 slots.',xp:20000,got:[]},done:[]};
 var toastEl,tt=0;
 function say(m){if(!toastEl){toastEl=D.createElement('div');toastEl.className='toast o';toastEl.setAttribute('role','status');D.body.appendChild(toastEl)}toastEl.textContent=m;toastEl.classList.add('show');clearTimeout(tt);tt=setTimeout(function(){toastEl.classList.remove('show')},3600)}
