@@ -562,7 +562,7 @@ function mStatus(m){var p=(m.got||[]).length;return m.claimed?'done':(p>=goalOf(
 function animNum(id,to){var el=$('#'+id);if(!el)return;var from=+(el.getAttribute('data-v')||0);el.setAttribute('data-v',String(to));if(RM||from===to){el.textContent=num(to);return}var t0=Date.now();(function f(){var k=Math.min(1,(Date.now()-t0)/800),e=1-Math.pow(1-k,3);el.textContent=num(Math.round(from+(to-from)*e));if(k<1)requestAnimationFrame(f)})()}
 function renderGlance(){animNum('qvGStreak',Math.min(S.streak.days||0,9999));animNum('qvGTix',S.tickets);animNum('qvGDone',S.completed);animNum('qvGXp',S.xpEarned);
 $('#qvGStreakC').textContent=S.streak.today?'Done today. Nice.':'Open a Pokéball or play a game today';$('#qvSign').hidden=!!S.signedIn}
-function ico(k){if(k==='balls')return'<svg class="ti" viewBox="0 0 24 24" style="--pbd:#fff;--pbs:0"><use href="#i-pball" color="#000"/></svg><b class="qvbadge h">3</b>';if(k==='fire')return'<svg viewBox="0 0 24 24"><use href="#q-flame"/></svg>';if(k==='slab')return'<svg class="ti"><use href="#i-slab"/></svg>';return'<svg class="ti"><use href="#i-scroll"/></svg>'}
+function ico(k){if(k==='balls')return'<svg class="ti" viewBox="0 0 24 24" style="--pbd:#fff;--pbs:0"><use href="#i-pball" color="#000"/></svg>';if(k==='fire')return'<svg viewBox="0 0 24 24"><use href="#q-flame"/></svg>';if(k==='slab')return'<svg class="ti"><use href="#i-slab"/></svg>';return'<svg class="ti"><use href="#i-scroll"/></svg>'}
 function renderDaily(){var h='';S.daily.forEach(function(q,i){var s=status(q),p=Math.min(q.p,q.goal),pips='';
 if(q.goal<=8)for(var k=0;k<q.goal;k++)pips+='<span class="qvpip'+(k<p?' on':'')+'"></span>';
 var st=s==='done'?'Done':s==='ready'?'Ready to claim':'In progress',btn;
