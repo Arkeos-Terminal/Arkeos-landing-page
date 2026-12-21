@@ -510,7 +510,7 @@ background:radial-gradient(150px 95px at 100% 0%,#ffffff 0%,#ffffff 18%,#ffffff0
 <section class="gs rv" id="done"><div class="qvsh"><h2 class="h t"><svg class="ti"><use href="#q-check"/></svg>Finished quests</h2></div>
 <div class="empty qvempty" id="qvDoneE"><h3 class="h">No quests finished yet</h3><p class="o">Your first one pays 500 XP.</p></div><div class="list" id="qvDoneL"></div></section>
 
-<p class="h qvrules rv">No rules page. If it needs one, it is too much.</p>
+
 <noscript><p class="o">Turn on JavaScript to see your quests.</p></noscript>
 </div></main>
 
@@ -617,11 +617,11 @@ $('#qvStk').innerHTML='<div class="qvsth"><svg class="qvfl big"><use href="#q-fl
 function renderRaffle(){var R=S.raffle,n=new Date(),rev=new Date(n.getFullYear(),n.getMonth(),R.revealDay||15),revealed=n>=rev,g=R.grail,ld=lastDay(),left;
 var slab,note;
 if(revealed&&g)slab='<div class="qvslabm"><div class="lbl h">'+esc(g.name||'The Grail')+'</div><div class="win">'+(g.img?'<img src="'+esc(g.img)+'" alt="">':'<b class="h">!</b>')+'</div></div><span class="qvrev h">'+(g.value!=null?'Worth $'+num(g.value):'Revealed')+'</span>';
-else slab='<div class="qvslabm"><div class="lbl h">Mystery Grail</div><div class="win"><b class="h">?</b></div></div><span class="qvrev h">'+(revealed?'Revealing any moment':'Revealed '+mon(rev)+' '+rev.getDate()+' · <span id="qvRev">--</span>')+'</span>';
+else slab='<div class="qvslabm"><div class="lbl h">Mystery Grail</div><div class="win"><b class="h">?</b></div></div><span class="qvrev h">'+(revealed?'Revealing soon':'Revealed '+mon(rev)+' '+rev.getDate()+' · <span id="qvRev">--</span>')+'</span>';
 var tk=S.tickets,en=R.entered||0,btn;
 if(tk===0)btn='<button type="button" class="pk h qventer" disabled>Enter the raffle</button>';else if(en===0)btn='<button type="button" class="pk h hot qventer">Enter the raffle</button>';else if(tk>en)btn='<button type="button" class="pk h hot qventer">Add '+(tk-en)+' more '+(tk-en===1?'ticket':'tickets')+'</button>';else btn='<button type="button" class="pk h ok qventer" disabled>You are in</button>';
 note=tk===0?'No tickets yet. Finish a daily quest to earn one.':en>0?'You are in with '+en+(en===1?' ticket':' tickets')+'. Good luck.':'You have '+tk+(tk===1?' ticket':' tickets')+' ready to enter.';
-$('#qvRaf').innerHTML='<div class="qvgr"><i class="qvrays"></i>'+slab+'</div><div class="qvtk"><span class="tl o">Your tickets</span><div class="qvtn"><img class="qvcoin" src="/app/img/ticket-icon.webp" alt="" width="114" height="114"><b class="h">'+num(tk)+'</b></div><p class="o">One ticket, one entry. The more tickets you enter, the better your odds. Finish daily quests to earn them.</p><div class="qvdates"><div class="tile"><span class="tl o">Grail revealed</span><b class="tv h">'+mon(rev)+' '+rev.getDate()+'</b></div><div class="tile"><span class="tl o">Winner drawn</span><b class="tv h">'+mon(ld)+' '+ld.getDate()+'</b></div></div>'+btn+'<p class="o qvnote">'+note+'</p></div>';tick()}
+$('#qvRaf').innerHTML='<div class="qvgr"><i class="qvrays"></i>'+slab+'</div><div class="qvtk"><span class="tl o">Your tickets</span><div class="qvtn"><img class="qvcoin" src="/app/img/ticket-icon.webp" alt="" width="114" height="114"><b class="h">'+num(tk)+'</b></div><p class="o">One ticket, one entry. The more tickets you enter, the better your odds. Finish daily quests to earn them.</p><div class="qvdates"><div class="tile"><span class="tl o">Grail revealed</span><b class="tv h">January 15</b></div><div class="tile"><span class="tl o">Winner drawn</span><b class="tv h">January 30</b></div></div>'+btn+'<p class="o qvnote">'+note+'</p></div>';tick()}
 function renderDone(){var h='';(S.done||[]).forEach(function(x){h+='<div class="li"><b class="h">'+esc(x.t)+'</b><b class="h">+'+num(x.xp||0)+' XP</b></div>'});$('#qvDoneL').innerHTML=h;$('#qvDoneE').hidden=!!h}
 function renderAll(){renderGlance();renderDaily();renderMonthly();renderStreak();renderRaffle();renderDone()}
 function tick(){var n=new Date(),mid=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1),s=Math.max(0,Math.floor((mid-n)/1000)),r=$('#qvReset');
