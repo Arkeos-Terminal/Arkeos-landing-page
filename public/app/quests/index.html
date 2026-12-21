@@ -545,9 +545,9 @@ background:radial-gradient(150px 95px at 100% 0%,#ffffff 0%,#ffffff 18%,#ffffff0
 <button type="button" id="bsearch" aria-label="Search" aria-expanded="false"><svg class="gi"><use href="#i-search"/></svg></button></nav>
 <script>
 var bs=document.getElementById('bsearch'),ms=document.getElementById('msearch');
-function so(o){ms.classList.toggle('open',o);bs.setAttribute('aria-expanded',String(o));if(o)ms.querySelector('input').focus()}
+function so(o){ms.classList.toggle('open',o);bs.setAttribute('aria-expanded',String(o));if(o)ms.querySelector('input').focus({preventScroll:true})}
 bs.addEventListener('click',function(e){e.stopPropagation();so(!ms.classList.contains('open'))});
-document.addEventListener('click',function(e){if(!ms.contains(e.target))so(false)});
+
 document.addEventListener('keydown',function(e){if(e.key==='Escape')so(false)});
 (function(){var c=document.getElementById('snow');if(!c||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
 var x=c.getContext('2d'),w,h,d=Math.min(window.devicePixelRatio||1,2),f=[],n;

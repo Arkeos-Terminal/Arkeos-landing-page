@@ -396,7 +396,7 @@ var ib=document.getElementById('vipInfo'),pp=document.getElementById('vipPop');
 function tg(o){pp.hidden=!o;ib.setAttribute('aria-expanded',String(o))}
 ib.addEventListener('click',function(e){e.stopPropagation();tg(pp.hidden)});
 var bs=document.getElementById('bsearch'),ms=document.getElementById('msearch');
-function so(o){ms.classList.toggle('open',o);bs.setAttribute('aria-expanded',String(o));if(o)ms.querySelector('input').focus()}
+function so(o){ms.classList.toggle('open',o);bs.setAttribute('aria-expanded',String(o));if(o)ms.querySelector('input').focus({preventScroll:true})}
 bs.addEventListener('click',function(e){e.stopPropagation();so(!ms.classList.contains('open'))});
 document.addEventListener('click',function(e){if(!pp.contains(e.target))tg(false);if(!ms.contains(e.target))so(false)});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'){tg(false);so(false)}});
