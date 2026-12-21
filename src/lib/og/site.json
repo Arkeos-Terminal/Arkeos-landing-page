@@ -3,5 +3,7 @@
   "description": "",
   "card": "custom",
   "color": "000000",
-  "image": "/share-card.jpg"
+  "image": "/share-card.jpg",
+  "imageWidth": 1600,
+  "imageHeight": 900
 }
