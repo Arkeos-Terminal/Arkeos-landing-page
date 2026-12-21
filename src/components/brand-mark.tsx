@@ -1,4 +1,3 @@
-import wordmarkUrl from "../../Wordmark with outline.png";
 import { cn } from "@/lib/utils";
 
 /** New Arkeos mark, no wordmark. */
@@ -16,8 +15,8 @@ export function BrandMark({ className }: { className?: string }) {
 export function HeroLockup() {
   return (
     <img
-      src={wordmarkUrl}
-      alt="Arkeos"
+      src="/app/img/logo-gaming.webp"
+      alt="Arkeos Gaming"
       className="mx-auto block h-auto w-[min(90vw,32rem)] object-contain"
       draggable={false}
     />
