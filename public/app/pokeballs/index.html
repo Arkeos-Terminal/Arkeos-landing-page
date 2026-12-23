@@ -1111,7 +1111,7 @@ function art(box,s){box.textContent='';if(s.img){var i=new Image();i.src=s.img;i
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 function labels(){[].forEach.call(grid.querySelectorAll('.vt-bb'),function(b){var s=slabs[b.getAttribute('data-i')],l=left(s);b.className='vt-bb'+(l?'':' off');b.textContent=l?fmt(l)+' left':'Buyback closed'})}
 function render(){
- grid.textContent='';var n=slabs.length;count.textContent=n+(n===1?' slab':' slabs');
+ grid.textContent='';var n=slabs.length;count.textContent=n+(n===1?' slab':' slabs')+' worth $'+slabs.reduce(function(a,x){return a+(x.val||0)},0);
  grid.hidden=!n;empty.hidden=!!n;
  slabs.forEach(function(s,i){
   var b=el('button','vt-slab');b.type='button';b.setAttribute('data-i',i);b.setAttribute('aria-haspopup','dialog');
