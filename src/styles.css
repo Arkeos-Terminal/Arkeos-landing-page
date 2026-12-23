@@ -14,7 +14,7 @@
   --font-display: "Borsok", "Nunito", ui-sans-serif, sans-serif;
   --font-brand: "Borsok", "Nunito", ui-sans-serif, sans-serif;
 
-  --color-bg: #ff0082;
+  --color-bg: #a90ff2;
   --color-fg: #1a120c;
   --color-muted: #4a321f;
   --color-subtle: #6d5342;
@@ -43,7 +43,7 @@
 
 @layer base {
   html {
-    background: #ff0082 url("/background.png") center / cover no-repeat;
+    background: #a90ff2 url("/background.png") center / cover no-repeat;
     color: var(--color-fg);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -109,7 +109,7 @@
   }
 
   .glow-ring-join {
-    background: #ff0082;
+    background: #a90ff2;
     border: 2px solid #14110f;
     box-shadow: 3px 3px 0 #14110f;
   }
