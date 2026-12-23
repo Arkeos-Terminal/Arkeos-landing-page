@@ -311,3 +311,5 @@ body::before,.glow-field{filter:brightness(.6)!important}
 
 .subtext-outline{color:#fff!important;text-shadow:0 0 4px #000,0 0 4px #000,0 2px 8px #000a!important}
 [role=alert],[role=status],form p{color:#fff!important;text-shadow:0 0 4px #000,0 0 4px #000,0 2px 8px #000!important;font-weight:800}
+
+form{flex-wrap:wrap!important}form p,[role=alert],[role=status]{flex-basis:100%!important;text-align:center!important;order:3}
