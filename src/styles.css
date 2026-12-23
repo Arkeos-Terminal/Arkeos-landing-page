@@ -43,7 +43,7 @@
 
 @layer base {
   html {
-    background: #a90ff2;
+    background:#1a0b2e;
     color: var(--color-fg);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
