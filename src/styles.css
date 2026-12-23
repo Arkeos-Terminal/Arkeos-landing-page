@@ -93,7 +93,7 @@
   }
 
   /* The sunburst. Cover the viewport; the file is 2x so it stays sharp. */
-  .glow-field{background:url("/background-purple.png") center/cover no-repeat;}
+  .glow-field{background:url("/landing-bg.jpg") center/cover no-repeat;}
 
   .docs-chip {
     background: #fff;
@@ -266,7 +266,7 @@
    asked for: the background from the landing page, not the winter
    scene and not black. */
 .app-bg-christmas {
-  background: url("/background-purple.png") center / cover no-repeat;
+  background: url("/landing-bg.jpg") center / cover no-repeat;
 }
 
 .app-bg-game-room {
@@ -293,4 +293,6 @@
 }
 
 
-body::before{content:'';position:fixed;inset:0;background:url('/background-purple.png') center/cover no-repeat;;z-index:-1}
+body::before{content:'';position:fixed;inset:0;background:url('/landing-bg.jpg') center/cover no-repeat;;z-index:-1}
+
+.glow-ring-join{transition:transform .18s ease,box-shadow .18s ease}.glow-ring-join:hover{transform:translateY(-3px) scale(1.04) rotate(-1deg);box-shadow:5px 7px 0 #14110f}.glow-ring-join:active{transform:translateY(1px) scale(.98)}
