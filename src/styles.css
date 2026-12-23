@@ -231,11 +231,11 @@
 /* Portrait screens: use the portrait sunburst so the pink edges stay in frame. */
 @media (orientation: portrait) {
   html {
-    background-image: url("/background-portrait.png");
+    background-image: url("/landing-bg.jpg");
   }
 
   .glow-field {
-    background-image: url("/background-portrait.png");
+    background-image: url("/landing-bg.jpg");
   }
 }
 
@@ -298,3 +298,5 @@ body::before{content:'';position:fixed;inset:0;background:url('/landing-bg.jpg')
 .glow-ring-join{transition:transform .18s ease,box-shadow .18s ease}.glow-ring-join:hover{transform:translateY(-3px) scale(1.04) rotate(-1deg);box-shadow:5px 7px 0 #14110f}.glow-ring-join:active{transform:translateY(1px) scale(.98)}
 
 .subtext-outline{text-shadow:2px 2px 0 #000,-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000,0 3px 8px #0009!important}.headline-pop{-webkit-text-stroke:.09em #000!important;text-shadow:.06em .07em 0 #000!important}
+
+.subtext-outline{text-shadow:0 0 3px #000,0 0 3px #000,0 2px 6px #000a!important}.headline-pop{text-shadow:0 3px 0 #000!important}
