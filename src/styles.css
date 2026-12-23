@@ -93,9 +93,7 @@
   }
 
   /* The sunburst. Cover the viewport; the file is 2x so it stays sharp. */
-  .glow-field {
-    background: url("/background.png") center / cover no-repeat;
-  }
+  .glow-field{background:url("/background.png") center/cover no-repeat;filter:hue-rotate(55deg) saturate(1.1)}
 
   .docs-chip {
     background: #fff;
