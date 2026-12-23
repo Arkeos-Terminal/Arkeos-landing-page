@@ -303,3 +303,8 @@ body::before{content:'';position:fixed;inset:0;background:url('/landing-bg.jpg')
 
 @media(orientation:portrait){body::before,.glow-field{background-position:78% center!important}}
 body::before{filter:brightness(.78)}
+
+@media(orientation:portrait){body::before,.glow-field{background-position:center!important}}
+body::before,.glow-field{filter:brightness(.6)!important}
+.subtext-outline{color:#000!important;text-shadow:0 0 4px #fff,0 0 4px #fff,0 2px 8px #fff9!important}
+[role=status]{color:#fff!important;text-shadow:0 0 4px #000,0 0 4px #000,0 2px 8px #000!important;font-weight:800}
