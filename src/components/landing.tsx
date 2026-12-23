@@ -27,9 +27,9 @@ export function Landing() {
           Coming soon
         </h1>
         <p className="subtext-outline hero-enter hero-enter-d2 mt-6 max-w-xl text-center text-base font-extrabold leading-snug sm:text-lg">
-          <span className="block">You'll be notified as soon as we launch.</span>
+          <span className="block">Play, bet and battle with real graded Pokémon cards and win real slabs and USDC. Powered by Solana.</span>
           <span className="mt-1 block font-bold">
-            You'll be invited for early access as soon as we launch.
+            You'll be notified as soon as we launch.
           </span>
         </p>
 
