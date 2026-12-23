@@ -313,7 +313,7 @@ background:radial-gradient(150px 95px at 100% 0%,#ffffff 0%,#ffffff 18%,#ffffff0
 .empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:190px;padding:28px 18px;text-align:center;border:2px dashed #ffffff73;border-radius:22px;background:#ffffff0d}
 .empty h3{margin:0;font-size:26px;line-height:1.1;--sw:.12em}.empty p{margin:0;font-size:14px}.empty[hidden],.list:empty{display:none}
 .list{display:grid;gap:10px}.li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;border:2px solid #ffffff8c;border-radius:18px;background:#ffffff14}.li b{font-size:18px;--sw:.13em}
-.rv{opacity:0;transform:translateY(28px);transition:opacity .7s,transform .8s var(--spring)}.rv.in,html:not(.js) .rv{opacity:1;transform:none}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .35s,transform .4s var(--spring)}.rv.in,html:not(.js) .rv{opacity:1;transform:none}
 @keyframes qbob{50%{transform:translateY(-8px) rotate(2deg)}}@keyframes qspinr{to{transform:rotate(360deg)}}@keyframes qshim{60%,100%{transform:translateX(120%)}}
 @keyframes qflick{0%,100%{transform:scale(1) rotate(-2deg)}50%{transform:scale(1.12,1.2) rotate(3deg)}}@keyframes qpulse{50%{box-shadow:0 0 0 6px #ff008259}}
 @keyframes qin{from{opacity:0;transform:translateY(30px) scale(.94)}}@keyframes qa{to{--a:360deg}}@keyframes qcoin{to{transform:rotateY(360deg)}}
@@ -664,7 +664,7 @@ $('#qvStk').addEventListener('click',function(e){var b=e.target.closest?e.target
 $('#qvRaf').addEventListener('click',function(e){var b=e.target.closest?e.target.closest('.qventer'):null;if(!b||b.disabled)return;var add=S.tickets-(S.raffle.entered||0);if(add<=0)return;S.raffle.entered=S.tickets;var c=center(b);boom(c[0],c[1]);say('You are in the raffle with '+S.tickets+(S.tickets===1?' ticket':' tickets'));if(API.onEnter)API.onEnter(add);renderAll()});
 $('#qvConnect').addEventListener('click',function(){say('Sign in goes live soon. You will connect a wallet or use Google.')});
 function reveal(){var els=$$('.rv');if(RM||!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}
-var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}})},{threshold:.12});els.forEach(function(e){io.observe(e)})}
+var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}})},{threshold:0,rootMargin:"200px"});els.forEach(function(e){io.observe(e)})}
 renderAll();tick();setInterval(tick,1000);reveal();
 if(/[?&]demo/.test(location.search)){var b=D.createElement('div');b.className='qvdemo';b.innerHTML='<button type="button" class="h" data-a="p">+1 progress</button><button type="button" class="h" data-a="s">+1 streak day</button><button type="button" class="h" data-a="t">+1 ticket</button><button type="button" class="h" data-a="g">Reveal Grail</button><button type="button" class="h" data-a="r">Reset</button>';D.body.appendChild(b);
 b.addEventListener('click',function(e){var a=e.target.getAttribute&&e.target.getAttribute('data-a');if(!a)return;S.signedIn=true;
