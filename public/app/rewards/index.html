@@ -353,7 +353,7 @@ background:radial-gradient(150px 95px at 100% 0%,#ffffff 0%,#ffffff 18%,#ffffff0
 .gm{display:block;width:100%;height:100%;filter:drop-shadow(0 6px 10px #0009)}
 .gm-amethyst{--g0:#5a0a8a;--g1:#e2a6ff;--g2:#a30fe8;--g3:#f6dcff}.gm-sapphire{--g0:#14307e;--g1:#9cc8ff;--g2:#2f6bff;--g3:#d8e9ff}
 .gm-ruby{--g0:#8a0c25;--g1:#ffa3b1;--g2:#ff2a4a;--g3:#ffd9df}.gm-emerald{--g0:#07603a;--g1:#9affc8;--g2:#16c56b;--g3:#dcfff0}.gm-diamond{--g0:#6aa6c6;--g1:#fff;--g2:#bfefff;--g3:#fff}
-.rv{opacity:0;transform:translateY(28px);transition:opacity .7s,transform .8s var(--spring)}.rv.in,html:not(.js) .rv{opacity:1;transform:none}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .35s,transform .4s var(--spring)}.rv.in,html:not(.js) .rv{opacity:1;transform:none}
 @keyframes rbob{50%{transform:translateY(-8px) rotate(2deg)}}@keyframes rspin{to{transform:rotate(360deg)}}@keyframes rshim{60%,100%{transform:translateX(120%)}}
 @keyframes rpulse{50%{box-shadow:0 0 0 6px #ff008259}}@keyframes rin{from{opacity:0;transform:translateY(30px) scale(.94)}}@keyframes rpop{0%{transform:scale(.5)}60%{transform:scale(1.18)}100%{transform:scale(1)}}@keyframes rtw{0%,100%{opacity:0;transform:scale(.3)}50%{opacity:.9;transform:scale(1)}}
 .rwtag{margin:18px 0 0 6px;font-size:22px;line-height:1.25;--sw:.14em;letter-spacing:.04em}
@@ -637,7 +637,7 @@ function renderHist(){var h='';(S.history||[]).forEach(function(x){h+='<div clas
 function renderAll(){renderHero();renderPay();renderBonus();renderRanks();renderHist()}
 function tick(){var el=$('#rwWk');if(!el)return;var ms=Math.max(0,nextMon()-new Date());el.textContent=Math.floor(ms/864e5)+'d '+Math.floor(ms%864e5/36e5)+'h'}
 function count(root){$$('[data-count]',root).forEach(function(el){var to=+el.getAttribute('data-count');if(RM){el.textContent=num(to);return}var t0=Date.now();(function f(){var k=Math.min(1,(Date.now()-t0)/900),e=1-Math.pow(1-k,3);el.textContent=num(Math.round(to*e));if(k<1)requestAnimationFrame(f)})()})}
-function reveal(){var els=$$('.rv');if(RM||!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');count(en.target);io.unobserve(en.target)}})},{threshold:.12});els.forEach(function(e){io.observe(e)})}
+function reveal(){var els=$$('.rv');if(RM||!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');count(en.target);io.unobserve(en.target)}})},{threshold:0,rootMargin:'200px'});els.forEach(function(e){io.observe(e)})}
 var API=window.ArkRewards={onCollect:null,set:function(d){for(var k in d){var v=d[k];if(v&&typeof v==='object'&&!Array.isArray(v)&&S[k]&&typeof S[k]==='object'&&!Array.isArray(S[k])){for(var j in v)S[k][j]=v[j]}else S[k]=v}renderAll()}};
 $('#rwPay').addEventListener('click',function(e){var b=e.target.closest?e.target.closest('.rwcollect'):null;if(!b||b.disabled||S.cashback<=0)return;var amt=S.cashback;S.earned+=amt;S.history.unshift({t:'Cashback',amt:amt});S.cashback=0;var c=center(b);boom(c[0],c[1]);say('Collected '+usd(amt)+' in USDC');if(API.onCollect)API.onCollect(amt);renderAll()});
 
