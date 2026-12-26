@@ -353,7 +353,7 @@ background:radial-gradient(150px 95px at 100% 0%,#ffffff 0%,#ffffff 18%,#ffffff0
 .gm{display:block;width:100%;height:100%;filter:drop-shadow(0 6px 10px #0009)}
 .gm-amethyst{--g0:#5a0a8a;--g1:#e2a6ff;--g2:#a30fe8;--g3:#f6dcff}.gm-sapphire{--g0:#14307e;--g1:#9cc8ff;--g2:#2f6bff;--g3:#d8e9ff}
 .gm-ruby{--g0:#8a0c25;--g1:#ffa3b1;--g2:#ff2a4a;--g3:#ffd9df}.gm-emerald{--g0:#07603a;--g1:#9affc8;--g2:#16c56b;--g3:#dcfff0}.gm-diamond{--g0:#6aa6c6;--g1:#fff;--g2:#bfefff;--g3:#fff}
-.rv{opacity:0;transform:translateY(28px);transition:opacity .35s,transform .4s var(--spring)}.rv.in,html:not(.js) .rv{opacity:1;transform:none}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .45s ease,transform .55s cubic-bezier(.22,1,.36,1)}.rv.in,html:not(.js) .rv{opacity:1;transform:none}
 @keyframes rbob{50%{transform:translateY(-8px) rotate(2deg)}}@keyframes rspin{to{transform:rotate(360deg)}}@keyframes rshim{60%,100%{transform:translateX(120%)}}
 @keyframes rpulse{50%{box-shadow:0 0 0 6px #ff008259}}@keyframes rin{from{opacity:0;transform:translateY(30px) scale(.94)}}@keyframes rpop{0%{transform:scale(.5)}60%{transform:scale(1.18)}100%{transform:scale(1)}}@keyframes rtw{0%,100%{opacity:0;transform:scale(.3)}50%{opacity:.9;transform:scale(1)}}
 .rwtag{margin:18px 0 0 6px;font-size:22px;line-height:1.25;--sw:.14em;letter-spacing:.04em}
@@ -583,14 +583,14 @@ var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function num(n){return Number(n).toLocaleString('en-US')}
 function usd(n){return '$'+Number(n).toFixed(2)}
-var RANKS=[{n:'Amethyst',xp:0,c:'amethyst',add:['1.5% cashback on every rip','Streak rewards']},{n:'Sapphire',xp:25000,c:'sapphire',add:['Monthly bonus']},{n:'Ruby',xp:150000,c:'ruby',add:['Fatter cashback']},{n:'Emerald',xp:500000,c:'emerald',add:['Weekly bonus']},{n:'Diamond',xp:2000000,c:'diamond',add:['Bonus raffle entries','Surprise rewards']}];
+var RANKS=[{n:'Amethyst',xp:0,c:'amethyst',add:['1.5% cashback on every rip','Streak rewards']},{n:'Sapphire',xp:25000,c:'sapphire',add:['Monthly bonus']},{n:'Ruby',xp:150000,c:'ruby',add:['Fatter cashback','Bigger monthly bonus']},{n:'Emerald',xp:500000,c:'emerald',add:['Even bigger monthly bonus','Weekly bonus']},{n:'Diamond',xp:2000000,c:'diamond',add:['Biggest monthly bonus','Biggest weekly bonus','Bonus raffle entries','Surprise rewards']}];
 var BALLS=[['Nova',25,'b1'],['Radiant',50,'b2'],['Inferno',100,'b3'],['Luxe',250,'b4'],['Royal',500,'royal']];
 var ROWS=[['Cashback',['1.5%','1.5%','Fatter','Fatter','Fatter']],['Streak rewards',[1,1,1,1,1]],['Monthly bonus',[0,1,1,1,1]],['Weekly bonus',[0,0,0,1,1]],['Bonus raffle entries',[0,0,0,0,1]],['Surprise rewards',[0,0,0,0,1]]];
 var S={signedIn:false,xp:0,cashback:0,earned:0,weekly:{pool:null,share:null,amount:null},monthly:{pool:null,share:null,amount:null},history:[]};
 var prevI=null,toastEl,tt=0,CHECK='<svg><use href="#r-check"/></svg>';
 function say(m){if(!toastEl){toastEl=D.createElement('div');toastEl.className='toast o';toastEl.setAttribute('role','status');D.body.appendChild(toastEl)}toastEl.textContent=m;toastEl.classList.add('show');clearTimeout(tt);tt=setTimeout(function(){toastEl.classList.remove('show')},3600)}
 function rankIdx(x){var i=0;RANKS.forEach(function(r,j){if(x>=r.xp)i=j});return i}
-function ben(j){var b=RANKS[0].add.slice();for(var k=1;k<=j;k++)RANKS[k].add.forEach(function(a){if(a==='Fatter cashback')b[0]='Fatter cashback';else b.push(a)});return b}
+function ben(j){var b=RANKS[0].add.slice();for(var k=1;k<=j;k++)RANKS[k].add.forEach(function(a){if(a==='Fatter cashback')b[0]='Fatter cashback';else if(a.indexOf('monthly bonus')>-1){var mi=b.findIndex(function(x){return x.indexOf('monthly bonus')>-1});if(mi>-1)b[mi]=a;else b.push(a)}else if(a.indexOf('weekly bonus')>-1){var wi=b.findIndex(function(x){return x.indexOf('weekly bonus')>-1});if(wi>-1)b[wi]=a;else b.push(a)}else b.push(a)});return b}
 function money(v){return v==null?'—':'$'+num(v)}
 function center(el){var r=el.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]}
 function boom(x,y){if(RM)return;var c=D.createElement('canvas'),w=c.width=innerWidth,h=c.height=innerHeight;c.style.cssText='position:fixed;inset:0;z-index:80;pointer-events:none';D.body.appendChild(c);var g=c.getContext('2d'),col=['#a90ff2','#c04dff','#ff0082','#f2c14e','#fff','#5af08e'],P=[];
