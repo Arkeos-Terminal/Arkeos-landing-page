@@ -494,12 +494,6 @@ main .gb .b::after{content:""!important;display:block!important;position:absolut
 <section class="gs rv" id="payouts"><div class="rwsh"><h2 class="h t"><svg class="ti"><use href="#i-crown"/></svg>Your payouts</h2><p class="h sub">Paid in USDC.</p></div>
 <div class="rwpay" id="rwPay"></div></section>
 
-<section class="gs rv" id="rips"><div class="rwsh"><h2 class="h t"><svg class="ti" viewBox="0 0 24 24" style="--pbd:#fff;--pbs:0"><use href="#i-pball" color="#000"/></svg>Every rip pays you back</h2><p class="h sub">1.5% cashback and 25 XP per $1.</p></div>
-<div class="rwrips" id="rwRips"></div>
-<article class="gl rwcalc"><div class="rwct"><h3 class="h">How fast do I rank up?</h3><p class="o">Slide to what you would rip in a month.</p></div>
-<div class="rwcs"><input type="range" id="rwVol" min="0" max="5000" step="25" value="250" aria-label="Monthly rip volume"><b class="h" id="rwVolV">$250</b></div>
-<div class="rwco"><div class="tile"><span class="tl o">Cashback a month</span><b class="tv h" id="rwCbM">$3.75</b><span class="tc o">At the base 1.5%</span></div><div class="tile"><span class="tl o">XP a month</span><b class="tv h" id="rwXpM">6,250</b><span class="tc o">25 XP per $1</span></div><div class="tile"><span class="tl o" id="rwToL">To Sapphire</span><b class="tv h" id="rwToV">--</b><span class="tc o">At that pace</span></div></div></article></section>
-
 <section class="gs rv" id="bonuses"><div class="rwsh"><h2 class="h t"><svg class="ti"><use href="#i-gift"/></svg>Weekly and monthly bonuses</h2><p class="h sub">Paid out of real fees.</p></div>
 <div class="rwbon">
 <article class="gl rwb" id="rwWeek"></article>
@@ -647,15 +641,15 @@ t+='</tr></thead><tbody>';ROWS.forEach(function(r){t+='<tr><td class="o">'+r[0]+
 $('#rwRanks').innerHTML=h;$('#rwTbl').innerHTML=t+'</tbody>'}
 function renderXs(){var a=[['Every $1 ripped',25],['Daily quest',500],['Monthly quest',20000],['Win a game',500],['Play a game',125]],h='';a.forEach(function(x){h+='<div class="tile"><span class="tl o">'+x[0]+'</span><b class="tv h"><span data-count="'+x[1]+'">'+num(x[1])+'</span> XP</b></div>'});$('#rwXs').innerHTML=h}
 function renderHist(){var h='';(S.history||[]).forEach(function(x){h+='<div class="li"><b class="h">'+esc(x.t)+'</b><b class="h">+'+usd(x.amt)+' USDC</b></div>'});$('#rwHistL').innerHTML=h;$('#rwHistE').hidden=!!h}
-function renderAll(){renderHero();renderPay();renderBonus();renderRanks();renderCalc();renderHist()}
+function renderAll(){renderHero();renderPay();renderBonus();renderRanks();renderHist()}
 function tick(){var el=$('#rwWk');if(!el)return;var ms=Math.max(0,nextMon()-new Date());el.textContent=Math.floor(ms/864e5)+'d '+Math.floor(ms%864e5/36e5)+'h'}
 function count(root){$$('[data-count]',root).forEach(function(el){var to=+el.getAttribute('data-count');if(RM){el.textContent=num(to);return}var t0=Date.now();(function f(){var k=Math.min(1,(Date.now()-t0)/900),e=1-Math.pow(1-k,3);el.textContent=num(Math.round(to*e));if(k<1)requestAnimationFrame(f)})()})}
 function reveal(){var els=$$('.rv');if(RM||!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');count(en.target);io.unobserve(en.target)}})},{threshold:.12});els.forEach(function(e){io.observe(e)})}
 var API=window.ArkRewards={onCollect:null,set:function(d){for(var k in d){var v=d[k];if(v&&typeof v==='object'&&!Array.isArray(v)&&S[k]&&typeof S[k]==='object'&&!Array.isArray(S[k])){for(var j in v)S[k][j]=v[j]}else S[k]=v}renderAll()}};
 $('#rwPay').addEventListener('click',function(e){var b=e.target.closest?e.target.closest('.rwcollect'):null;if(!b||b.disabled||S.cashback<=0)return;var amt=S.cashback;S.earned+=amt;S.history.unshift({t:'Cashback',amt:amt});S.cashback=0;var c=center(b);boom(c[0],c[1]);say('Collected '+usd(amt)+' in USDC');if(API.onCollect)API.onCollect(amt);renderAll()});
-$('#rwVol').addEventListener('input',renderCalc);
+
 $('#rwConnect').addEventListener('click',function(){say('Sign in goes live soon. You will connect a wallet or use Google.')});
-renderAll();renderRips();renderXs();tick();setInterval(tick,30000);reveal();
+renderAll();renderXs();tick();setInterval(tick,30000);reveal();
 if(/[?&]demo/.test(location.search)){var b=D.createElement('div');b.className='rwdemo';b.innerHTML='<button type="button" class="h" data-a="x">+5,000 XP</button><button type="button" class="h" data-a="n">Next rank</button><button type="button" class="h" data-a="c">+$3.75 cashback</button><button type="button" class="h" data-a="r">Reset</button>';D.body.appendChild(b);
 b.addEventListener('click',function(e){var a=e.target.getAttribute&&e.target.getAttribute('data-a');if(!a)return;S.signedIn=true;var i=rankIdx(S.xp);
 if(a==='x')S.xp+=5000;if(a==='n')S.xp=RANKS[Math.min(4,i+1)].xp;if(a==='c')S.cashback+=3.75;
