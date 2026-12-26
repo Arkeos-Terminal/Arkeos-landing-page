@@ -632,7 +632,7 @@ h+='<article class="gl rwk '+st+'" data-r="'+j+'"><div class="rwkg"><svg class="
 t+='<th scope="col" class="h'+(j===i?' cur':'')+'"><svg class="tg gm gm-'+r.c+'"><use href="#r-gem"/></svg>'+r.n+'</th>'});
 t+='</tr></thead><tbody>';ROWS.forEach(function(r){t+='<tr><td class="o">'+r[0]+'</td>';r[1].forEach(function(c,j){var cl=j===i?' class="cur"':'';t+=typeof c==='string'?'<td'+cl+'><b class="h">'+c+'</b></td>':c?'<td'+cl+'>'+CHECK+'</td>':'<td'+cl+'><span class="no o">—</span></td>'});t+='</tr>'});
 $('#rwRanks').innerHTML=h;$('#rwTbl').innerHTML=t+'</tbody>'}
-function renderXs(){var a=[['Every $1 ripped',25],['Daily quest',500],['Monthly quest',20000],['Every $1 wagered in a game',25]],h='';a.forEach(function(x){h+='<div class="tile"><span class="tl o">'+x[0]+'</span><b class="tv h"><span data-count="'+x[1]+'">'+num(x[1])+'</span> XP</b></div>'});$('#rwXs').innerHTML=h}
+function renderXs(){var a=[['Every $1 ripped',25],['Daily quest',100],['Monthly quest',20000],['Every $1 wagered in a game',25]],h='';a.forEach(function(x){h+='<div class="tile"><span class="tl o">'+x[0]+'</span><b class="tv h"><span data-count="'+x[1]+'">'+num(x[1])+'</span> XP</b></div>'});$('#rwXs').innerHTML=h}
 function renderHist(){var h='';(S.history||[]).forEach(function(x){h+='<div class="li"><b class="h">'+esc(x.t)+'</b><b class="h">+'+usd(x.amt)+' USDC</b></div>'});$('#rwHistL').innerHTML=h;$('#rwHistE').hidden=!!h}
 function renderAll(){renderHero();renderPay();renderBonus();renderRanks();renderHist()}
 function tick(){var el=$('#rwWk');if(!el)return;var ms=Math.max(0,nextMon()-new Date());el.textContent=Math.floor(ms/864e5)+'d '+Math.floor(ms%864e5/36e5)+'h'}
